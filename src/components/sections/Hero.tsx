@@ -1,63 +1,11 @@
 'use client'
 
-import { useState, useEffect, useRef, useCallback } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { FaLeaf, FaWhatsapp, FaArrowRight } from 'react-icons/fa'
 import { COMPANY_INFO } from '@/lib/company'
 
-const sliderImages = [
-  { src: '/images/products/charcoal-face-wash.jpg', alt: 'Activated Charcoal Face Wash' },
-  { src: '/images/products/hair-color.jpg', alt: 'Hair Color - Natural Brown' },
-  { src: '/images/products/body-lotion.jpg', alt: 'Honey & Almonds Body Lotion' },
-]
-
 export default function Hero() {
-  const [current, setCurrent] = useState(0)
-  const timerRef = useRef<number | null>(null)
-  const touchStartX = useRef(0)
-  const touchEndX = useRef(0)
-
-  const resetTimer = useCallback(() => {
-    if (timerRef.current) window.clearInterval(timerRef.current)
-    timerRef.current = window.setInterval(() => {
-      setCurrent((prev) => (prev + 1) % sliderImages.length)
-    }, 3000)
-  }, [])
-
-  useEffect(() => {
-    resetTimer()
-    return () => {
-      if (timerRef.current) window.clearInterval(timerRef.current)
-    }
-  }, [resetTimer])
-
-  const goTo = (index: number) => {
-    setCurrent(index)
-    resetTimer()
-  }
-
-  const handleTouchStart = (e: React.TouchEvent) => {
-    touchStartX.current = e.touches[0].clientX
-    resetTimer()
-  }
-
-  const handleTouchMove = (e: React.TouchEvent) => {
-    touchEndX.current = e.touches[0].clientX
-  }
-
-  const handleTouchEnd = () => {
-    const diff = touchStartX.current - touchEndX.current
-    if (Math.abs(diff) > 50) {
-      if (diff > 0) {
-        setCurrent((prev) => (prev + 1) % sliderImages.length)
-      } else {
-        setCurrent((prev) => (prev - 1 + sliderImages.length) % sliderImages.length)
-      }
-    }
-    resetTimer()
-  }
-
   return (
     <section className="relative bg-gradient-to-br from-nature-50 via-white to-primary-50 overflow-hidden">
       {/* Background decorative elements */}
@@ -77,21 +25,8 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* Hero Main Product Image - Full Width */}
-        <div className="relative w-full max-w-4xl mx-auto mb-8">
-          <div className="relative w-full aspect-[16/9] md:aspect-[2/1] rounded-2xl overflow-hidden bg-white shadow-lg">
-            <Image
-              src="/images/hero-main.webp"
-              alt="Coleus Herbs Product Range"
-              fill
-              priority
-              className="object-contain p-4 md:p-8"
-            />
-          </div>
-        </div>
-
         {/* Hero Text Content */}
-        <div className="text-center max-w-4xl mx-auto mb-10">
+        <div className="text-center max-w-4xl mx-auto mb-6">
           <h1 className="text-3xl md:text-5xl lg:text-6xl font-serif font-bold text-gray-900 mb-6 leading-tight">
             {COMPANY_INFO.tagline}
           </h1>
@@ -118,6 +53,20 @@ export default function Hero() {
           </div>
         </div>
 
+        {/* Full Width Banner Image */}
+        <div className="relative w-full mb-8">
+          <div className="relative w-full aspect-[16/9] md:aspect-[2/1] rounded-2xl overflow-hidden">
+            <Image
+              src="/images/hero-banner.webp"
+              alt="Coleus Herbs Product Range"
+              fill
+              priority
+              className="object-contain bg-white"
+              sizes="100vw"
+            />
+          </div>
+        </div>
+
         {/* Trust Indicators */}
         <div className="flex flex-wrap justify-center gap-6 md:gap-10 text-sm text-gray-600 mb-8">
           <div className="flex items-center gap-2">
@@ -137,53 +86,6 @@ export default function Hero() {
               <span className="text-primary-600 font-bold text-xs">✓</span>
             </div>
             <span>100% Natural</span>
-          </div>
-        </div>
-
-        {/* Auto-sliding Product Image Carousel */}
-        <div className="pb-12">
-          <div className="max-w-5xl mx-auto">
-            <div
-              className="relative overflow-hidden rounded-2xl"
-              onTouchStart={handleTouchStart}
-              onTouchMove={handleTouchMove}
-              onTouchEnd={handleTouchEnd}
-            >
-              <div
-                className="flex transition-transform duration-700 ease-in-out"
-                style={{ transform: `translateX(-${current * 100}%)` }}
-              >
-                {sliderImages.map((image, index) => (
-                  <div key={index} className="w-full flex-shrink-0">
-                    <div className="relative w-full aspect-[16/9] md:aspect-[3/1]">
-                      <Image
-                        src={image.src}
-                        alt={image.alt}
-                        fill
-                        className="object-contain bg-white"
-                        sizes="100vw"
-                      />
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Dots */}
-            <div className="flex justify-center gap-2 mt-6">
-              {sliderImages.map((_, index) => (
-                <button
-                  key={index}
-                  onClick={() => goTo(index)}
-                  className={`w-3 h-3 rounded-full transition-all duration-300 ${
-                    current === index
-                      ? 'bg-primary-600 w-8'
-                      : 'bg-gray-300 hover:bg-gray-400'
-                  }`}
-                  aria-label={`Go to slide ${index + 1}`}
-                />
-              ))}
-            </div>
           </div>
         </div>
       </div>
