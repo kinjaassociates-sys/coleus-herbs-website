@@ -2,101 +2,76 @@ import type { Metadata } from 'next'
 import Navbar from '@/components/ui/Navbar'
 import Footer from '@/components/ui/Footer'
 import WhatsAppFloat from '@/components/ui/WhatsAppFloat'
+import CertificationsSlider from '@/components/sections/CertificationsSlider'
 import CTASection from '@/components/sections/CTASection'
 import { COMPANY_INFO } from '@/lib/company'
-import { FaCheckCircle, FaFlask, FaCertificate, FaMicroscope } from 'react-icons/fa'
+import { FaCheckCircle, FaLeaf, FaFlask, FaShieldAlt } from 'react-icons/fa'
 
 export const metadata: Metadata = {
   title: `Our Quality | ${COMPANY_INFO.name}`,
-  description: `${COMPANY_INFO.name} maintains the highest quality standards for all herbal products. Learn about our quality assurance process and commitment to purity.`,
+  description: `At ${COMPANY_INFO.name}, quality is our top priority. Learn about our quality control process, certifications, and commitment to excellence in herbal products.`,
 }
-
-const qualityChecks = [
-  {
-    icon: FaMicroscope,
-    title: 'Source Verification',
-    description: 'Every batch of raw materials is tested for purity, authenticity, and contamination before processing begins.',
-  },
-  {
-    icon: FaFlask,
-    title: 'Processing Standards',
-    description: 'Our processing follows strict hygiene and quality protocols to preserve the natural goodness of each ingredient.',
-  },
-  {
-    icon: FaCheckCircle,
-    title: 'Quality Testing',
-    description: 'Each finished product undergoes comprehensive testing to ensure it meets our quality specifications.',
-  },
-  {
-    icon: FaCertificate,
-    title: 'Documentation',
-    description: 'Complete documentation including material data sheets, test reports, and batch traceability for every shipment.',
-  },
-]
 
 export default function QualityPage() {
   return (
     <main>
       <Navbar />
-      <div className="pt-20">
-        <section className="py-16 bg-gradient-to-br from-nature-50 via-white to-primary-50">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <h1 className="text-4xl md:text-5xl font-serif font-bold text-gray-900 mb-4">
+
+      {/* Hero */}
+      <section className="pt-24 pb-16 bg-gradient-to-br from-nature-50 via-white to-primary-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-3xl mx-auto">
+            <h1 className="text-4xl md:text-5xl font-serif font-bold text-gray-900 mb-6">
               Our Quality Commitment
             </h1>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              Quality is at the heart of everything we do. From sourcing to delivery, we maintain rigorous quality standards to ensure every product meets your expectations.
+            <p className="text-xl text-gray-600 leading-relaxed">
+              Uncompromising quality standards ensure that every COLEUS HERBS product meets the highest benchmarks of purity, safety, and efficacy.
             </p>
           </div>
-        </section>
+        </div>
+      </section>
 
-        <section className="py-16 bg-white">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-              {qualityChecks.map((item, index) => (
-                <div key={item.title} className="card p-8 text-center">
-                  <div className="w-16 h-16 mx-auto bg-primary-100 rounded-full flex items-center justify-center mb-5">
-                    <item.icon className="text-primary-600 text-2xl" />
-                  </div>
-                  <h3 className="text-xl font-bold text-gray-900 mb-3">{item.title}</h3>
-                  <p className="text-gray-600">{item.description}</p>
+      {/* Quality Pillars */}
+      <section className="py-16 md:py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+            {[
+              {
+                icon: FaLeaf,
+                title: '100% Natural',
+                description: 'Sourced directly from certified organic farms and trusted growers.',
+              },
+              {
+                icon: FaFlask,
+                title: 'Lab Tested',
+                description: 'Every batch undergoes rigorous laboratory testing for purity and potency.',
+              },
+              {
+                icon: FaShieldAlt,
+                title: 'Safety Certified',
+                description: 'FSSAI, ISO, HACCP, GMP, and organic certifications ensure compliance.',
+              },
+              {
+                icon: FaCheckCircle,
+                title: 'Quality Assured',
+                description: 'Stringent quality control at every step from sourcing to delivery.',
+              },
+            ].map((pillar) => (
+              <div key={pillar.title} className="card p-6 text-center">
+                <div className="w-14 h-14 bg-primary-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <pillar.icon className="text-primary-600 text-2xl" />
                 </div>
-              ))}
-            </div>
+                <h3 className="text-xl font-bold text-gray-900 mb-2">{pillar.title}</h3>
+                <p className="text-gray-600 text-sm leading-relaxed">{pillar.description}</p>
+              </div>
+            ))}
           </div>
-        </section>
+        </div>
+      </section>
 
-        <section className="py-16 bg-gray-50">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 className="section-heading text-center mb-12">Our Quality Process</h2>
-            <div className="grid md:grid-cols-3 gap-8">
-              {[
-                {
-                  step: '01',
-                  title: 'Sourcing',
-                  description: 'We carefully select our raw materials from trusted and verified sources, ensuring the finest quality herbal ingredients.',
-                },
-                {
-                  step: '02',
-                  title: 'Processing',
-                  description: 'Our processing follows strict quality protocols, using modern equipment while maintaining traditional methods.',
-                },
-                {
-                  step: '03',
-                  title: 'Testing & Dispatch',
-                  description: 'Every batch is tested and documented before dispatch, ensuring you receive only the highest quality products.',
-                },
-              ].map((step) => (
-                <div key={step.step} className="bg-white rounded-2xl p-8 shadow-sm border border-gray-100">
-                  <div className="text-5xl font-bold text-primary-100 mb-4">{step.step}</div>
-                  <h3 className="text-xl font-bold text-gray-900 mb-3">{step.title}</h3>
-                  <p className="text-gray-600">{step.description}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-      </div>
+      {/* Certifications Slider */}
+      <CertificationsSlider />
+
       <CTASection />
       <Footer />
       <WhatsAppFloat />
