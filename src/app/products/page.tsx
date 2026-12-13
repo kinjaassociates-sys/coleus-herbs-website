@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Navbar from '@/components/ui/Navbar'
 import Footer from '@/components/ui/Footer'
 import WhatsAppFloat from '@/components/ui/WhatsAppFloat'
-import FeaturedProducts from '@/components/sections/FeaturedProducts'
+import ProductSlider from '@/components/sections/ProductSlider'
 import { COMPANY_INFO } from '@/lib/company'
 
 export const metadata: Metadata = {
@@ -25,7 +25,7 @@ export default function ProductsPage() {
             </p>
           </div>
         </section>
-        <FeaturedProducts />
+        <ProductSlider />
       </div>
       <Footer />
       <WhatsAppFloat />
