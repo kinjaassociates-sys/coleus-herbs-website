@@ -66,7 +66,7 @@ export default function MarketplaceAvailability() {
         {/* Trust Badge */}
         <div className="mt-12 text-center">
           <p className="text-sm text-gray-500">
-            Official COLEUS HERBS store on all platforms • Secure payments • Fast delivery
+            COLEUS HERBS products will soon be available on leading e-commerce platforms.
           </p>
         </div>
       </div>

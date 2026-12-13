@@ -14,13 +14,13 @@ export default function CertificationLogos() {
         {/* Section Header */}
         <div className="text-center mb-12">
           <span className="inline-block text-sm font-medium text-primary-600 bg-primary-50 px-4 py-1.5 rounded-full mb-4">
-            Trusted & Certified
+            Quality Standards
           </span>
           <h2 className="text-3xl md:text-4xl font-serif font-bold text-gray-900 mb-4">
             Certifications & Recognitions
           </h2>
           <p className="text-gray-600 max-w-2xl mx-auto">
-            Recognized by leading government bodies and international organizations for quality, safety, and export excellence.
+            We adhere to stringent quality and compliance standards across our manufacturing and export operations.
           </p>
         </div>
 
