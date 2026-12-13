@@ -10,6 +10,11 @@ export interface Product {
   image: string
   color: string
   icon: string
+  marketplaceUrls?: {
+    amazon?: string
+    flipkart?: string
+    meesho?: string
+  }
 }
 
 export const products: Product[] = [

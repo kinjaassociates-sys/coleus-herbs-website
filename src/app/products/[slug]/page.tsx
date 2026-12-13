@@ -10,6 +10,7 @@ import Link from 'next/link'
 import { FaWhatsapp, FaArrowLeft, FaCheck, FaClipboardList, FaBoxOpen } from 'react-icons/fa'
 import { FaChevronRight } from 'react-icons/fa'
 import ProductImage from '@/components/ui/ProductImage'
+import MarketplaceButtons from '@/components/ui/MarketplaceButtons'
 
 interface ProductPageProps {
   params: { slug: string }
@@ -132,6 +133,16 @@ export default function ProductPage({ params }: ProductPageProps) {
                     </span>
                   ))}
                 </div>
+              </div>
+
+              {/* Marketplace Buy Buttons */}
+              <div className="mb-6">
+                <MarketplaceButtons
+                  amazonUrl={product.marketplaceUrls?.amazon}
+                  flipkartUrl={product.marketplaceUrls?.flipkart}
+                  meeshoUrl={product.marketplaceUrls?.meesho}
+                  productName={product.name}
+                />
               </div>
 
               {/* CTA Buttons */}
