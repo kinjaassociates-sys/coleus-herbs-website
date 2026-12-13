@@ -86,7 +86,7 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
   }
 
   return {
-    title: `${product.name} | ${COMPANY_INFO.name}`,
+    title: `${product.name}`,
     description: `${product.description} Available in multiple packaging sizes. Contact us for bulk orders and wholesale enquiries.`,
     keywords: [product.name, product.category, product.shortName + ' powder supplier', product.shortName + ' wholesale', 'bulk ' + product.shortName],
     alternates: {

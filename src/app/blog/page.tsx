@@ -7,7 +7,7 @@ import Link from 'next/link'
 import { FaArrowRight, FaCalendar, FaUser } from 'react-icons/fa'
 
 export const metadata: Metadata = {
-  title: `Herbal Knowledge Blog | ${COMPANY_INFO.name}`,
+  title: 'Herbal Knowledge Blog',
   description: `Learn about herbal products, Ayurvedic ingredients, natural wellness, and industry insights from ${COMPANY_INFO.name}.`,
 }
 

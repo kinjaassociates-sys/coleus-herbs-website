@@ -8,7 +8,7 @@ import { COMPANY_INFO } from '@/lib/company'
 import { FaGlobeAmericas, FaShip, FaFileExport, FaShieldAlt } from 'react-icons/fa'
 
 export const metadata: Metadata = {
-  title: `Export & International Business | ${COMPANY_INFO.name}`,
+  title: 'Export & International Business',
   description: `${COMPANY_INFO.name} offers herbal product export services. We supply premium herbal powders and Ayurvedic ingredients to international markets with full documentation.`,
 }
 

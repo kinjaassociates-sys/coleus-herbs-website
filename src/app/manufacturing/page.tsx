@@ -7,7 +7,7 @@ import { COMPANY_INFO } from '@/lib/company'
 import { FaIndustry, FaCogs, FaLeaf } from 'react-icons/fa'
 
 export const metadata: Metadata = {
-  title: `Manufacturing | ${COMPANY_INFO.name}`,
+  title: 'Manufacturing',
   description: `Learn about ${COMPANY_INFO.name}'s manufacturing and processing capabilities for herbal products.`,
 }
 

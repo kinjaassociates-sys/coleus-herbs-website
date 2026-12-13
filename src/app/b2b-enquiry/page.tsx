@@ -8,7 +8,7 @@ import { COMPANY_INFO } from '@/lib/company'
 import { FaBolt, FaTags, FaTruck, FaHandshake } from 'react-icons/fa'
 
 export const metadata: Metadata = {
-  title: `B2B & Wholesale Enquiry | ${COMPANY_INFO.name}`,
+  title: 'B2B & Wholesale Enquiry',
   description: `Bulk orders, wholesale partnerships, private label, distributor and retailer enquiries. ${COMPANY_INFO.name} supports B2B and wholesale business partnerships.`,
 }
 

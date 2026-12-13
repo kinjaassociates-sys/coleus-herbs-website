@@ -6,7 +6,7 @@ import ProductSlider from '@/components/sections/ProductSlider'
 import { COMPANY_INFO } from '@/lib/company'
 
 export const metadata: Metadata = {
-  title: `Our Products | ${COMPANY_INFO.name}`,
+  title: 'Our Products',
   description: `Browse our complete range of premium herbal products including Neem Powder, Ashwagandha Powder, Amla Powder, Moringa Powder, Tulsi Powder, and more. B2B and wholesale supplier.`,
 }
 

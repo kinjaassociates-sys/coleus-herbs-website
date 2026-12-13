@@ -7,7 +7,7 @@ import { COMPANY_INFO } from '@/lib/company'
 import { FaLeaf, FaHeart, FaBullseye, FaUsers, FaHandshake } from 'react-icons/fa'
 
 export const metadata: Metadata = {
-  title: `About Us | ${COMPANY_INFO.name}`,
+  title: 'About Us',
   description: `Learn about ${COMPANY_INFO.name} — your trusted partner in premium herbal products, Ayurvedic ingredients, and natural wellness solutions.`,
 }
 

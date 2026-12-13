@@ -5,7 +5,7 @@ import WhatsAppFloat from '@/components/ui/WhatsAppFloat'
 import { COMPANY_INFO } from '@/lib/company'
 
 export const metadata: Metadata = {
-  title: `Terms & Conditions | ${COMPANY_INFO.name}`,
+  title: 'Terms & Conditions',
   description: `Terms and conditions for ${COMPANY_INFO.name}. Please read before using our website or services.`,
 }
 

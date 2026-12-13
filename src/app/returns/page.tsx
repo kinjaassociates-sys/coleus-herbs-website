@@ -5,7 +5,7 @@ import WhatsAppFloat from '@/components/ui/WhatsAppFloat'
 import { COMPANY_INFO } from '@/lib/company'
 
 export const metadata: Metadata = {
-  title: `Return & Refund Policy | ${COMPANY_INFO.name}`,
+  title: 'Return & Refund Policy',
   description: `Return and refund policy of ${COMPANY_INFO.name}. Learn about our return terms for B2B orders.`,
 }
 

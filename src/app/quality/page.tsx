@@ -7,7 +7,7 @@ import { COMPANY_INFO } from '@/lib/company'
 import { FaCheckCircle, FaLeaf, FaFlask, FaShieldAlt } from 'react-icons/fa'
 
 export const metadata: Metadata = {
-  title: `Our Quality | ${COMPANY_INFO.name}`,
+  title: 'Our Quality',
   description: `At ${COMPANY_INFO.name}, quality is our top priority. Learn about our quality control process, certifications, and commitment to excellence in herbal products.`,
 }
 

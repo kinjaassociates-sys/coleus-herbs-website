@@ -8,7 +8,7 @@ import { COMPANY_INFO } from '@/lib/company'
 import { FaPhone, FaEnvelope, FaWhatsapp, FaMapMarkerAlt, FaClock, FaGlobeAmericas } from 'react-icons/fa'
 
 export const metadata: Metadata = {
-  title: `Contact Us | ${COMPANY_INFO.name}`,
+  title: 'Contact Us',
   description: `Get in touch with ${COMPANY_INFO.name} for herbal product enquiries, B2B partnerships, wholesale orders, and export queries.`,
 }
 

@@ -7,7 +7,7 @@ import { COMPANY_INFO } from '@/lib/company'
 import { FaLeaf, FaAward, FaTruck, FaUsers, FaHandshake, FaGlobeAmericas, FaClock, FaShieldAlt } from 'react-icons/fa'
 
 export const metadata: Metadata = {
-  title: `Why Choose Us | ${COMPANY_INFO.name}`,
+  title: 'Why Choose Us',
   description: `Discover why ${COMPANY_INFO.name} is the preferred herbal products supplier. Quality, reliability, and long-term partnerships.`,
 }
 
