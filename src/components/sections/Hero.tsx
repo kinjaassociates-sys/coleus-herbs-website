@@ -1,7 +1,6 @@
 'use client'
 
 import Link from 'next/link'
-import Image from 'next/image'
 import { FaLeaf, FaWhatsapp, FaArrowRight } from 'react-icons/fa'
 import { COMPANY_INFO } from '@/lib/company'
 
@@ -26,7 +25,7 @@ export default function Hero() {
         </div>
 
         {/* Hero Text Content */}
-        <div className="text-center max-w-4xl mx-auto mb-6">
+        <div className="text-center max-w-4xl mx-auto mb-10">
           <h1 className="text-3xl md:text-5xl lg:text-6xl font-serif font-bold text-gray-900 mb-6 leading-tight">
             {COMPANY_INFO.tagline}
           </h1>
@@ -50,20 +49,6 @@ export default function Hero() {
               <FaWhatsapp className="mr-2" size={18} />
               Get a Quote
             </a>
-          </div>
-        </div>
-
-        {/* Full Width Banner Image */}
-        <div className="relative w-full mb-8">
-          <div className="relative w-full aspect-[16/9] md:aspect-[2/1] rounded-2xl overflow-hidden">
-            <Image
-              src="/images/hero-banner.webp"
-              alt="Coleus Herbs Product Range"
-              fill
-              priority
-              className="object-contain bg-white"
-              sizes="100vw"
-            />
           </div>
         </div>
 
