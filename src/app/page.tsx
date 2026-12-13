@@ -4,6 +4,7 @@ import Footer from '@/components/ui/Footer'
 import WhatsAppFloat from '@/components/ui/WhatsAppFloat'
 import Hero from '@/components/sections/Hero'
 import MarketplaceAvailability from '@/components/sections/MarketplaceAvailability'
+import CertificationLogos from '@/components/sections/CertificationLogos'
 import CTASection from '@/components/sections/CTASection'
 import { COMPANY_INFO } from '@/lib/company'
 
@@ -19,6 +20,7 @@ export default function Home() {
       <Navbar />
       <Hero />
       <MarketplaceAvailability />
+      <CertificationLogos />
       <CTASection />
       <Footer />
       <WhatsAppFloat />
