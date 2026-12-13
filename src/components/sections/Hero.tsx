@@ -1,9 +1,7 @@
 'use client'
 
 import { useState, useEffect, useRef, useCallback } from 'react'
-import Link from 'next/link'
 import Image from 'next/image'
-import { FaLeaf, FaWhatsapp, FaArrowRight } from 'react-icons/fa'
 import { COMPANY_INFO } from '@/lib/company'
 
 const sliderImages = [
@@ -69,71 +67,23 @@ export default function Hero() {
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* Hero Main Product Image - Full Width */}
-        <div className="relative w-full max-w-5xl mx-auto mb-10">
-          <div className="relative w-full aspect-[16/9] md:aspect-[2/1] rounded-2xl overflow-hidden bg-white shadow-lg">
-            <Image
-              src="/images/hero-main.webp"
-              alt="Coleus Herbs Product Range"
-              fill
-              priority
-              className="object-contain p-4 md:p-8"
-            />
-          </div>
-        </div>
-
-        {/* Hero Text Content */}
-        <div className="text-center max-w-4xl mx-auto mb-10">
-          <h1 className="text-3xl md:text-5xl lg:text-6xl font-serif font-bold text-gray-900 mb-6 leading-tight">
-            {COMPANY_INFO.tagline}
-          </h1>
-          <p className="text-lg md:text-xl text-gray-600 mb-8 leading-relaxed max-w-3xl mx-auto">
-            {COMPANY_INFO.name} — Your trusted partner for premium herbal powders, Ayurvedic ingredients, and natural wellness products. Serving B2B, wholesale, and export markets worldwide.
-          </p>
-          <div className="flex flex-wrap justify-center gap-4">
-            <Link href="/products" className="btn-primary">
-              Explore Products
-              <FaArrowRight className="ml-2" size={16} />
-            </Link>
-            <Link href="/contact" className="btn-secondary">
-              Contact Us
-            </Link>
-            <a
-              href={`https://wa.me/${COMPANY_INFO.whatsapp}?text=Hello%20${COMPANY_INFO.name},%20I%20would%20like%20a%20quote.`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-whatsapp"
-            >
-              <FaWhatsapp className="mr-2" size={18} />
-              Get a Quote
-            </a>
-          </div>
-        </div>
-
-        {/* Trust Indicators */}
-        <div className="flex flex-wrap justify-center gap-6 md:gap-10 text-sm text-gray-600 mb-8">
-          <div className="flex items-center gap-2">
-            <div className="w-8 h-8 bg-primary-100 rounded-full flex items-center justify-center">
-              <span className="text-primary-600 font-bold text-xs">✓</span>
+        {/* Hero Main Product Image - Centered */}
+        <div className="py-12">
+          <div className="relative w-full max-w-4xl mx-auto">
+            <div className="relative w-full aspect-[16/9] md:aspect-[2/1] rounded-2xl overflow-hidden bg-white shadow-lg">
+              <Image
+                src="/images/hero-main.webp"
+                alt="Coleus Herbs Product Range"
+                fill
+                priority
+                className="object-contain p-4 md:p-8"
+              />
             </div>
-            <span>Premium Quality</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <div className="w-8 h-8 bg-primary-100 rounded-full flex items-center justify-center">
-              <span className="text-primary-600 font-bold text-xs">✓</span>
-            </div>
-            <span>B2B & Export Ready</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <div className="w-8 h-8 bg-primary-100 rounded-full flex items-center justify-center">
-              <span className="text-primary-600 font-bold text-xs">✓</span>
-            </div>
-            <span>100% Natural</span>
           </div>
         </div>
 
         {/* Auto-sliding Product Image Carousel */}
-        <div className="pb-12">
+        <div className="pb-16">
           <div className="max-w-5xl mx-auto">
             <div
               className="relative overflow-hidden rounded-2xl"
@@ -177,13 +127,6 @@ export default function Hero() {
               ))}
             </div>
           </div>
-        </div>
-      </div>
-
-      {/* Scroll Indicator */}
-      <div className="flex justify-center pb-8">
-        <div className="w-8 h-12 border-2 border-gray-400 rounded-full flex justify-center">
-          <div className="w-1.5 h-3 bg-gray-400 rounded-full mt-2 animate-pulse" />
         </div>
       </div>
     </section>
