@@ -2,8 +2,8 @@
   "version": "0.0.1",
   "configurations": [
     {
-      "name": "coleus-live",
-      "url": "https://coleus-herbs-website.vercel.app"
+      "name": "coleus-local",
+      "url": "http://localhost:3000"
     }
   ]
 }
