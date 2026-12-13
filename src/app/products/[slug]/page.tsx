@@ -48,16 +48,6 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
       url: baseUrl,
     },
     category: product.category,
-    offers: {
-      '@type': 'Offer',
-      priceCurrency: 'INR',
-      availability: 'https://schema.org/InStock',
-      seller: {
-        '@type': 'Organization',
-        name: COMPANY_INFO.name,
-      },
-      url: productUrl,
-    },
   }
 
   const breadcrumbJsonLd = {
@@ -122,13 +112,6 @@ export default function ProductPage({ params }: ProductPageProps) {
     brand: { '@type': 'Brand', name: COMPANY_INFO.name },
     manufacturer: { '@type': 'Organization', name: COMPANY_INFO.name, url: baseUrl },
     category: product.category,
-    offers: {
-      '@type': 'Offer',
-      priceCurrency: 'INR',
-      availability: 'https://schema.org/InStock',
-      seller: { '@type': 'Organization', name: COMPANY_INFO.name },
-      url: productUrl,
-    },
   }
 
   const breadcrumbJsonLd = {
