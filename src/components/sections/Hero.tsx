@@ -69,14 +69,6 @@ export default function Hero() {
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* Top Badge */}
-        <div className="flex justify-center pt-8 pb-4">
-          <div className="inline-flex items-center gap-2 bg-primary-100 text-primary-700 px-4 py-2 rounded-full">
-            <FaLeaf size={14} />
-            <span className="text-sm font-medium">Trusted Herbal Products Supplier</span>
-          </div>
-        </div>
-
         {/* Hero Main Product Image - Full Width */}
         <div className="relative w-full max-w-5xl mx-auto mb-10">
           <div className="relative w-full aspect-[16/9] md:aspect-[2/1] rounded-2xl overflow-hidden bg-white shadow-lg">
