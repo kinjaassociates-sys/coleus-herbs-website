@@ -3,6 +3,7 @@ import { COMPANY_INFO } from '@/lib/company'
 
 export default function robots(): MetadataRoute.Robots {
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.coleusherbs.com'
+  const hostname = new URL(baseUrl).host
 
   return {
     rules: [
@@ -13,6 +14,6 @@ export default function robots(): MetadataRoute.Robots {
       },
     ],
     sitemap: `${baseUrl}/sitemap.xml`,
-    host: baseUrl,
+    host: hostname,
   }
 }

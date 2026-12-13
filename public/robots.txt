@@ -4,13 +4,5 @@ Disallow: /api/
 Disallow: /_next/
 Disallow: /private/
 
+Host: www.coleusherbs.com
 Sitemap: https://www.coleusherbs.com/sitemap.xml
-
-# Crawl-delay for polite bots
-Crawl-delay: 1
-
-# Block common admin paths
-Disallow: /admin
-Disallow: /dashboard
-Disallow: /login
-Disallow: /register
