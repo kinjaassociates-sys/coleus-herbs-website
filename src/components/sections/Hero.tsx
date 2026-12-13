@@ -72,24 +72,13 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* Right Content - Featured Products */}
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 animate-slide-up">
-            {products.slice(0, 6).map((product, index) => (
-              <Link
-                key={product.slug}
-                href={`/products/${product.slug}`}
-                className="card p-4 text-center group"
-                style={{ animationDelay: `${index * 100}ms` }}
-              >
-                <div className={`w-20 h-20 mx-auto mb-3 rounded-full bg-${product.color}-100 flex items-center justify-center text-3xl group-hover:scale-110 transition-transform duration-300`}>
-                  {product.icon}
-                </div>
-                <h3 className="font-semibold text-sm text-gray-900 group-hover:text-primary-600 transition-colors">
-                  {product.shortName}
-                </h3>
-                <p className="text-xs text-gray-500 mt-1">{product.category}</p>
-              </Link>
-            ))}
+          {/* Right Content - Product Group Image */}
+          <div className="animate-slide-up">
+            <img
+              src="/images/products-group-hero.webp"
+              alt="Coleus Herbs Product Range"
+              className="w-full h-auto max-h-[500px] object-contain drop-shadow-xl"
+            />
           </div>
         </div>
       </div>
