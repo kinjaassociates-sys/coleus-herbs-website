@@ -33,7 +33,7 @@ export default function MarketplaceAvailability() {
             Available on Your Favourite Marketplaces
           </h2>
           <p className="text-gray-600 max-w-2xl mx-auto">
-            Shop our premium herbal products on India's most trusted e-commerce platforms. Fast delivery, secure payments, and genuine products guaranteed.
+            COLEUS HERBS products will soon be available on leading e-commerce platforms.
           </p>
         </div>
 
@@ -52,9 +52,6 @@ export default function MarketplaceAvailability() {
               <h3 className="text-xl font-bold text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">
                 {marketplace.name}
               </h3>
-              <p className="text-sm text-gray-600 mb-4">
-                Shop on {marketplace.name}
-              </p>
 
               <span className={`inline-block px-6 py-2.5 text-white rounded-lg font-medium ${marketplace.color} transition-colors`}>
                 Coming Soon
@@ -63,12 +60,6 @@ export default function MarketplaceAvailability() {
           ))}
         </div>
 
-        {/* Trust Badge */}
-        <div className="mt-12 text-center">
-          <p className="text-sm text-gray-500">
-            COLEUS HERBS products will soon be available on leading e-commerce platforms.
-          </p>
-        </div>
       </div>
     </section>
   )

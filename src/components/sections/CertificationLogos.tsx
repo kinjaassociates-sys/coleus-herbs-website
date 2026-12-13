@@ -17,10 +17,10 @@ export default function CertificationLogos() {
             Quality Standards
           </span>
           <h2 className="text-3xl md:text-4xl font-serif font-bold text-gray-900 mb-4">
-            Certifications & Recognitions
+            Our Certifications
           </h2>
           <p className="text-gray-600 max-w-2xl mx-auto">
-            We adhere to stringent quality and compliance standards across our manufacturing and export operations.
+            Certification marks associated with our manufacturing and export operations are displayed below.
           </p>
         </div>
 
@@ -45,12 +45,6 @@ export default function CertificationLogos() {
           ))}
         </div>
 
-        {/* Trust Note */}
-        <div className="mt-10 text-center">
-          <p className="text-sm text-gray-500 max-w-2xl mx-auto">
-            These certifications reflect our commitment to maintaining the highest standards in manufacturing, quality control, and export compliance.
-          </p>
-        </div>
       </div>
     </section>
   )
