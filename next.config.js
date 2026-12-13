@@ -16,8 +16,8 @@ const nextConfig = {
   poweredByHeader: false,
   // Environment variables
   env: {
-    NEXT_PUBLIC_SITE_URL: process.env.NEXT_PUBLIC_SITE_URL || 'https://www.colaxhub.com',
-    NEXT_PUBLIC_COMPANY_NAME: process.env.NEXT_PUBLIC_COMPANY_NAME || 'COLAX HUB PRIVATE LIMITED',
+    NEXT_PUBLIC_SITE_URL: process.env.NEXT_PUBLIC_SITE_URL || 'https://www.coleusherbs.com',
+    NEXT_PUBLIC_COMPANY_NAME: process.env.NEXT_PUBLIC_COMPANY_NAME || 'COLEUS HERBS PRIVATE LIMITED',
   },
 }
 

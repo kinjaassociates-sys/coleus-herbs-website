@@ -29,10 +29,73 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
     return { title: 'Product Not Found' }
   }
 
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.coleusherbs.com'
+  const productUrl = `${baseUrl}/products/${params.slug}`
+
+  const productJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: product.name,
+    description: product.description,
+    url: productUrl,
+    brand: {
+      '@type': 'Brand',
+      name: COMPANY_INFO.name,
+    },
+    manufacturer: {
+      '@type': 'Organization',
+      name: COMPANY_INFO.name,
+      url: baseUrl,
+    },
+    category: product.category,
+    offers: {
+      '@type': 'Offer',
+      priceCurrency: 'INR',
+      availability: 'https://schema.org/InStock',
+      seller: {
+        '@type': 'Organization',
+        name: COMPANY_INFO.name,
+      },
+      url: productUrl,
+    },
+  }
+
+  const breadcrumbJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: 'Home',
+        item: baseUrl,
+      },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: 'Products',
+        item: `${baseUrl}/products`,
+      },
+      {
+        '@type': 'ListItem',
+        position: 3,
+        name: product.name,
+        item: productUrl,
+      },
+    ],
+  }
+
   return {
     title: `${product.name} | ${COMPANY_INFO.name}`,
     description: `${product.description} Available in multiple packaging sizes. Contact us for bulk orders and wholesale enquiries.`,
     keywords: [product.name, product.category, product.shortName + ' powder supplier', product.shortName + ' wholesale', 'bulk ' + product.shortName],
+    alternates: {
+      canonical: productUrl,
+    },
+    other: {
+      'product-jsonld': JSON.stringify(productJsonLd),
+      'breadcrumb-jsonld': JSON.stringify(breadcrumbJsonLd),
+    },
   }
 }
 
@@ -47,8 +110,49 @@ export default function ProductPage({ params }: ProductPageProps) {
     .filter((p) => p.category === product.category && p.slug !== product.slug)
     .slice(0, 3)
 
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.coleusherbs.com'
+  const productUrl = `${baseUrl}/products/${params.slug}`
+
+  const productJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: product.name,
+    description: product.description,
+    url: productUrl,
+    brand: { '@type': 'Brand', name: COMPANY_INFO.name },
+    manufacturer: { '@type': 'Organization', name: COMPANY_INFO.name, url: baseUrl },
+    category: product.category,
+    offers: {
+      '@type': 'Offer',
+      priceCurrency: 'INR',
+      availability: 'https://schema.org/InStock',
+      seller: { '@type': 'Organization', name: COMPANY_INFO.name },
+      url: productUrl,
+    },
+  }
+
+  const breadcrumbJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: baseUrl },
+      { '@type': 'ListItem', position: 2, name: 'Products', item: `${baseUrl}/products` },
+      { '@type': 'ListItem', position: 3, name: product.name, item: productUrl },
+    ],
+  }
+
   return (
     <main>
+      {/* JSON-LD Structured Data */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
+
       <Navbar />
 
       {/* Breadcrumb */}

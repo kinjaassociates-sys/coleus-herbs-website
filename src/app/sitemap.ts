@@ -3,7 +3,7 @@ import { products, getAllProductSlugs } from '@/lib/products'
 import { COMPANY_INFO } from '@/lib/company'
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.colaxhub.com'
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.coleusherbs.com'
 
   const staticPages = [
     { url: baseUrl, priority: 1, changeFrequency: 'weekly' as const },

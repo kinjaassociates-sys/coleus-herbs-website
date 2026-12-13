@@ -46,7 +46,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'en_IN',
-    url: process.env.NEXT_PUBLIC_SITE_URL || 'https://www.colaxhub.com',
+    url: process.env.NEXT_PUBLIC_SITE_URL || 'https://www.coleusherbs.com',
     siteName: COMPANY_INFO.name,
     title: `${COMPANY_INFO.name} | Premium Herbal Products`,
     description: 'Leading supplier of premium herbal products, Ayurvedic ingredients, and natural wellness solutions. B2B, wholesale, and export partner.',
@@ -72,6 +72,15 @@ export const metadata: Metadata = {
   manifest: '/manifest.json',
   alternates: {
     canonical: '/',
+    languages: {
+      'en-in': '/',
+      'en-us': '/',
+      'en-gb': '/',
+      'en-ae': '/',
+      'en-ca': '/',
+      'en-au': '/',
+      'x-default': '/',
+    },
   },
 }
 
@@ -80,8 +89,66 @@ export default function RootLayout({
 }: {
   children: React.ReactNode
 }) {
+  const organizationJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: COMPANY_INFO.name,
+    url: process.env.NEXT_PUBLIC_SITE_URL || 'https://www.coleusherbs.com',
+    logo: COMPANY_INFO.logo,
+    description: 'Leading supplier of premium herbal products, Ayurvedic ingredients, and natural wellness solutions. B2B, wholesale, and export partner.',
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: COMPANY_INFO.address.street,
+      addressLocality: COMPANY_INFO.address.city,
+      addressRegion: COMPANY_INFO.address.state,
+      postalCode: COMPANY_INFO.address.pincode,
+      addressCountry: 'IN',
+    },
+    contactPoint: {
+      '@type': 'ContactPoint',
+      telephone: COMPANY_INFO.phone,
+      contactType: 'sales',
+      availableLanguage: ['English', 'Hindi'],
+    },
+    sameAs: [
+      COMPANY_INFO.social.facebook,
+      COMPANY_INFO.social.instagram,
+      COMPANY_INFO.social.linkedin,
+    ],
+  }
+
+  const websiteJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: COMPANY_INFO.name,
+    url: process.env.NEXT_PUBLIC_SITE_URL || 'https://www.coleusherbs.com',
+    description: 'Leading supplier of premium herbal products, Ayurvedic ingredients, and natural wellness solutions.',
+    publisher: {
+      '@type': 'Organization',
+      name: COMPANY_INFO.name,
+    },
+    potentialAction: {
+      '@type': 'SearchAction',
+      target: {
+        '@type': 'EntryPoint',
+        urlTemplate: `${process.env.NEXT_PUBLIC_SITE_URL || 'https://www.coleusherbs.com'}/products?q={search_term_string}`,
+      },
+      'query-input': 'required name=search_term_string',
+    },
+  }
+
   return (
     <html lang="en">
+      <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
+        />
+      </head>
       <body>
         {children}
       </body>

@@ -4,7 +4,7 @@ Disallow: /api/
 Disallow: /_next/
 Disallow: /private/
 
-Sitemap: https://www.colaxhub.com/sitemap.xml
+Sitemap: https://www.coleusherbs.com/sitemap.xml
 
 # Crawl-delay for polite bots
 Crawl-delay: 1

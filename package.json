@@ -1,8 +1,8 @@
 {
-  "name": "colax-hub-website",
+  "name": "coleus-herbs-website",
   "version": "1.0.0",
   "private": true,
-  "description": "COLAX HUB PRIVATE LIMITED - Premium Herbal Products & Natural Wellness Company",
+  "description": "COLEUS HERBS PRIVATE LIMITED - Premium Herbal Products & Natural Wellness Company",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

@@ -64,7 +64,7 @@ npm install
    ```
 
    Update the values in `.env.local`:
-   - `NEXT_PUBLIC_SITE_URL` - Your domain (e.g., https://www.colaxhub.com)
+   - `NEXT_PUBLIC_SITE_URL` - Your domain (e.g., https://www.coleusherbs.com)
    - `NEXT_PUBLIC_EMAIL` - Your business email
    - `NEXT_PUBLIC_PHONE` - Your business phone
    - `NEXT_PUBLIC_WHATSAPP` - Your WhatsApp number (without + sign)
@@ -230,9 +230,9 @@ The enquiry forms currently use a mock submission. To make them functional:
 ## 📞 Support
 
 For questions or support, contact us at:
-- Email: info@colaxhub.com
-- Phone: +91 98765 43210
-- WhatsApp: +91 98765 43210
+- Email: info@coleusherbs.com
+- Phone: +91 92522 67607
+- WhatsApp: +91 92522 67607
 
 ## 📄 License
 

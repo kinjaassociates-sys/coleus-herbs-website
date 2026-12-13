@@ -2,7 +2,7 @@ import { MetadataRoute } from 'next'
 import { COMPANY_INFO } from '@/lib/company'
 
 export default function robots(): MetadataRoute.Robots {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.colaxhub.com'
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.coleusherbs.com'
 
   return {
     rules: [

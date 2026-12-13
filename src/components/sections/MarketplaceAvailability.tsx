@@ -5,19 +5,16 @@ import Image from 'next/image'
 const marketplaces = [
   {
     name: 'Amazon',
-    href: '#',
     logo: '/images/marketplaces/amazon.svg',
     color: 'bg-orange-500 hover:bg-orange-600',
   },
   {
     name: 'Flipkart',
-    href: '#',
     logo: '/images/marketplaces/flipkart.svg',
     color: 'bg-blue-500 hover:bg-blue-600',
   },
   {
     name: 'Meesho',
-    href: '#',
     logo: '/images/marketplaces/meesho.svg',
     color: 'bg-pink-500 hover:bg-pink-600',
   },
@@ -43,12 +40,9 @@ export default function MarketplaceAvailability() {
         {/* Marketplace Cards */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto">
           {marketplaces.map((marketplace) => (
-            <a
+            <div
               key={marketplace.name}
-              href={marketplace.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="card p-6 text-center group hover:shadow-xl transition-all duration-300"
+              className="card p-6 text-center group"
             >
               {/* Logo Placeholder */}
               <div className="w-20 h-20 mx-auto mb-4 bg-white rounded-2xl shadow-sm flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
@@ -63,16 +57,16 @@ export default function MarketplaceAvailability() {
               </p>
 
               <span className={`inline-block px-6 py-2.5 text-white rounded-lg font-medium ${marketplace.color} transition-colors`}>
-                Visit {marketplace.name}
+                Coming Soon
               </span>
-            </a>
+            </div>
           ))}
         </div>
 
         {/* Trust Badge */}
         <div className="mt-12 text-center">
           <p className="text-sm text-gray-500">
-            ✓ Official COLEUS HERBS store on all platforms • Secure payments • Fast delivery
+            Official COLEUS HERBS store on all platforms • Secure payments • Fast delivery
           </p>
         </div>
       </div>
