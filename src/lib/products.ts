@@ -1,0 +1,223 @@
+export interface Product {
+  slug: string
+  name: string
+  shortName: string
+  category: string
+  description: string
+  benefits: string[]
+  applications: string[]
+  packagingSizes: string[]
+  image: string
+  color: string
+  icon: string
+}
+
+export const products: Product[] = [
+  {
+    slug: 'neem-powder',
+    name: 'Neem Powder',
+    shortName: 'Neem',
+    category: 'Herbal Powders',
+    description: 'Pure, finely ground Neem powder sourced from premium quality neem leaves. Rich in natural compounds and antioxidants, known for its traditional uses in skincare and wellness applications.',
+    benefits: ['Rich in antioxidants', 'Natural antibacterial properties', 'Supports skin health', 'Promotes healthy hair', 'Traditional Ayurvedic ingredient', 'Pure and chemical-free'],
+    applications: ['Skincare and face packs', 'Hair care formulations', 'Organic farming', 'Ayurvedic preparations', 'Natural pest control'],
+    packagingSizes: ['100g', '250g', '500g', '1kg', '5kg', '25kg', '50kg'],
+    image: '/images/products-group.webp',
+    color: 'green',
+    icon: '🌿',
+  },
+  {
+    slug: 'ashwagandha-powder',
+    name: 'Ashwagandha Powder',
+    shortName: 'Ashwagandha',
+    category: 'Ayurvedic Herbs',
+    description: 'Premium Ashwagandha powder from carefully selected roots. A revered adaptogenic herb in Ayurveda, known for its potential to support overall wellness and vitality.',
+    benefits: ['Adaptogenic herb', 'Supports energy levels', 'Helps manage stress', 'Rich in iron', 'Traditional Ayurvedic supplement', 'Pure root powder'],
+    applications: ['Dietary supplements', 'Ayurvedic formulations', 'Herbal teas and drinks', 'Wellness products', 'Functional foods'],
+    packagingSizes: ['100g', '250g', '500g', '1kg', '5kg', '25kg', '50kg'],
+    image: '/images/products-group.webp',
+    color: 'amber',
+    icon: '⚡',
+  },
+  {
+    slug: 'amla-powder',
+    name: 'Amla Powder',
+    shortName: 'Amla',
+    category: 'Herbal Powders',
+    description: 'Pure Amla powder made from dried Indian gooseberry. Exceptionally rich in Vitamin C and natural antioxidants, a cornerstone of Ayurvedic nutrition and wellness.',
+    benefits: ['Rich in Vitamin C', 'Powerful antioxidant', 'Supports immune health', 'Promotes healthy skin', 'Natural hair care ingredient', 'Nutrient-dense superfood'],
+    applications: ['Dietary supplements', 'Hair care products', 'Skincare formulations', 'Ayurvedic preparations', 'Herbal juices'],
+    packagingSizes: ['100g', '250g', '500g', '1kg', '5kg', '25kg', '50kg'],
+    image: '/images/products-group.webp',
+    color: 'yellow-green',
+    icon: '🍃',
+  },
+  {
+    slug: 'moringa-powder',
+    name: 'Moringa Powder',
+    shortName: 'Moringa',
+    category: 'Superfood Powders',
+    description: 'Nutrient-rich Moringa powder from organically grown Moringa oleifera leaves. A complete superfood packed with vitamins, minerals, and protein.',
+    benefits: ['Rich in vitamins and minerals', 'Complete plant protein', 'Natural energy booster', 'Supports nutrition', 'High antioxidant content', 'Gluten-free'],
+    applications: ['Nutritional supplements', 'Smoothies and shakes', 'Functional foods', 'Herbal teas', 'Animal feed additive'],
+    packagingSizes: ['100g', '250g', '500g', '1kg', '5kg', '25kg', '50kg'],
+    image: '/images/products-group.webp',
+    color: 'teal',
+    icon: '🌱',
+  },
+  {
+    slug: 'tulsi-powder',
+    name: 'Tulsi Powder',
+    shortName: 'Tulsi',
+    category: 'Herbal Powders',
+    description: 'Pure Tulsi (Holy Basil) powder made from premium quality dried leaves. A sacred herb in Ayurveda known for its wellness properties.',
+    benefits: ['Adaptogenic herb', 'Supports respiratory health', 'Rich in antioxidants', 'Traditional Ayurvedic herb', 'Natural wellness ingredient', 'Chemical-free processing'],
+    applications: ['Herbal teas', 'Ayurvedic preparations', 'Wellness supplements', 'Skincare products', 'Aromatherapy blends'],
+    packagingSizes: ['100g', '250g', '500g', '1kg', '5kg', '25kg', '50kg'],
+    image: '/images/products-group.webp',
+    color: 'emerald',
+    icon: '🪴',
+  },
+  {
+    slug: 'shikakai-powder',
+    name: 'Shikakai Powder',
+    shortName: 'Shikakai',
+    category: 'Herbal Hair Care',
+    description: 'Natural Shikakai powder from authentic Acacia concinna pods. A traditional Ayurvedic hair cleanser and conditioner for healthy hair.',
+    benefits: ['Natural hair cleanser', 'Strengthens hair', 'Conditions naturally', 'pH balanced', 'Free from harsh chemicals', 'Traditional hair care'],
+    applications: ['Hair care formulations', 'Natural shampoos', 'Hair packs', 'Conditioning treatments', 'Herbal hair products'],
+    packagingSizes: ['100g', '250g', '500g', '1kg', '5kg', '25kg', '50kg'],
+    image: '/images/products-group.webp',
+    color: 'brown',
+    icon: '💆',
+  },
+  {
+    slug: 'reetha-powder',
+    name: 'Reetha Powder',
+    shortName: 'Reetha',
+    category: 'Herbal Hair Care',
+    description: 'Pure Reetha (Soapnut) powder from natural soapnuts. A natural surfactant used for centuries as a gentle cleanser and hair care ingredient.',
+    benefits: ['Natural surfactant', 'Gentle cleansing action', 'Lice-repellent properties', 'Antifungal properties', 'Eco-friendly alternative', 'Chemical-free'],
+    applications: ['Natural shampoos', 'Hair care formulations', 'Skin cleansers', 'Laundry products', 'Herbal cleaning products'],
+    packagingSizes: ['100g', '250g', '500g', '1kg', '5kg', '25kg', '50kg'],
+    image: '/images/products-group.webp',
+    color: 'olive',
+    icon: '🧼',
+  },
+  {
+    slug: 'multani-mitti',
+    name: 'Multani Mitti',
+    shortName: 'Multani Mitti',
+    category: 'Natural Clays',
+    description: 'Premium Multani Mitti (Fuller\'s Earth) powder, a natural clay known for its oil-absorbing and purifying properties. Ideal for skincare and cosmetic applications.',
+    benefits: ['Absorbs excess oil', 'Deep skin cleansing', 'Natural exfoliant', 'Refines pores', 'Soothes skin irritation', '100% natural clay'],
+    applications: ['Face masks and packs', 'Skincare formulations', 'Cosmetic preparations', 'Oil absorbent', 'Natural cleanser'],
+    packagingSizes: ['100g', '250g', '500g', '1kg', '5kg', '25kg', '50kg'],
+    image: '/images/products-group.webp',
+    color: 'stone',
+    icon: '🏺',
+  },
+  {
+    slug: 'aloe-vera-powder',
+    name: 'Aloe Vera Powder',
+    shortName: 'Aloe Vera',
+    category: 'Herbal Powders',
+    description: 'Pure Aloe Vera powder from dehydrated inner leaf gel. Retains the natural goodness of aloe for use in skincare, haircare, and wellness products.',
+    benefits: ['Soothing properties', 'Hydrating for skin', 'Natural aloin-free', 'Rich in nutrients', 'Supports skin health', 'Pure inner leaf gel'],
+    applications: ['Skincare products', 'Hair care formulations', 'Cosmetic preparations', 'Beverage additives', 'Dietary supplements'],
+    packagingSizes: ['100g', '250g', '500g', '1kg', '5kg', '25kg', '50kg'],
+    image: '/images/products-group.webp',
+    color: 'light-green',
+    icon: '💚',
+  },
+  {
+    slug: 'indigo-powder',
+    name: 'Indigo Powder',
+    shortName: 'Indigo',
+    category: 'Herbal Powders',
+    description: 'Pure Indigo powder from natural Indigofera tinctoria leaves. A traditional herbal dye and care ingredient with natural conditioning properties.',
+    benefits: ['Natural herbal dye', 'Hair conditioning', 'Traditional use', 'Pure plant-based', 'Chemical-free', 'Natural origin'],
+    applications: ['Natural hair color', 'Hair care formulations', 'Textile dyeing', 'Herbal preparations', 'Beauty products'],
+    packagingSizes: ['100g', '250g', '500g', '1kg', '5kg', '25kg', '50kg'],
+    image: '/images/products-group.webp',
+    color: 'indigo',
+    icon: '💙',
+  },
+  {
+    slug: 'mehndi-powder',
+    name: 'Mehndi Powder',
+    shortName: 'Mehndi',
+    category: 'Herbal Hair Care',
+    description: 'Premium Mehndi (Henna) powder from finely ground Lawsonia inermis leaves. A traditional natural hair color and care product with conditioning benefits.',
+    benefits: ['Natural hair color', 'Conditions hair', 'Covers greys naturally', 'Safe and chemical-free', 'Traditional beauty ingredient', 'Pure henna powder'],
+    applications: ['Natural hair coloring', 'Hair care', 'Body art', 'Conditioning treatments', 'Herbal hair products'],
+    packagingSizes: ['100g', '250g', '500g', '1kg', '5kg', '25kg', '50kg'],
+    image: '/images/products-group.webp',
+    color: 'red',
+    icon: '🎨',
+  },
+  {
+    slug: 'bhringraj-powder',
+    name: 'Bhringraj Powder',
+    shortName: 'Bhringraj',
+    category: 'Ayurvedic Herbs',
+    description: 'Pure Bhringraj powder from Eclipta alba leaves. A revered Ayurvedic herb traditionally used for hair care and overall wellness.',
+    benefits: ['Traditional hair care herb', 'Supports healthy hair', 'Ayurvedic formulation', 'Rich in nutrients', 'Pure leaf powder', 'Chemical-free'],
+    applications: ['Hair care formulations', 'Ayurvedic preparations', 'Hair oils', 'Herbal supplements', 'Wellness products'],
+    packagingSizes: ['100g', '250g', '500g', '1kg', '5kg', '25kg', '50kg'],
+    image: '/images/products-group.webp',
+    color: 'green',
+    icon: '🌿',
+  },
+  {
+    slug: 'hibiscus-powder',
+    name: 'Hibiscus Powder',
+    shortName: 'Hibiscus',
+    category: 'Herbal Powders',
+    description: 'Pure Hibiscus powder from dried Hibiscus sabdariffa flowers and leaves. A beautiful and beneficial herb for hair care and wellness.',
+    benefits: ['Natural hair care', 'Rich in antioxidants', 'Supports healthy hair', 'Traditional beauty herb', 'Pure flower powder', 'Chemical-free'],
+    applications: ['Hair care formulations', 'Natural shampoos', 'Herbal teas', 'Skincare products', 'Ayurvedic preparations'],
+    packagingSizes: ['100g', '250g', '500g', '1kg', '5kg', '25kg', '50kg'],
+    image: '/images/products-group.webp',
+    color: 'red',
+    icon: '🌺',
+  },
+  {
+    slug: 'rosemary-leaves',
+    name: 'Rosemary Leaves',
+    shortName: 'Rosemary',
+    category: 'Herbal Powders',
+    description: 'Premium dried Rosemary leaves (Rosmarinus officinalis). A fragrant herb known for its culinary, aromatic, and wellness properties.',
+    benefits: ['Rich in antioxidants', 'Supports cognitive function', 'Natural fragrance', 'Culinary and wellness use', 'Pure dried leaves', 'Chemical-free'],
+    applications: ['Herbal teas', 'Aromatherapy', 'Culinary use', 'Hair care', 'Wellness products'],
+    packagingSizes: ['100g', '250g', '500g', '1kg', '5kg', '25kg', '50kg'],
+    image: '/images/products-group.webp',
+    color: 'green',
+    icon: '🌱',
+  },
+  {
+    slug: 'herbal-extracts',
+    name: 'Herbal Extracts',
+    shortName: 'Herbal Extracts',
+    category: 'Herbal Extracts',
+    description: 'Concentrated herbal extracts prepared using standardized extraction methods. Available in various forms including liquid extracts, dry extracts, and standardized formulations.',
+    benefits: ['Concentrated active compounds', 'Standardized quality', 'Consistent potency', 'Versatile applications', 'Scientifically prepared', 'Custom formulations available'],
+    applications: ['Pharmaceutical formulations', 'Dietary supplements', 'Cosmetic products', 'Functional foods', 'Research and development'],
+    packagingSizes: ['100g', '250g', '500g', '1kg', '5kg', '25kg'],
+    image: '/images/products-group.webp',
+    color: 'purple',
+    icon: '🧪',
+  },
+]
+
+export function getProductBySlug(slug: string): Product | undefined {
+  return products.find((p) => p.slug === slug)
+}
+
+export function getProductsByCategory(category: string): Product[] {
+  return products.filter((p) => p.category === category)
+}
+
+export function getAllProductSlugs(): string[] {
+  return products.map((p) => p.slug)
+}

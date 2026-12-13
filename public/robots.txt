@@ -1,0 +1,16 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /_next/
+Disallow: /private/
+
+Sitemap: https://www.colaxhub.com/sitemap.xml
+
+# Crawl-delay for polite bots
+Crawl-delay: 1
+
+# Block common admin paths
+Disallow: /admin
+Disallow: /dashboard
+Disallow: /login
+Disallow: /register

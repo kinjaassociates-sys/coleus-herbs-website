@@ -1,0 +1,186 @@
+import { Metadata } from 'next'
+import { notFound } from 'next/navigation'
+import Navbar from '@/components/ui/Navbar'
+import Footer from '@/components/ui/Footer'
+import WhatsAppFloat from '@/components/ui/WhatsAppFloat'
+import Image from 'next/image'
+import { getProductBySlug, products } from '@/lib/products'
+import { COMPANY_INFO } from '@/lib/company'
+import Link from 'next/link'
+import { FaWhatsapp, FaArrowLeft, FaCheck, FaClipboardList, FaBoxOpen } from 'react-icons/fa'
+import { FaChevronRight } from 'react-icons/fa'
+import ProductImage from '@/components/ui/ProductImage'
+
+interface ProductPageProps {
+  params: { slug: string }
+}
+
+export function generateStaticParams() {
+  return products.map((product) => ({
+    slug: product.slug,
+  }))
+}
+
+export async function generateMetadata({ params }: ProductPageProps): Promise<Metadata> {
+  const product = getProductBySlug(params.slug)
+
+  if (!product) {
+    return { title: 'Product Not Found' }
+  }
+
+  return {
+    title: `${product.name} | ${COMPANY_INFO.name}`,
+    description: `${product.description} Available in multiple packaging sizes. Contact us for bulk orders and wholesale enquiries.`,
+    keywords: [product.name, product.category, product.shortName + ' powder supplier', product.shortName + ' wholesale', 'bulk ' + product.shortName],
+  }
+}
+
+export default function ProductPage({ params }: ProductPageProps) {
+  const product = getProductBySlug(params.slug)
+
+  if (!product) {
+    notFound()
+  }
+
+  const relatedProducts = products
+    .filter((p) => p.category === product.category && p.slug !== product.slug)
+    .slice(0, 3)
+
+  return (
+    <main>
+      <Navbar />
+
+      {/* Breadcrumb */}
+      <div className="pt-20 bg-white border-b border-gray-100">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+          <nav className="flex items-center gap-2 text-sm text-gray-500">
+            <Link href="/" className="hover:text-primary-600">Home</Link>
+            <FaChevronRight size={12} />
+            <Link href="/products" className="hover:text-primary-600">Products</Link>
+            <FaChevronRight size={12} />
+            <span className="text-gray-900 font-medium">{product.name}</span>
+          </nav>
+        </div>
+      </div>
+
+      {/* Product Detail */}
+      <section className="py-12 md:py-16 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid lg:grid-cols-2 gap-12">
+            {/* Product Image */}
+            <div>
+              <div className={`w-full aspect-square bg-gradient-to-br from-primary-50 to-nature-100 rounded-2xl flex items-center justify-center overflow-hidden`}>
+                <span className="text-[120px]">{product.icon}</span>
+              </div>
+            </div>
+
+            {/* Product Info */}
+            <div>
+              <span className="inline-block text-sm font-medium text-primary-600 bg-primary-50 px-3 py-1 rounded-full mb-4">
+                {product.category}
+              </span>
+              <h1 className="text-3xl md:text-4xl font-serif font-bold text-gray-900 mb-4">
+                {product.name}
+              </h1>
+              <p className="text-lg text-gray-600 mb-6 leading-relaxed">
+                {product.description}
+              </p>
+
+              {/* Benefits */}
+              <div className="mb-8">
+                <h3 className="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2">
+                  <FaCheck className="text-primary-600" size={20} />
+                  Key Benefits
+                </h3>
+                <div className="grid sm:grid-cols-2 gap-3">
+                  {product.benefits.map((benefit) => (
+                    <div key={benefit} className="flex items-start gap-2">
+                      <div className="w-5 h-5 bg-primary-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                        <FaCheck size={10} className="text-primary-600" />
+                      </div>
+                      <span className="text-gray-600 text-sm">{benefit}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Applications */}
+              <div className="mb-8">
+                <h3 className="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2">
+                  <FaClipboardList className="text-primary-600" size={20} />
+                  Applications
+                </h3>
+                <div className="flex flex-wrap gap-2">
+                  {product.applications.map((app) => (
+                    <span key={app} className="text-sm text-gray-700 bg-gray-100 px-3 py-1.5 rounded-full">
+                      {app}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              {/* Packaging Sizes */}
+              <div className="mb-8">
+                <h3 className="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2">
+                  <FaBoxOpen className="text-primary-600" size={20} />
+                  Available Packaging Sizes
+                </h3>
+                <div className="flex flex-wrap gap-2">
+                  {product.packagingSizes.map((size) => (
+                    <span key={size} className="text-sm font-medium text-primary-700 bg-primary-50 border border-primary-200 px-3 py-1.5 rounded-full">
+                      {size}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              {/* CTA Buttons */}
+              <div className="flex flex-wrap gap-4">
+                <Link href="/b2b-enquiry" className="btn-primary">
+                  Enquire Now
+                </Link>
+                <a
+                  href={`https://wa.me/${COMPANY_INFO.whatsapp}?text=Hello,%20I%20am%20interested%20in%20${encodeURIComponent(product.name)}%20from%20${COMPANY_INFO.name}.`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-whatsapp"
+                >
+                  <FaWhatsapp className="mr-2" size={18} />
+                  WhatsApp Enquiry
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Related Products */}
+      {relatedProducts.length > 0 && (
+        <section className="py-16 bg-gray-50">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 className="section-heading text-center mb-12">Related Products</h2>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {relatedProducts.map((rp) => (
+                <Link key={rp.slug} href={`/products/${rp.slug}`} className="card p-6">
+                  <div className="w-full h-32 bg-gradient-to-br from-primary-50 to-nature-100 rounded-xl mb-4 flex items-center justify-center text-4xl">
+                    {rp.icon}
+                  </div>
+                  <span className="text-xs font-medium text-primary-600 bg-primary-50 px-2.5 py-0.5 rounded-full">
+                    {rp.category}
+                  </span>
+                  <h3 className="text-lg font-bold text-gray-900 mt-2 group-hover:text-primary-600 transition-colors">
+                    {rp.name}
+                  </h3>
+                  <p className="text-sm text-gray-500 mt-1">{rp.description.slice(0, 80)}...</p>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      <Footer />
+      <WhatsAppFloat />
+    </main>
+  )
+}
