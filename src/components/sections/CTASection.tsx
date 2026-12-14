@@ -1,7 +1,7 @@
 'use client'
 
 import { COMPANY_INFO } from '@/lib/company'
-import { FaEnvelope, FaPhone, FaWhatsapp, FaMapMarkerAlt, FaClock, FaArrowRight } from 'react-icons/fa'
+import { FaEnvelope, FaWhatsapp, FaMapMarkerAlt, FaClock, FaArrowRight } from 'react-icons/fa'
 import Link from 'next/link'
 
 export default function CTASection() {
@@ -30,12 +30,6 @@ export default function CTASection() {
           <div className="grid sm:grid-cols-2 gap-4">
             {[
               {
-                icon: FaPhone,
-                label: 'Call Us',
-                value: 'Tap to Call',
-                href: `tel:${COMPANY_INFO.phone}`,
-              },
-              {
                 icon: FaEnvelope,
                 label: 'Email Us',
                 value: COMPANY_INFO.email,
@@ -43,15 +37,21 @@ export default function CTASection() {
               },
               {
                 icon: FaWhatsapp,
-                label: 'WhatsApp',
-                value: 'Chat Now',
-                href: `https://wa.me/${COMPANY_INFO.whatsapp}`,
+                label: 'Quick Enquiry',
+                value: 'Send Enquiry',
+                href: '/b2b-enquiry',
               },
               {
                 icon: FaClock,
                 label: 'Business Hours',
                 value: COMPANY_INFO.businessHours,
                 href: null,
+              },
+              {
+                icon: FaMapMarkerAlt,
+                label: 'Office',
+                value: `${COMPANY_INFO.address.city}, ${COMPANY_INFO.address.country}`,
+                href: '/contact',
               },
             ].map((item) => (
               <div
@@ -63,14 +63,20 @@ export default function CTASection() {
                 </div>
                 <p className="text-primary-100 text-sm mb-1">{item.label}</p>
                 {item.href ? (
-                  <a
-                    href={item.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-white font-semibold hover:text-primary-100 transition-colors"
-                  >
-                    {item.value}
-                  </a>
+                  item.href.startsWith('/') ? (
+                    <Link href={item.href} className="text-white font-semibold hover:text-primary-100 transition-colors">
+                      {item.value}
+                    </Link>
+                  ) : (
+                    <a
+                      href={item.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-white font-semibold hover:text-primary-100 transition-colors"
+                    >
+                      {item.value}
+                    </a>
+                  )
                 ) : (
                   <p className="text-white font-semibold">{item.value}</p>
                 )}

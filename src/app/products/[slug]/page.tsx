@@ -237,15 +237,10 @@ export default function ProductPage({ params }: ProductPageProps) {
                 <Link href="/b2b-enquiry" className="btn-primary">
                   Enquire Now
                 </Link>
-                <a
-                  href={`https://wa.me/${COMPANY_INFO.whatsapp}?text=Hello,%20I%20am%20interested%20in%20${encodeURIComponent(product.name)}%20from%20${COMPANY_INFO.name}.`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-whatsapp"
-                >
+                <Link href="/b2b-enquiry" className="btn-whatsapp">
                   <FaWhatsapp className="mr-2" size={18} />
                   WhatsApp Enquiry
-                </a>
+                </Link>
               </div>
             </div>
           </div>

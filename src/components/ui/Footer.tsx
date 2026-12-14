@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import { COMPANY_INFO } from '@/lib/company'
-import { FaWhatsapp, FaPhone, FaEnvelope, FaMapMarkerAlt, FaFacebook, FaInstagram, FaLinkedin } from 'react-icons/fa'
+import { FaWhatsapp, FaEnvelope, FaMapMarkerAlt, FaFacebook, FaInstagram, FaLinkedin } from 'react-icons/fa'
 
 export default function Footer() {
   return (
@@ -83,27 +83,19 @@ export default function Footer() {
                 </span>
               </li>
               <li className="flex items-center gap-3">
-                <FaPhone className="text-primary-400 flex-shrink-0" size={16} />
-                <a href={`tel:${COMPANY_INFO.phone}`} className="text-gray-300 hover:text-primary-400 transition-colors text-sm">
-                  {COMPANY_INFO.phone}
-                </a>
-              </li>
-              <li className="flex items-center gap-3">
                 <FaEnvelope className="text-primary-400 flex-shrink-0" size={16} />
                 <a href={`mailto:${COMPANY_INFO.email}`} className="text-gray-300 hover:text-primary-400 transition-colors text-sm">
                   {COMPANY_INFO.email}
                 </a>
               </li>
               <li>
-                <a
-                  href={`https://wa.me/${COMPANY_INFO.whatsapp}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <Link
+                  href="/b2b-enquiry"
                   className="inline-flex items-center gap-2 px-5 py-2.5 bg-green-600 text-white rounded-full hover:bg-green-700 transition-colors text-sm font-medium"
                 >
                   <FaWhatsapp size={16} />
-                  Chat on WhatsApp
-                </a>
+                  Send Enquiry
+                </Link>
               </li>
             </ul>
           </div>

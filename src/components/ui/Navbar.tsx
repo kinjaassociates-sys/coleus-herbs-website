@@ -55,15 +55,13 @@ export default function Navbar() {
 
           {/* CTA Buttons */}
           <div className="hidden lg:flex items-center gap-4">
-            <a
-              href={`https://wa.me/${COMPANY_INFO.whatsapp}?text=Hello%20${COMPANY_INFO.name},%20I%20would%20like%20to%20enquire%20about%20your%20products.`}
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              href="/b2b-enquiry"
               className="btn-whatsapp text-sm"
             >
               <FaWhatsapp className="mr-2" size={18} />
               Enquire Now
-            </a>
+            </Link>
           </div>
 
           {/* Mobile Menu Button */}
@@ -91,15 +89,14 @@ export default function Navbar() {
                 </Link>
               ))}
               <div className="px-4 pt-3 border-t border-gray-100">
-                <a
-                  href={`https://wa.me/${COMPANY_INFO.whatsapp}?text=Hello%20${COMPANY_INFO.name},%20I%20would%20like%20to%20enquire%20about%20your%20products.`}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <Link
+                  href="/b2b-enquiry"
                   className="btn-whatsapp w-full justify-center"
+                  onClick={() => setIsMobileMenuOpen(false)}
                 >
                   <FaWhatsapp className="mr-2" size={18} />
                   Enquire Now
-                </a>
+                </Link>
               </div>
             </div>
           </div>

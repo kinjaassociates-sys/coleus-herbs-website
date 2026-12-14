@@ -139,16 +139,14 @@ export default function ProductSlider() {
                 </Link>
 
                 {/* WhatsApp Enquiry Button */}
-                <a
-                  href={`https://wa.me/+919252267607?text=Hello,%20I%20am%20interested%20in%20${encodeURIComponent(product.name)}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <Link
+                  href="/b2b-enquiry"
                   className="mt-3 w-full bg-green-500 hover:bg-green-600 text-white text-sm py-2.5 rounded-xl flex items-center justify-center gap-2 transition-colors"
-                  aria-label={`WhatsApp enquiry for ${product.name}`}
+                  aria-label={`Enquire about ${product.name}`}
                 >
                   <FaWhatsapp size={16} />
                   Enquire Now
-                </a>
+                </Link>
               </div>
             ))}
           </div>

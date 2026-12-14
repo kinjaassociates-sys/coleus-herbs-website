@@ -5,8 +5,8 @@ export const COMPANY_INFO = {
   logo: '/images/logo.webp',
   directors: ['Mr. Gajendra Kumar', 'Neetu'],
   email: 'info@coleusherbs.com', // Replace with actual email
-  phone: '+91 92522 67607',
-  whatsapp: '+919252267607',
+  // NOTE: No phone/WhatsApp numbers are published on this site.
+  // Enquiries go through the /b2b-enquiry form and email above.
   address: {
     street: 'No 25/1, 2nd Floor, Sri Sai Baba Complex, Hospital Rd, Anchepet, Chickpet',
     city: 'Bengaluru',

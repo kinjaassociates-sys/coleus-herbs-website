@@ -106,15 +106,10 @@ export default function Hero() {
             <Link href="/contact" className="btn-secondary">
               Contact Us
             </Link>
-            <a
-              href={`https://wa.me/${COMPANY_INFO.whatsapp}?text=Hello%20${COMPANY_INFO.name},%20I%20would%20like%20a%20quote.`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-whatsapp"
-            >
+            <Link href="/b2b-enquiry" className="btn-whatsapp">
               <FaWhatsapp className="mr-2" size={18} />
               Get a Quote
-            </a>
+            </Link>
           </div>
         </div>
 

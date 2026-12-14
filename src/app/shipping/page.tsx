@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import Navbar from '@/components/ui/Navbar'
 import Footer from '@/components/ui/Footer'
 import WhatsAppFloat from '@/components/ui/WhatsAppFloat'
@@ -61,7 +62,7 @@ export default function ShippingPage() {
             <h2>7. Contact for Shipping</h2>
             <p>
               For shipping-related queries, please contact us at{' '}
-              <a href={`mailto:${COMPANY_INFO.email}`}>{COMPANY_INFO.email}</a> or call {COMPANY_INFO.phone}.
+              <a href={`mailto:${COMPANY_INFO.email}`}>{COMPANY_INFO.email}</a> or via our <Link href="/b2b-enquiry">B2B Enquiry</Link> form.
             </p>
           </div>
         </section>

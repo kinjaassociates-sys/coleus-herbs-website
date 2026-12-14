@@ -104,7 +104,7 @@ export default function RootLayout({
     ],
     contactPoint: {
       '@type': 'ContactPoint',
-      telephone: COMPANY_INFO.phone,
+      email: COMPANY_INFO.email,
       contactType: 'sales',
       availableLanguage: ['English', 'Hindi'],
     },

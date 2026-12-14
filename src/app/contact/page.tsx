@@ -5,7 +5,7 @@ import WhatsAppFloat from '@/components/ui/WhatsAppFloat'
 import EnquiryForm from '@/components/forms/EnquiryForm'
 import CTASection from '@/components/sections/CTASection'
 import { COMPANY_INFO } from '@/lib/company'
-import { FaPhone, FaEnvelope, FaWhatsapp, FaMapMarkerAlt, FaClock, FaGlobeAmericas } from 'react-icons/fa'
+import { FaEnvelope, FaWhatsapp, FaMapMarkerAlt, FaClock } from 'react-icons/fa'
 
 export const metadata: Metadata = {
   title: 'Contact Us',
@@ -37,43 +37,51 @@ export default function ContactPage() {
             <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
               {[
                 {
-                  icon: FaPhone,
-                  title: 'Phone',
-                  value: COMPANY_INFO.phone,
-                  href: `tel:${COMPANY_INFO.phone}`,
-                },
-                {
                   icon: FaEnvelope,
                   title: 'Email',
                   value: COMPANY_INFO.email,
                   href: `mailto:${COMPANY_INFO.email}`,
+                  internal: false,
                 },
                 {
                   icon: FaWhatsapp,
-                  title: 'WhatsApp',
-                  value: 'Chat Now',
-                  href: `https://wa.me/${COMPANY_INFO.whatsapp}`,
+                  title: 'Quick Enquiry',
+                  value: 'B2B Enquiry Form',
+                  href: '/b2b-enquiry',
+                  internal: true,
                 },
                 {
                   icon: FaMapMarkerAlt,
-                  title: 'Address',
+                  title: 'Office',
                   value: `${COMPANY_INFO.address.city}, ${COMPANY_INFO.address.country}`,
                   href: '#map',
+                  internal: true,
+                },
+                {
+                  icon: FaClock,
+                  title: 'Business Hours',
+                  value: COMPANY_INFO.businessHours,
+                  href: null,
+                  internal: false,
                 },
               ].map((contact) => (
-                <a
-                  key={contact.title}
-                  href={contact.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="card p-6 text-center group"
-                >
-                  <div className="w-14 h-14 mx-auto bg-primary-100 rounded-full flex items-center justify-center mb-4 group-hover:bg-primary-600 transition-colors duration-300">
-                    <contact.icon className="text-primary-600 group-hover:text-white text-xl transition-colors duration-300" />
+                <div key={contact.title} className="card p-6 text-center group">
+                  <div className="w-14 h-14 mx-auto bg-primary-100 rounded-full flex items-center justify-center mb-4">
+                    <contact.icon className="text-primary-600 text-xl" />
                   </div>
                   <h3 className="font-semibold text-gray-900 mb-1">{contact.title}</h3>
-                  <p className="text-sm text-gray-600">{contact.value}</p>
-                </a>
+                  {contact.href ? (
+                    <a
+                      href={contact.href}
+                      {...(contact.href.startsWith('mailto:') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                      className="text-sm text-gray-600 hover:text-primary-600 transition-colors break-all"
+                    >
+                      {contact.value}
+                    </a>
+                  ) : (
+                    <p className="text-sm text-gray-600">{contact.value}</p>
+                  )}
+                </div>
               ))}
             </div>
           </div>

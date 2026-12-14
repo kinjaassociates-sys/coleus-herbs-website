@@ -81,15 +81,13 @@ export default function FeaturedProducts() {
                   >
                     View Details
                   </Link>
-                  <a
-                    href={`https://wa.me/+919252267607?text=Hello,%20I%20am%20interested%20in%20${encodeURIComponent(product.name)}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                  <Link
+                    href="/b2b-enquiry"
                     className="btn-whatsapp text-sm py-2.5 px-3"
-                    aria-label={`WhatsApp enquiry for ${product.name}`}
+                    aria-label={`Enquire about ${product.name}`}
                   >
                     <FaWhatsapp size={18} />
-                  </a>
+                  </Link>
                 </div>
               </div>
             </div>

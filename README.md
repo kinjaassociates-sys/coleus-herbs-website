@@ -231,8 +231,7 @@ The enquiry forms currently use a mock submission. To make them functional:
 
 For questions or support, contact us at:
 - Email: info@coleusherbs.com
-- Phone: +91 92522 67607
-- WhatsApp: +91 92522 67607
+- Enquiry: Use the B2B Enquiry form on the website
 
 ## 📄 License
 
