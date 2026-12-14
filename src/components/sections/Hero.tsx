@@ -59,7 +59,7 @@ export default function Hero() {
   }
 
   return (
-    <section className="relative bg-gradient-to-br from-nature-50 via-white to-primary-50 overflow-hidden">
+    <section className="relative bg-cream overflow-hidden">
       {/* Background decorative elements */}
       <div className="absolute inset-0 opacity-10 pointer-events-none">
         <div className="absolute top-10 left-10 text-6xl md:text-8xl">🌿</div>
@@ -78,8 +78,8 @@ export default function Hero() {
         </div>
 
         {/* Hero Main Product Image - Full Width */}
-        <div className="relative w-full max-w-5xl mx-auto mb-10">
-          <div className="relative w-full aspect-[16/9] md:aspect-[2/1] rounded-2xl overflow-hidden bg-white shadow-lg">
+        <div className="relative w-full max-w-6xl mx-auto mb-10">
+          <div className="relative w-full aspect-[16/9] md:aspect-[2/1] bg-cream">
             <Image
               src="/images/hero-main.webp"
               alt="Coleus Herbs Product Range"
@@ -155,7 +155,7 @@ export default function Hero() {
                         src={image.src}
                         alt={image.alt}
                         fill
-                        className="object-contain bg-white"
+                        className="object-contain bg-cream"
                         sizes="100vw"
                       />
                     </div>
