@@ -6,6 +6,7 @@ import Hero from '@/components/sections/Hero'
 import MarketplaceAvailability from '@/components/sections/MarketplaceAvailability'
 import CertificationLogos from '@/components/sections/CertificationLogos'
 import CTASection from '@/components/sections/CTASection'
+import InstagramFeed from '@/components/sections/InstagramFeed'
 import { COMPANY_INFO } from '@/lib/company'
 
 export const metadata: Metadata = {
@@ -24,6 +25,7 @@ export default function Home() {
       <Hero />
       <MarketplaceAvailability />
       <CertificationLogos />
+      <InstagramFeed />
       <CTASection />
       <Footer />
       <WhatsAppFloat />

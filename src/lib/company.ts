@@ -25,7 +25,7 @@ export const COMPANY_INFO = {
   // Social media - Add your links
   social: {
     facebook: 'https://facebook.com/coleusherbs',
-    instagram: 'https://instagram.com/coleusherbs',
+    instagram: 'https://www.instagram.com/coleus_herbs/',
     linkedin: 'https://linkedin.com/company/coleusherbs',
     twitter: 'https://twitter.com/coleusherbs',
   },
