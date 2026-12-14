@@ -12,6 +12,9 @@ export const metadata: Metadata = {
   title: `${COMPANY_INFO.name} | Premium Herbal Products & Natural Wellness`,
   description: `${COMPANY_INFO.name} is a leading supplier of premium herbal products including Neem Powder, Ashwagandha Powder, Amla Powder, Moringa Powder, and other Ayurvedic ingredients. Trusted B2B supplier and exporter.`,
   keywords: ['Herbal Products Company', 'Neem Powder Supplier', 'Ashwagandha Powder', 'Natural Herbal Products', 'Ayurvedic Herbal Ingredients', 'Herbal Powder Wholesale', 'Bulk Herbal Products Supplier', 'Herbal Products Exporter'],
+  alternates: {
+    canonical: process.env.NEXT_PUBLIC_SITE_URL || 'https://www.coleusherbs.com',
+  },
 }
 
 export default function Home() {

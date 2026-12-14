@@ -7,6 +7,9 @@ import { COMPANY_INFO } from '@/lib/company'
 export const metadata: Metadata = {
   title: 'Shipping & Delivery Policy',
   description: `Shipping and delivery policy of ${COMPANY_INFO.name}. Learn about our shipping options, timelines, and terms.`,
+  alternates: {
+    canonical: `${process.env.NEXT_PUBLIC_SITE_URL || 'https://www.coleusherbs.com'}/shipping`,
+  },
 }
 
 export default function ShippingPage() {

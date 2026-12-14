@@ -10,6 +10,9 @@ import { FaGlobeAmericas, FaShip, FaFileExport, FaShieldAlt } from 'react-icons/
 export const metadata: Metadata = {
   title: 'Export & International Business',
   description: `${COMPANY_INFO.name} offers herbal product export services. We supply premium herbal powders and Ayurvedic ingredients to international markets with full documentation.`,
+  alternates: {
+    canonical: `${process.env.NEXT_PUBLIC_SITE_URL || 'https://www.coleusherbs.com'}/export`,
+  },
 }
 
 const exportServices = [

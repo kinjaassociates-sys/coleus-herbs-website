@@ -9,6 +9,9 @@ import { FaCheckCircle, FaLeaf, FaFlask, FaShieldAlt } from 'react-icons/fa'
 export const metadata: Metadata = {
   title: 'Our Quality',
   description: `At ${COMPANY_INFO.name}, quality is our top priority. Learn about our quality control process, certifications, and commitment to excellence in herbal products.`,
+  alternates: {
+    canonical: `${process.env.NEXT_PUBLIC_SITE_URL || 'https://www.coleusherbs.com'}/quality`,
+  },
 }
 
 export default function QualityPage() {

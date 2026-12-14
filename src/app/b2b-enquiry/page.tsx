@@ -10,6 +10,9 @@ import { FaBolt, FaTags, FaTruck, FaHandshake } from 'react-icons/fa'
 export const metadata: Metadata = {
   title: 'B2B & Wholesale Enquiry',
   description: `Bulk orders, wholesale partnerships, private label, distributor and retailer enquiries. ${COMPANY_INFO.name} supports B2B and wholesale business partnerships.`,
+  alternates: {
+    canonical: `${process.env.NEXT_PUBLIC_SITE_URL || 'https://www.coleusherbs.com'}/b2b-enquiry`,
+  },
 }
 
 const b2bServices = [

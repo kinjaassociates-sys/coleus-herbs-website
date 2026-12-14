@@ -9,6 +9,9 @@ import { FaArrowRight, FaCalendar, FaUser } from 'react-icons/fa'
 export const metadata: Metadata = {
   title: 'Herbal Knowledge Blog',
   description: `Learn about herbal products, Ayurvedic ingredients, natural wellness, and industry insights from ${COMPANY_INFO.name}.`,
+  alternates: {
+    canonical: `${process.env.NEXT_PUBLIC_SITE_URL || 'https://www.coleusherbs.com'}/blog`,
+  },
 }
 
 const blogPosts = [

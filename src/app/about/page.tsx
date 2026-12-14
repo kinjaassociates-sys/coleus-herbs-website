@@ -10,6 +10,9 @@ import { FaLeaf, FaHeart, FaBullseye, FaUsers, FaHandshake } from 'react-icons/f
 export const metadata: Metadata = {
   title: 'About Us',
   description: `Learn about ${COMPANY_INFO.name} — your trusted partner in premium herbal products, Ayurvedic ingredients, and natural wellness solutions.`,
+  alternates: {
+    canonical: `${process.env.NEXT_PUBLIC_SITE_URL || 'https://www.coleusherbs.com'}/about`,
+  },
 }
 
 export default function AboutPage() {

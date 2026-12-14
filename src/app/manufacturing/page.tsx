@@ -9,6 +9,9 @@ import { FaIndustry, FaCogs, FaLeaf } from 'react-icons/fa'
 export const metadata: Metadata = {
   title: 'Manufacturing',
   description: `Learn about ${COMPANY_INFO.name}'s manufacturing and processing capabilities for herbal products.`,
+  alternates: {
+    canonical: `${process.env.NEXT_PUBLIC_SITE_URL || 'https://www.coleusherbs.com'}/manufacturing`,
+  },
 }
 
 export default function ManufacturingPage() {

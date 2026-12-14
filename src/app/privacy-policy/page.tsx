@@ -7,6 +7,9 @@ import { COMPANY_INFO } from '@/lib/company'
 export const metadata: Metadata = {
   title: 'Privacy Policy',
   description: `Privacy policy of ${COMPANY_INFO.name}. Learn how we collect, use, and protect your personal information.`,
+  alternates: {
+    canonical: `${process.env.NEXT_PUBLIC_SITE_URL || 'https://www.coleusherbs.com'}/privacy-policy`,
+  },
 }
 
 export default function PrivacyPolicyPage() {

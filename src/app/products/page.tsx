@@ -8,6 +8,9 @@ import { COMPANY_INFO } from '@/lib/company'
 export const metadata: Metadata = {
   title: 'Our Products',
   description: `Browse our complete range of premium herbal products including Neem Powder, Ashwagandha Powder, Amla Powder, Moringa Powder, Tulsi Powder, and more. B2B and wholesale supplier.`,
+  alternates: {
+    canonical: `${process.env.NEXT_PUBLIC_SITE_URL || 'https://www.coleusherbs.com'}/products`,
+  },
 }
 
 export default function ProductsPage() {

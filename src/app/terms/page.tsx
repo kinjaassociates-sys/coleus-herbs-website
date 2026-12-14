@@ -7,6 +7,9 @@ import { COMPANY_INFO } from '@/lib/company'
 export const metadata: Metadata = {
   title: 'Terms & Conditions',
   description: `Terms and conditions for ${COMPANY_INFO.name}. Please read before using our website or services.`,
+  alternates: {
+    canonical: `${process.env.NEXT_PUBLIC_SITE_URL || 'https://www.coleusherbs.com'}/terms`,
+  },
 }
 
 export default function TermsPage() {

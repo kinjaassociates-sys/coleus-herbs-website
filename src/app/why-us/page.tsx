@@ -9,6 +9,9 @@ import { FaLeaf, FaAward, FaTruck, FaUsers, FaHandshake, FaGlobeAmericas, FaCloc
 export const metadata: Metadata = {
   title: 'Why Choose Us',
   description: `Discover why ${COMPANY_INFO.name} is the preferred herbal products supplier. Quality, reliability, and long-term partnerships.`,
+  alternates: {
+    canonical: `${process.env.NEXT_PUBLIC_SITE_URL || 'https://www.coleusherbs.com'}/why-us`,
+  },
 }
 
 const reasons = [

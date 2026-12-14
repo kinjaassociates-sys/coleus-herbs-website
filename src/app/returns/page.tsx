@@ -7,6 +7,9 @@ import { COMPANY_INFO } from '@/lib/company'
 export const metadata: Metadata = {
   title: 'Return & Refund Policy',
   description: `Return and refund policy of ${COMPANY_INFO.name}. Learn about our return terms for B2B orders.`,
+  alternates: {
+    canonical: `${process.env.NEXT_PUBLIC_SITE_URL || 'https://www.coleusherbs.com'}/returns`,
+  },
 }
 
 export default function ReturnsPage() {
