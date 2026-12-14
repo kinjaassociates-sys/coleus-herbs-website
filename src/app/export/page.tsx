@@ -4,6 +4,7 @@ import Footer from '@/components/ui/Footer'
 import WhatsAppFloat from '@/components/ui/WhatsAppFloat'
 import EnquiryForm from '@/components/forms/EnquiryForm'
 import CTASection from '@/components/sections/CTASection'
+import BulkPricingTable from '@/components/sections/BulkPricingTable'
 import { COMPANY_INFO } from '@/lib/company'
 import { FaGlobeAmericas, FaShip, FaFileExport, FaShieldAlt } from 'react-icons/fa'
 
@@ -69,6 +70,9 @@ export default function ExportPage() {
             </div>
           </div>
         </section>
+
+        {/* Bulk Pricing Tiers */}
+        <BulkPricingTable />
 
         <section className="py-16 bg-gray-50">
           <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">

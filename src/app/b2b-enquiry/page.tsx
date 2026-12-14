@@ -4,6 +4,7 @@ import Footer from '@/components/ui/Footer'
 import WhatsAppFloat from '@/components/ui/WhatsAppFloat'
 import EnquiryForm from '@/components/forms/EnquiryForm'
 import CTASection from '@/components/sections/CTASection'
+import BulkPricingTable from '@/components/sections/BulkPricingTable'
 import { COMPANY_INFO } from '@/lib/company'
 import { FaBolt, FaTags, FaTruck, FaHandshake } from 'react-icons/fa'
 
@@ -70,6 +71,9 @@ export default function B2BEnquiryPage() {
             </div>
           </div>
         </section>
+
+        {/* Bulk Pricing Tiers */}
+        <BulkPricingTable />
 
         {/* Enquiry Form */}
         <section className="py-16 bg-gray-50">

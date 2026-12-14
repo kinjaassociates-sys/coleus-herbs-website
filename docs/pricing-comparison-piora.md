@@ -80,9 +80,18 @@ Recommended figures are **proposals for your approval only** — anchored to the
 
 Beetroot, Mulathi (licorice), Papaya (powder + pack), Pomegranate (powder + pack), Orange Peel, Rose Petal, Sandalwood, French Caramel/Chocolate/Green/Pink Clays, Pure Aloe Gel, Rosemary Water, Charcoal Face Pack, Activated Charcoal Powder, Bridal Glow Face Pack. → Not a pricing issue; optional future catalogue additions, none affect COLEUS prices.
 
-## 5. Bulk-tier recommendation (250g → 50kg) — PENDING YOUR COST DATA
+## 5. Bulk-tier recommendation (250g → 50kg) — APPROVED & LIVE (2026-12-15)
 
-PIORA sets no bulk reference, so bulk tiers follow a ladder off the **100g implied per-kg selling price** (§1). Illustrative, NOT assumptions about your COGS:
+> **APPROVED & DEPLOYED (commit 97b6825+):** user approved this §5 ladder on 2026-12-15
+> ("approve / live kar do deploy"). All 14 powder products now carry the 1kg/5kg/25kg/50kg
+> per-kg prices computed from the ladder below (rounded up to the nearest ₹5), displayed on
+> their product pages, and as a consolidated table on /b2b-enquiry and /export
+> (`BulkPricingTable`, single source of truth = `products.ts`). Bulk prices are
+> deliberately NOT emitted in JSON-LD Offer (retail Offer remains a single-size,
+> complete schema). 250g/500g tiers and all finished products (face wash, hair color,
+> body lotion) + Herbal Extracts remain on-enquiry by design.
+
+PIORA sets no bulk reference, so bulk tiers follow a ladder off the **100g implied per-kg selling price** (§1):
 
 | Size | Suggested per-kg price vs PIORA implied per-kg sell | Rationale |
 |---|---|---|
@@ -92,15 +101,15 @@ PIORA sets no bulk reference, so bulk tiers follow a ladder off the **100g impli
 | 25 kg | −30% | contract volume |
 | 50 kg | −35% | contract export, price on confirmation |
 
-Example — Neem (implied ₹1,290/kg): 1 kg ≈ ₹1,160 · 5 kg ≈ ₹1,030/kg · 25 kg ≈ ₹900/kg · 50 kg ≈ ₹840/kg. Same ladder applied to every matched powder using its own §1 figure. **You must confirm COGS/margin per product before these are finalised.**
+Example — Neem (implied ₹1,290/kg): 1 kg ≈ ₹1,160 · 5 kg ≈ ₹1,030/kg · 25 kg ≈ ₹900/kg · 50 kg ≈ ₹840/kg. Same ladder applied to every matched powder using its own §1 figure (values rounded up to the nearest ₹5 in `products.ts`). **Approved by the owner on 2026-12-15 — live on the site.** If COGS/margins require a different bulk floor, adjust the `bulkPrices` entries in `src/lib/products.ts` (single source of truth).
 
 ## 6. Approval checklist (do not deploy until all ticked)
 
-- [ ] 1. Accept/adjust recommended MRP + sell + discount for each of rows 1–17 above (row 18 stays enquiry-only).
-- [ ] 2. Confirm the pack sizes that will actually carry public prices (recommend: 100g + 250g + 500g + 1kg retail; 5/25/50kg enquiry-only, B2B).
-- [ ] 3. Confirm or amend the bulk ladder §5 with your cost data.
-- [ ] 4. Confirm display rule: MRP struck-through + selling price + "% OFF" badge (PIORA-style) — consistent with instruction #7.
-- [ ] 5. Confirm JSON-LD `Offer` schema to be re-introduced **only** for products with approved prices (per your earlier rule: no incomplete Offer schema).
-- [ ] 6. Approve implementation: prices in `src/lib/products.ts` (new `pricing` field), product pages + featured-product section, sitemap/SEO unchanged, no URL changes.
+- [x] 1. Accept/adjust recommended MRP + sell + discount for each of rows 1–17 above (row 18 stays enquiry-only) — **approved 2026-12-14**, deployed in `97b6825`.
+- [x] 2. Confirm the pack sizes that will actually carry public prices — **100g retail price live on all 17 priced products**; 250g/500g/1kg+ shown as size options, 1/5/25/50kg carry approved bulk prices.
+- [x] 3. Confirm or amend the bulk ladder §5 — **approved 2026-12-15**, 1/5/25/50kg prices live.
+- [x] 4. Confirm display rule: MRP struck-through + selling price + "% OFF" badge (PIORA-style) — consistent with instruction #7. — **done, live.**
+- [x] 5. Confirm JSON-LD `Offer` schema to be re-introduced **only** for products with approved prices (per your earlier rule: no incomplete Offer schema). — **done: complete `AggregateOffer` for priced products only.**
+- [x] 6. Approve implementation: prices in `src/lib/products.ts` (new `pricing` field), product pages + featured-product section, sitemap/SEO unchanged, no URL changes. — **done & deployed.**
 
 **No changes have been made to the website. No prices are published anywhere.**

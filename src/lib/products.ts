@@ -4,6 +4,11 @@ export interface Pricing {
   size: string // headline pack size the price applies to
 }
 
+export interface BulkPrice {
+  size: string
+  pricePerKg: number // ₹ per kg for this bulk pack size
+}
+
 export interface Product {
   slug: string
   name: string
@@ -21,6 +26,12 @@ export interface Product {
   // no public price is shown for those, and no incomplete Offer schema
   // is emitted.
   pricing?: Pricing
+  // Approved bulk-tier pricing (user-approved 2026-12-15, ladder from
+  // docs/pricing-comparison-piora.md §5): 1kg −10%, 5kg −20%, 25kg −30%,
+  // 50kg −35% off the implied per-kg retail selling price, rounded up to
+  // the nearest ₹5. Powders only; finished products & extracts stay
+  // on-enquiry.
+  bulkPrices?: BulkPrice[]
   marketplaceUrls?: {
     amazon?: string
     flipkart?: string
@@ -50,6 +61,12 @@ export const products: Product[] = [
     color: 'green',
     icon: '🌿',
     pricing: { mrp: 199, price: 129, size: '100g' },
+    bulkPrices: [
+      { size: '1kg', pricePerKg: 1165 },
+      { size: '5kg', pricePerKg: 1035 },
+      { size: '25kg', pricePerKg: 905 },
+      { size: '50kg', pricePerKg: 840 },
+    ],
   },
   {
     slug: 'ashwagandha-powder',
@@ -64,6 +81,12 @@ export const products: Product[] = [
     color: 'amber',
     icon: '⚡',
     pricing: { mrp: 500, price: 325, size: '100g' },
+    bulkPrices: [
+      { size: '1kg', pricePerKg: 2925 },
+      { size: '5kg', pricePerKg: 2600 },
+      { size: '25kg', pricePerKg: 2275 },
+      { size: '50kg', pricePerKg: 2115 },
+    ],
   },
   {
     slug: 'amla-powder',
@@ -78,6 +101,12 @@ export const products: Product[] = [
     color: 'yellow-green',
     icon: '🍃',
     pricing: { mrp: 300, price: 199, size: '100g' },
+    bulkPrices: [
+      { size: '1kg', pricePerKg: 1795 },
+      { size: '5kg', pricePerKg: 1595 },
+      { size: '25kg', pricePerKg: 1395 },
+      { size: '50kg', pricePerKg: 1295 },
+    ],
   },
   {
     slug: 'moringa-powder',
@@ -92,6 +121,12 @@ export const products: Product[] = [
     color: 'teal',
     icon: '🌱',
     pricing: { mrp: 300, price: 199, size: '100g' },
+    bulkPrices: [
+      { size: '1kg', pricePerKg: 1795 },
+      { size: '5kg', pricePerKg: 1595 },
+      { size: '25kg', pricePerKg: 1395 },
+      { size: '50kg', pricePerKg: 1295 },
+    ],
   },
   {
     slug: 'tulsi-powder',
@@ -106,6 +141,12 @@ export const products: Product[] = [
     color: 'emerald',
     icon: '🪴',
     pricing: { mrp: 249, price: 165, size: '100g' },
+    bulkPrices: [
+      { size: '1kg', pricePerKg: 1485 },
+      { size: '5kg', pricePerKg: 1320 },
+      { size: '25kg', pricePerKg: 1155 },
+      { size: '50kg', pricePerKg: 1075 },
+    ],
   },
   {
     slug: 'shikakai-powder',
@@ -120,6 +161,12 @@ export const products: Product[] = [
     color: 'brown',
     icon: '💆',
     pricing: { mrp: 300, price: 199, size: '100g' },
+    bulkPrices: [
+      { size: '1kg', pricePerKg: 1795 },
+      { size: '5kg', pricePerKg: 1595 },
+      { size: '25kg', pricePerKg: 1395 },
+      { size: '50kg', pricePerKg: 1295 },
+    ],
   },
   {
     slug: 'reetha-powder',
@@ -134,6 +181,12 @@ export const products: Product[] = [
     color: 'olive',
     icon: '🧼',
     pricing: { mrp: 275, price: 179, size: '100g' },
+    bulkPrices: [
+      { size: '1kg', pricePerKg: 1615 },
+      { size: '5kg', pricePerKg: 1435 },
+      { size: '25kg', pricePerKg: 1255 },
+      { size: '50kg', pricePerKg: 1165 },
+    ],
   },
   {
     slug: 'multani-mitti',
@@ -148,6 +201,12 @@ export const products: Product[] = [
     color: 'stone',
     icon: '🏺',
     pricing: { mrp: 245, price: 159, size: '100g' },
+    bulkPrices: [
+      { size: '1kg', pricePerKg: 1435 },
+      { size: '5kg', pricePerKg: 1275 },
+      { size: '25kg', pricePerKg: 1115 },
+      { size: '50kg', pricePerKg: 1035 },
+    ],
   },
   {
     slug: 'aloe-vera-powder',
@@ -162,6 +221,12 @@ export const products: Product[] = [
     color: 'light-green',
     icon: '💚',
     pricing: { mrp: 230, price: 149, size: '100g' },
+    bulkPrices: [
+      { size: '1kg', pricePerKg: 1345 },
+      { size: '5kg', pricePerKg: 1195 },
+      { size: '25kg', pricePerKg: 1045 },
+      { size: '50kg', pricePerKg: 970 },
+    ],
   },
   {
     slug: 'indigo-powder',
@@ -176,6 +241,12 @@ export const products: Product[] = [
     color: 'indigo',
     icon: '💙',
     pricing: { mrp: 290, price: 189, size: '100g' },
+    bulkPrices: [
+      { size: '1kg', pricePerKg: 1705 },
+      { size: '5kg', pricePerKg: 1515 },
+      { size: '25kg', pricePerKg: 1325 },
+      { size: '50kg', pricePerKg: 1230 },
+    ],
   },
   {
     slug: 'mehndi-powder',
@@ -190,6 +261,12 @@ export const products: Product[] = [
     color: 'red',
     icon: '🎨',
     pricing: { mrp: 249, price: 165, size: '100g' },
+    bulkPrices: [
+      { size: '1kg', pricePerKg: 1485 },
+      { size: '5kg', pricePerKg: 1320 },
+      { size: '25kg', pricePerKg: 1155 },
+      { size: '50kg', pricePerKg: 1075 },
+    ],
   },
   {
     slug: 'bhringraj-powder',
@@ -204,6 +281,12 @@ export const products: Product[] = [
     color: 'green',
     icon: '🌿',
     pricing: { mrp: 300, price: 199, size: '100g' },
+    bulkPrices: [
+      { size: '1kg', pricePerKg: 1795 },
+      { size: '5kg', pricePerKg: 1595 },
+      { size: '25kg', pricePerKg: 1395 },
+      { size: '50kg', pricePerKg: 1295 },
+    ],
   },
   {
     slug: 'hibiscus-powder',
@@ -218,6 +301,12 @@ export const products: Product[] = [
     color: 'red',
     icon: '🌺',
     pricing: { mrp: 345, price: 225, size: '100g' },
+    bulkPrices: [
+      { size: '1kg', pricePerKg: 2025 },
+      { size: '5kg', pricePerKg: 1800 },
+      { size: '25kg', pricePerKg: 1575 },
+      { size: '50kg', pricePerKg: 1465 },
+    ],
   },
   {
     slug: 'rosemary-leaves',
@@ -232,6 +321,12 @@ export const products: Product[] = [
     color: 'green',
     icon: '🌱',
     pricing: { mrp: 249, price: 165, size: '100g' },
+    bulkPrices: [
+      { size: '1kg', pricePerKg: 1485 },
+      { size: '5kg', pricePerKg: 1320 },
+      { size: '25kg', pricePerKg: 1155 },
+      { size: '50kg', pricePerKg: 1075 },
+    ],
   },
   {
     slug: 'charcoal-face-wash',

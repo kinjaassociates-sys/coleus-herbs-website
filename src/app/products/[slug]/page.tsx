@@ -249,6 +249,31 @@ export default function ProductPage({ params }: ProductPageProps) {
                   <p className="text-sm text-gray-500 mt-2">
                     Retail price · Larger pack sizes available · Bulk &amp; wholesale prices on enquiry
                   </p>
+
+                  {product.bulkPrices && product.bulkPrices.length > 0 && (
+                    <div className="mt-4 pt-4 border-t border-primary-100">
+                      <p className="text-xs font-semibold uppercase tracking-wide text-primary-700 mb-2">
+                        Bulk / Wholesale (per pack)
+                      </p>
+                      <div className="grid grid-cols-2 gap-2">
+                        {product.bulkPrices.map((b) => (
+                          <div
+                            key={b.size}
+                            className="flex items-baseline justify-between rounded-lg bg-white/70 border border-primary-100 px-3 py-2"
+                          >
+                            <span className="text-sm font-medium text-gray-900">{b.size}</span>
+                            <span className="text-sm font-bold text-gray-900">
+                              ₹{b.pricePerKg.toLocaleString('en-IN')}
+                              <span className="text-xs font-normal text-gray-500">/kg</span>
+                            </span>
+                          </div>
+                        ))}
+                      </div>
+                      <p className="text-xs text-gray-500 mt-2">
+                        Prices shown per kg for each pack size · Export/contract pricing on confirmation
+                      </p>
+                    </div>
+                  )}
                 </div>
               ) : (
                 <div className="mb-8 p-5 rounded-2xl bg-gradient-to-br from-primary-50 to-nature-50 border border-primary-100">
