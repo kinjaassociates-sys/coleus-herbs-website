@@ -96,9 +96,9 @@ export default function ContactPage() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <h2 className="section-heading text-center mb-8">Our Locations</h2>
             <div className="grid md:grid-cols-2 gap-8">
-              {/* Registered / Corporate Office */}
+              {/* Corporate / Head Office */}
               <div className="card p-6">
-                <h3 className="font-semibold text-gray-900 mb-4">Registered / Corporate Office</h3>
+                <h3 className="font-semibold text-gray-900 mb-4">{COMPANY_INFO.corporateOfficeLabel}</h3>
                 <div className="space-y-1 text-gray-600 text-sm leading-relaxed">
                   <p>{COMPANY_INFO.address.street}</p>
                   <p>{COMPANY_INFO.address.city}, {COMPANY_INFO.address.state} - {COMPANY_INFO.address.pincode}</p>

@@ -14,7 +14,8 @@ export const COMPANY_INFO = {
     pincode: '560053',
     country: 'India',
   },
-  // Registered / Corporate Office address is in `address` above (Bengaluru)
+  // Corporate / Head Office address is in `address` above (Bengaluru)
+  corporateOfficeLabel: 'Corporate / Head Office',
   // Manufacturing Plant / Facility address:
   plantAddress: {
     label: 'Manufacturing Plant / Facility',
