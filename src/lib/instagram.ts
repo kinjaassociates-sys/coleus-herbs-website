@@ -2,7 +2,7 @@
 //
 // COMPLIANCE NOTES (read before editing):
 // - Only GENUINE posts are shown. Each post's `url` must point to a real
-//   post/page on the official @coleusherbs account. No invented links.
+//   post/page on the official @coleus_herbs account. No invented links.
 // - Follower / post counts are NOT displayed unless you explicitly provide
 //   VERIFIED numbers in `profile.stats` below. When `stats` is omitted the
 //   section never shows any engagement figures, so the site cannot publish
@@ -49,19 +49,19 @@ export const INSTAGRAM_PROFILE: InstagramProfile = {
   },
 }
 
-// Until specific post URLs are supplied, every thumbnail safely opens the
-// official profile (a real, existing URL). Replace `url` with the exact post
-// link when genuine post URLs are provided.
-const PROFILE_URL = INSTAGRAM_PROFILE.profileUrl
-
+// Each thumbnail opens a GENUINE post from the official @coleus_herbs
+// profile (verified on the public profile, newest first, 2026-07-08).
+// Thumbnails use this site's own product images; the destination URLs are
+// real Instagram posts. To add/change posts, update `url` with an existing
+// post link from the profile — never invent one.
 export const INSTAGRAM_POSTS: InstagramPost[] = [
-  { image: '/images/products/neem-powder.jpg', url: PROFILE_URL, alt: 'Neem Powder' },
-  { image: '/images/products/amla-powder.jpg', url: PROFILE_URL, alt: 'Amla Powder' },
-  { image: '/images/products/ashwagandha-powder.jpg', url: PROFILE_URL, alt: 'Ashwagandha Powder' },
-  { image: '/images/products/moringa-powder.jpg', url: PROFILE_URL, alt: 'Moringa Powder' },
-  { image: '/images/products/tulsi-powder.jpg', url: PROFILE_URL, alt: 'Tulsi Powder' },
-  { image: '/images/products/mehndi-powder.jpg', url: PROFILE_URL, alt: 'Mehndi Powder' },
-  { image: '/images/products/multani-mitti.jpg', url: PROFILE_URL, alt: 'Multani Mitti' },
-  { image: '/images/products/shikakai-powder.jpg', url: PROFILE_URL, alt: 'Shikakai Powder' },
-  { image: '/images/products/rosemary-leaves.jpg', url: PROFILE_URL, alt: 'Rosemary Leaves' },
+  { image: '/images/products/neem-powder.jpg', url: 'https://www.instagram.com/coleus_herbs/reel/Dg5hKuwJuTj/', alt: 'Neem Powder' },
+  { image: '/images/products/amla-powder.jpg', url: 'https://www.instagram.com/coleus_herbs/reel/DgxPcRZJ5ks/', alt: 'Amla Powder' },
+  { image: '/images/products/ashwagandha-powder.jpg', url: 'https://www.instagram.com/coleus_herbs/p/DgvKpSuJ8Ob/', alt: 'Ashwagandha Powder' },
+  { image: '/images/products/moringa-powder.jpg', url: 'https://www.instagram.com/coleus_herbs/reel/Dgu-quzp1ug/', alt: 'Moringa Powder' },
+  { image: '/images/products/tulsi-powder.jpg', url: 'https://www.instagram.com/coleus_herbs/reel/DgsIN2dpaB0/', alt: 'Tulsi Powder' },
+  { image: '/images/products/mehndi-powder.jpg', url: 'https://www.instagram.com/coleus_herbs/reel/Dgq-l3qocah/', alt: 'Mehndi Powder' },
+  { image: '/images/products/multani-mitti.jpg', url: 'https://www.instagram.com/coleus_herbs/reel/Dgp_fmQpNlW/', alt: 'Multani Mitti' },
+  { image: '/images/products/shikakai-powder.jpg', url: 'https://www.instagram.com/coleus_herbs/reel/Dgp87qGp9ta/', alt: 'Shikakai Powder' },
+  { image: '/images/products/rosemary-leaves.jpg', url: 'https://www.instagram.com/coleus_herbs/p/DGh3oFpPyvx/', alt: 'Rosemary Leaves' },
 ]
