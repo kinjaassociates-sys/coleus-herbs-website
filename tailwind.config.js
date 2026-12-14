@@ -46,6 +46,10 @@ module.exports = {
           800: '#30472a',
           900: '#283a24',
         },
+        // Studio cream sampled from the hero banner's own outer background
+        // ring (avg of the image's 4 edge strips) so the section blends
+        // seamlessly with the image edge.
+        cream: '#F6F2E7',
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', 'sans-serif'],
