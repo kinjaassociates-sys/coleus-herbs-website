@@ -3,6 +3,7 @@ import Navbar from '@/components/ui/Navbar'
 import Footer from '@/components/ui/Footer'
 import WhatsAppFloat from '@/components/ui/WhatsAppFloat'
 import CTASection from '@/components/sections/CTASection'
+import SojatHeritage from '@/components/sections/SojatHeritage'
 import { COMPANY_INFO } from '@/lib/company'
 import { FaLeaf, FaHeart, FaBullseye, FaUsers, FaHandshake } from 'react-icons/fa'
 
@@ -136,6 +137,8 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+
+      <SojatHeritage />
 
       <CTASection />
       <Footer />
