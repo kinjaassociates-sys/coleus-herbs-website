@@ -32,7 +32,7 @@ export default function CTASection() {
               {
                 icon: FaPhone,
                 label: 'Call Us',
-                value: COMPANY_INFO.phone,
+                value: 'Tap to Call',
                 href: `tel:${COMPANY_INFO.phone}`,
               },
               {
