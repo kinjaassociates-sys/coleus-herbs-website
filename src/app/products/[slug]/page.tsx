@@ -4,7 +4,8 @@ import Navbar from '@/components/ui/Navbar'
 import Footer from '@/components/ui/Footer'
 import WhatsAppFloat from '@/components/ui/WhatsAppFloat'
 import Image from 'next/image'
-import { getProductBySlug, products, getBotanicalName } from '@/lib/products'
+import { getProductBySlug, products, getBotanicalName, getDiscountPct } from '@/lib/products'
+import type { Product } from '@/lib/products'
 import { COMPANY_INFO } from '@/lib/company'
 import Link from 'next/link'
 import { FaWhatsapp, FaArrowLeft, FaCheck, FaClipboardList, FaBoxOpen, FaLeaf } from 'react-icons/fa'
@@ -14,6 +15,23 @@ import MarketplaceButtons from '@/components/ui/MarketplaceButtons'
 
 interface ProductPageProps {
   params: { slug: string }
+}
+
+// Offer schema — emitted only when the product has an approved retail price.
+// No incomplete Offer schema is ever generated for B2B / enquiry-only products.
+function buildOffer(product: Product, baseUrl: string) {
+  if (!product.pricing) return null
+  const discount = getDiscountPct(product.pricing)
+  return {
+    '@type': 'AggregateOffer',
+    lowPrice: product.pricing.price,
+    highPrice: product.pricing.mrp,
+    priceCurrency: 'INR',
+    offerCount: 1,
+    url: `${baseUrl}/products/${product.slug}`,
+    availability: 'https://schema.org/InStock',
+    ...(discount !== undefined ? { percentOff: discount } : {}),
+  }
 }
 
 export function generateStaticParams() {
@@ -61,6 +79,8 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
       },
     ]
   }
+  const offer = buildOffer(product, baseUrl)
+  if (offer) productJsonLd.offer = offer
 
   const breadcrumbJsonLd = {
     '@context': 'https://schema.org',
@@ -133,6 +153,8 @@ export default function ProductPage({ params }: ProductPageProps) {
       { '@type': 'PropertyValue', name: 'Botanical Name', value: botanicalName },
     ]
   }
+  const offer = buildOffer(product, baseUrl)
+  if (offer) productJsonLd.offer = offer
 
   const breadcrumbJsonLd = {
     '@context': 'https://schema.org',
@@ -204,6 +226,36 @@ export default function ProductPage({ params }: ProductPageProps) {
                   <span className="text-sm text-gray-600">
                     Botanical name: <em className="text-gray-900 font-medium">{botanicalName}</em>
                   </span>
+                </div>
+              )}
+
+              {/* Pricing */}
+              {product.pricing ? (
+                <div className="mb-8 p-5 rounded-2xl bg-gradient-to-br from-primary-50 to-nature-50 border border-primary-100">
+                  <div className="flex flex-wrap items-baseline gap-x-4 gap-y-2">
+                    <span className="text-3xl font-bold text-gray-900">
+                      ₹{product.pricing.price}
+                    </span>
+                    <span className="text-lg text-gray-400 line-through">₹{product.pricing.mrp}</span>
+                    {getDiscountPct(product.pricing) !== undefined && (
+                      <span className="text-sm font-semibold text-primary-700 bg-primary-100 px-2.5 py-1 rounded-full">
+                        {getDiscountPct(product.pricing)}% off
+                      </span>
+                    )}
+                    <span className="text-sm text-gray-500">
+                      for {product.pricing.size}
+                    </span>
+                  </div>
+                  <p className="text-sm text-gray-500 mt-2">
+                    Retail price · Larger pack sizes available · Bulk &amp; wholesale prices on enquiry
+                  </p>
+                </div>
+              ) : (
+                <div className="mb-8 p-5 rounded-2xl bg-gradient-to-br from-primary-50 to-nature-50 border border-primary-100">
+                  <p className="text-sm text-gray-600">
+                    <span className="font-semibold text-gray-900">B2B / Wholesale product.</span>{' '}
+                    Custom formulations and contract packaging available — contact us for a quote.
+                  </p>
                 </div>
               )}
 

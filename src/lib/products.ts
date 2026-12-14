@@ -1,3 +1,9 @@
+export interface Pricing {
+  mrp: number // ₹ recommended MRP (strike-through price)
+  price: number // ₹ recommended selling price
+  size: string // headline pack size the price applies to
+}
+
 export interface Product {
   slug: string
   name: string
@@ -10,12 +16,25 @@ export interface Product {
   image: string
   color: string
   icon: string
+  // Approved retail pricing (PIORA-benchmarked, user-approved 2026-12-14).
+  // Absent where the product is B2B/enquiry-only (Herbal Extracts) —
+  // no public price is shown for those, and no incomplete Offer schema
+  // is emitted.
+  pricing?: Pricing
   marketplaceUrls?: {
     amazon?: string
     flipkart?: string
     meesho?: string
   }
 }
+
+// Approved price list (100g / headline pack) — MRP ₹, selling ₹:
+//   neem 199/129 · ashwagandha 500/325 · amla 300/199 · moringa 300/199 ·
+//   tulsi 249/165 · shikakai 300/199 · reetha 275/179 · multani mitti 245/159 ·
+//   aloe vera 230/149 · indigo 290/189 · mehndi 249/165 · bhringraj 300/199 ·
+//   hibiscus 345/225 · rosemary 249/165 · charcoal face wash (100ml) 349/229 ·
+//   hair color (60g) 599/399 · body lotion (300ml) 450/299
+// Bulk (5kg/25kg/50kg) prices intentionally excluded — on enquiry.
 
 export const products: Product[] = [
   {
@@ -30,6 +49,7 @@ export const products: Product[] = [
     image: '/images/products/neem-powder.jpg',
     color: 'green',
     icon: '🌿',
+    pricing: { mrp: 199, price: 129, size: '100g' },
   },
   {
     slug: 'ashwagandha-powder',
@@ -43,6 +63,7 @@ export const products: Product[] = [
     image: '/images/products/ashwagandha-powder.jpg',
     color: 'amber',
     icon: '⚡',
+    pricing: { mrp: 500, price: 325, size: '100g' },
   },
   {
     slug: 'amla-powder',
@@ -56,6 +77,7 @@ export const products: Product[] = [
     image: '/images/products/amla-powder.jpg',
     color: 'yellow-green',
     icon: '🍃',
+    pricing: { mrp: 300, price: 199, size: '100g' },
   },
   {
     slug: 'moringa-powder',
@@ -69,6 +91,7 @@ export const products: Product[] = [
     image: '/images/products/moringa-powder.jpg',
     color: 'teal',
     icon: '🌱',
+    pricing: { mrp: 300, price: 199, size: '100g' },
   },
   {
     slug: 'tulsi-powder',
@@ -82,6 +105,7 @@ export const products: Product[] = [
     image: '/images/products/tulsi-powder.jpg',
     color: 'emerald',
     icon: '🪴',
+    pricing: { mrp: 249, price: 165, size: '100g' },
   },
   {
     slug: 'shikakai-powder',
@@ -95,6 +119,7 @@ export const products: Product[] = [
     image: '/images/products/shikakai-powder.jpg',
     color: 'brown',
     icon: '💆',
+    pricing: { mrp: 300, price: 199, size: '100g' },
   },
   {
     slug: 'reetha-powder',
@@ -108,6 +133,7 @@ export const products: Product[] = [
     image: '/images/products/reetha-powder.jpg',
     color: 'olive',
     icon: '🧼',
+    pricing: { mrp: 275, price: 179, size: '100g' },
   },
   {
     slug: 'multani-mitti',
@@ -121,6 +147,7 @@ export const products: Product[] = [
     image: '/images/products/multani-mitti.jpg',
     color: 'stone',
     icon: '🏺',
+    pricing: { mrp: 245, price: 159, size: '100g' },
   },
   {
     slug: 'aloe-vera-powder',
@@ -134,6 +161,7 @@ export const products: Product[] = [
     image: '/images/products/aloe-vera-powder.jpg',
     color: 'light-green',
     icon: '💚',
+    pricing: { mrp: 230, price: 149, size: '100g' },
   },
   {
     slug: 'indigo-powder',
@@ -147,6 +175,7 @@ export const products: Product[] = [
     image: '/images/products/indigo-powder.jpg',
     color: 'indigo',
     icon: '💙',
+    pricing: { mrp: 290, price: 189, size: '100g' },
   },
   {
     slug: 'mehndi-powder',
@@ -160,6 +189,7 @@ export const products: Product[] = [
     image: '/images/products/mehndi-powder.jpg',
     color: 'red',
     icon: '🎨',
+    pricing: { mrp: 249, price: 165, size: '100g' },
   },
   {
     slug: 'bhringraj-powder',
@@ -173,6 +203,7 @@ export const products: Product[] = [
     image: '/images/products/bhringraj-powder.jpg',
     color: 'green',
     icon: '🌿',
+    pricing: { mrp: 300, price: 199, size: '100g' },
   },
   {
     slug: 'hibiscus-powder',
@@ -186,6 +217,7 @@ export const products: Product[] = [
     image: '/images/products/hibiscus-powder.jpg',
     color: 'red',
     icon: '🌺',
+    pricing: { mrp: 345, price: 225, size: '100g' },
   },
   {
     slug: 'rosemary-leaves',
@@ -199,6 +231,7 @@ export const products: Product[] = [
     image: '/images/products/rosemary-leaves.jpg',
     color: 'green',
     icon: '🌱',
+    pricing: { mrp: 249, price: 165, size: '100g' },
   },
   {
     slug: 'charcoal-face-wash',
@@ -212,6 +245,7 @@ export const products: Product[] = [
     image: '/images/products/charcoal-face-wash.jpg',
     color: 'gray',
     icon: '🧼',
+    pricing: { mrp: 349, price: 229, size: '100ml' },
   },
   {
     slug: 'hair-color',
@@ -225,6 +259,7 @@ export const products: Product[] = [
     image: '/images/products/hair-color.jpg',
     color: 'brown',
     icon: '💇',
+    pricing: { mrp: 599, price: 399, size: '60g' },
   },
   {
     slug: 'body-lotion',
@@ -238,6 +273,7 @@ export const products: Product[] = [
     image: '/images/products/body-lotion.jpg',
     color: 'orange',
     icon: '🧴',
+    pricing: { mrp: 450, price: 299, size: '300ml' },
   },
   {
     slug: 'herbal-extracts',
@@ -256,6 +292,12 @@ export const products: Product[] = [
 
 export function getProductBySlug(slug: string): Product | undefined {
   return products.find((p) => p.slug === slug)
+}
+
+// Whole-rupee discount percentage for approved retail prices.
+export function getDiscountPct(pricing?: Pricing): number | undefined {
+  if (!pricing || pricing.mrp <= 0 || pricing.price >= pricing.mrp) return undefined
+  return Math.round(((pricing.mrp - pricing.price) / pricing.mrp) * 100)
 }
 
 // Verified botanical names — a factual reference only, NOT a health claim.

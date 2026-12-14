@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { products } from '@/lib/products'
+import { products, getDiscountPct } from '@/lib/products'
 import { FaWhatsapp, FaArrowRight } from 'react-icons/fa'
 
 const categoryIcons: Record<string, string> = {
@@ -74,6 +74,25 @@ export default function FeaturedProducts() {
                     </span>
                   ))}
                 </div>
+                {/* Price */}
+                {product.pricing ? (
+                  <div className="flex items-baseline gap-2 mb-4">
+                    <span className="text-lg font-bold text-gray-900">₹{product.pricing.price}</span>
+                    <span className="text-sm text-gray-400 line-through">₹{product.pricing.mrp}</span>
+                    {getDiscountPct(product.pricing) !== undefined && (
+                      <span className="text-xs font-semibold text-primary-700 bg-primary-100 px-2 py-0.5 rounded-full">
+                        {getDiscountPct(product.pricing)}% off
+                      </span>
+                    )}
+                  </div>
+                ) : (
+                  <div className="mb-4">
+                    <span className="text-xs font-medium text-secondary-700 bg-secondary-100 px-2.5 py-1 rounded-full">
+                      B2B / Enquiry
+                    </span>
+                  </div>
+                )}
+
                 <div className="flex gap-2">
                   <Link
                     href={`/products/${product.slug}`}

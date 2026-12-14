@@ -3,7 +3,7 @@
 import { useState, useRef } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
-import { products } from '@/lib/products'
+import { products, getDiscountPct } from '@/lib/products'
 import { FaArrowLeft, FaArrowRight, FaWhatsapp } from 'react-icons/fa'
 
 export default function ProductSlider() {
@@ -125,6 +125,25 @@ export default function ProductSlider() {
                         </span>
                       ))}
                     </div>
+
+                    {/* Price */}
+                    {product.pricing ? (
+                      <div className="flex items-baseline gap-2 mb-3">
+                        <span className="text-base font-bold text-gray-900">₹{product.pricing.price}</span>
+                        <span className="text-sm text-gray-400 line-through">₹{product.pricing.mrp}</span>
+                        {getDiscountPct(product.pricing) !== undefined && (
+                          <span className="text-xs font-semibold text-primary-700 bg-primary-100 px-2 py-0.5 rounded-full">
+                            {getDiscountPct(product.pricing)}% off
+                          </span>
+                        )}
+                      </div>
+                    ) : (
+                      <div className="mb-3">
+                        <span className="text-xs font-medium text-secondary-700 bg-secondary-100 px-2.5 py-1 rounded-full">
+                          B2B / Enquiry
+                        </span>
+                      </div>
+                    )}
 
                     {/* Footer */}
                     <div className="flex items-center justify-between pt-3 border-t border-gray-100">
