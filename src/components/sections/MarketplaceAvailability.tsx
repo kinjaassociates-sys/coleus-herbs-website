@@ -1,23 +1,10 @@
-'use client'
-
-import Image from 'next/image'
-
+// Note: marketplace listings are not live yet. No real listing URLs are
+// published (see products.ts `marketplaceUrls`, currently empty), so this
+// section is framed as "coming soon" — we do not invent listings.
 const marketplaces = [
-  {
-    name: 'Amazon',
-    logo: '/images/marketplaces/amazon.svg',
-    color: 'bg-orange-500 hover:bg-orange-600',
-  },
-  {
-    name: 'Flipkart',
-    logo: '/images/marketplaces/flipkart.svg',
-    color: 'bg-blue-500 hover:bg-blue-600',
-  },
-  {
-    name: 'Meesho',
-    logo: '/images/marketplaces/meesho.svg',
-    color: 'bg-pink-500 hover:bg-pink-600',
-  },
+  { name: 'Amazon', color: 'bg-orange-500 hover:bg-orange-600' },
+  { name: 'Flipkart', color: 'bg-blue-500 hover:bg-blue-600' },
+  { name: 'Meesho', color: 'bg-pink-500 hover:bg-pink-600' },
 ]
 
 export default function MarketplaceAvailability() {

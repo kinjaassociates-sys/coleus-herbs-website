@@ -1,22 +1,23 @@
 // Instagram section config.
 //
 // COMPLIANCE NOTES (read before editing):
-// - Only GENUINE posts are shown. Each post's `url` must point to a real
-//   post/page on the official @coleus_herbs account. No invented links.
+// - The gallery shows GENUINE posts from the official @coleus_herbs profile,
+//   rendered with Instagram's OFFICIAL /embed/ endpoints (no API tokens, no
+//   scraping). Each tile is the actual post/reel — not a website product
+//   image, stock photo, or invented post.
+// - Each entry's `url` is a real post link taken from the public profile.
+//   To swap in newer posts, copy real links from the profile — never invent
+//   permalinks.
 // - Follower / post counts are NOT displayed unless you explicitly provide
-//   VERIFIED numbers in `profile.stats` below. When `stats` is omitted the
-//   section never shows any engagement figures, so the site cannot publish
-//   invented or outdated counts.
-// - No Instagram access tokens are used and no scraping happens. This is a
-//   manually managed gallery built from product images already on this site.
+//   VERIFIED numbers in `stats` below. Omit `stats` to hide counts entirely.
 
 export interface InstagramPost {
-  /** Local image used for the grid thumbnail (from public/images). */
-  image: string
-  /** The real Instagram destination this thumbnail opens. */
+  /** The real Instagram post URL (from the official @coleus_herbs profile). */
   url: string
-  /** Accessible label for screen readers / hover. */
-  alt: string
+  /** Official Instagram embed endpoint that renders the actual post/reel. */
+  embedUrl: string
+  /** Whether this post is a Reel or a photo post. */
+  type: 'reel' | 'post'
 }
 
 export interface InstagramProfile {
@@ -40,28 +41,60 @@ export const INSTAGRAM_PROFILE: InstagramProfile = {
   profileUrl: 'https://www.instagram.com/coleus_herbs/',
   displayName: 'Coleus Herbs Pvt. Ltd.',
   bio: 'Manufacturer & Exporter · Natural Mehandi | Skin Care | Personal Care · Certified Quality Products · Worldwide Export',
-  // Verified public counts as seen on the profile on 2026-07-08.
-  // The follower count is genuine; the total post count is not publicly
-  // listed on the profile, so it is intentionally NOT displayed.
-  // Update these occasionally (or remove `stats` to hide counts entirely).
+  // Verified on the public profile (2026-07-08). The official embeds may
+  // show a slightly older snapshot of this figure — keep `stats` only while
+  // it matches the profile, otherwise remove it.
   stats: {
     followers: 414,
   },
 }
 
-// Each thumbnail opens a GENUINE post from the official @coleus_herbs
-// profile (verified on the public profile, newest first, 2026-07-08).
-// Thumbnails use this site's own product images; the destination URLs are
-// real Instagram posts. To add/change posts, update `url` with an existing
-// post link from the profile — never invent one.
+// Genuine posts from the official profile, verified via the public profile
+// and Instagram's official embeds (newest first, 2026-07-08).
 export const INSTAGRAM_POSTS: InstagramPost[] = [
-  { image: '/images/products/neem-powder.jpg', url: 'https://www.instagram.com/coleus_herbs/reel/Dg5hKuwJuTj/', alt: 'Neem Powder' },
-  { image: '/images/products/amla-powder.jpg', url: 'https://www.instagram.com/coleus_herbs/reel/DgxPcRZJ5ks/', alt: 'Amla Powder' },
-  { image: '/images/products/ashwagandha-powder.jpg', url: 'https://www.instagram.com/coleus_herbs/p/DgvKpSuJ8Ob/', alt: 'Ashwagandha Powder' },
-  { image: '/images/products/moringa-powder.jpg', url: 'https://www.instagram.com/coleus_herbs/reel/Dgu-quzp1ug/', alt: 'Moringa Powder' },
-  { image: '/images/products/tulsi-powder.jpg', url: 'https://www.instagram.com/coleus_herbs/reel/DgsIN2dpaB0/', alt: 'Tulsi Powder' },
-  { image: '/images/products/mehndi-powder.jpg', url: 'https://www.instagram.com/coleus_herbs/reel/Dgq-l3qocah/', alt: 'Mehndi Powder' },
-  { image: '/images/products/multani-mitti.jpg', url: 'https://www.instagram.com/coleus_herbs/reel/Dgp_fmQpNlW/', alt: 'Multani Mitti' },
-  { image: '/images/products/shikakai-powder.jpg', url: 'https://www.instagram.com/coleus_herbs/reel/Dgp87qGp9ta/', alt: 'Shikakai Powder' },
-  { image: '/images/products/rosemary-leaves.jpg', url: 'https://www.instagram.com/coleus_herbs/p/DGh3oFpPyvx/', alt: 'Rosemary Leaves' },
+  {
+    url: 'https://www.instagram.com/reel/Dg5hKuwJuTj/',
+    embedUrl: 'https://www.instagram.com/reel/Dg5hKuwJuTj/embed/captioned/',
+    type: 'reel',
+  },
+  {
+    url: 'https://www.instagram.com/reel/DgxPcRZJ5ks/',
+    embedUrl: 'https://www.instagram.com/reel/DgxPcRZJ5ks/embed/captioned/',
+    type: 'reel',
+  },
+  {
+    url: 'https://www.instagram.com/p/DgvKpSuJ8Ob/',
+    embedUrl: 'https://www.instagram.com/p/DgvKpSuJ8Ob/embed/captioned/',
+    type: 'post',
+  },
+  {
+    url: 'https://www.instagram.com/reel/Dgu-quzp1ug/',
+    embedUrl: 'https://www.instagram.com/reel/Dgu-quzp1ug/embed/captioned/',
+    type: 'reel',
+  },
+  {
+    url: 'https://www.instagram.com/reel/DgsIN2dpaB0/',
+    embedUrl: 'https://www.instagram.com/reel/DgsIN2dpaB0/embed/captioned/',
+    type: 'reel',
+  },
+  {
+    url: 'https://www.instagram.com/reel/Dgq-l3qocah/',
+    embedUrl: 'https://www.instagram.com/reel/Dgq-l3qocah/embed/captioned/',
+    type: 'reel',
+  },
+  {
+    url: 'https://www.instagram.com/reel/Dgp_fmQpNlW/',
+    embedUrl: 'https://www.instagram.com/reel/Dgp_fmQpNlW/embed/captioned/',
+    type: 'reel',
+  },
+  {
+    url: 'https://www.instagram.com/reel/Dgp87qGp9ta/',
+    embedUrl: 'https://www.instagram.com/reel/Dgp87qGp9ta/embed/captioned/',
+    type: 'reel',
+  },
+  {
+    url: 'https://www.instagram.com/p/DGh3oFpPyvx/',
+    embedUrl: 'https://www.instagram.com/p/DGh3oFpPyvx/embed/captioned/',
+    type: 'post',
+  },
 ]

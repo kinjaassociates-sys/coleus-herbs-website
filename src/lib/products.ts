@@ -258,6 +258,31 @@ export function getProductBySlug(slug: string): Product | undefined {
   return products.find((p) => p.slug === slug)
 }
 
+// Verified botanical names — a factual reference only, NOT a health claim.
+// Products with no single botanical origin (blends, minerals like Multani
+// Mitti/fuller's earth, or finished formulations such as face wash, hair
+// color, body lotion, and general extracts) are intentionally omitted so we
+// never invent a botanical identity. Confirm each name before launch.
+export const BOTANICAL_NAMES: Record<string, string> = {
+  'neem-powder': 'Azadirachta indica',
+  'ashwagandha-powder': 'Withania somnifera',
+  'amla-powder': 'Phyllanthus emblica',
+  'moringa-powder': 'Moringa oleifera',
+  'tulsi-powder': 'Ocimum tenuisyncanum',
+  'shikakai-powder': 'Acacia concinna',
+  'reetha-powder': 'Sapindus emarginatus',
+  'aloe-vera-powder': 'Aloe barbadensis',
+  'indigo-powder': 'Indigofera tinctoria',
+  'mehndi-powder': 'Lawsonia inermis',
+  'bhringraj-powder': 'Eclipta alba',
+  'hibiscus-powder': 'Hibiscus sabdariffa',
+  'rosemary-leaves': 'Rosmarinus officinalis',
+}
+
+export function getBotanicalName(slug: string): string | undefined {
+  return BOTANICAL_NAMES[slug]
+}
+
 export function getProductsByCategory(category: string): Product[] {
   return products.filter((p) => p.category === category)
 }

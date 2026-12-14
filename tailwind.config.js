@@ -55,10 +55,6 @@ module.exports = {
         sans: ['Inter', 'system-ui', 'sans-serif'],
         serif: ['Playfair Display', 'Georgia', 'serif'],
       },
-      backgroundImage: {
-        'hero-pattern': "url('/images/hero-bg.jpg')",
-        'nature-pattern': "url('/images/nature-bg.jpg')",
-      },
       animation: {
         'fade-in': 'fadeIn 0.8s ease-out',
         'slide-up': 'slideUp 0.8s ease-out',

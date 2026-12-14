@@ -41,17 +41,17 @@ export default function QualityPage() {
               {
                 icon: FaLeaf,
                 title: '100% Natural',
-                description: 'Sourced directly from certified organic farms and trusted growers.',
+                description: 'Sourced from trusted agricultural regions and growers, with careful selection of raw herbs.',
               },
               {
                 icon: FaFlask,
-                title: 'Lab Tested',
-                description: 'Every batch undergoes rigorous laboratory testing for purity and potency.',
+                title: 'Quality Testing',
+                description: 'Batches are checked for purity, consistency, and freshness through our in-process quality control.',
               },
               {
                 icon: FaShieldAlt,
-                title: 'Safety Certified',
-                description: 'FSSAI, ISO, HACCP, GMP, and organic certifications ensure compliance.',
+                title: 'Standards & Compliance',
+                description: 'We follow documented good manufacturing practices and export-ready handling. We are happy to share our certificates on request.',
               },
               {
                 icon: FaCheckCircle,

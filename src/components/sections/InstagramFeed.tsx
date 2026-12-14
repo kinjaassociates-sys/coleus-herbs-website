@@ -1,3 +1,5 @@
+'use client'
+
 import Image from 'next/image'
 import { FaInstagram } from 'react-icons/fa'
 import { INSTAGRAM_PROFILE, INSTAGRAM_POSTS } from '@/lib/instagram'
@@ -17,7 +19,7 @@ export default function InstagramFeed() {
             As Seen on Instagram
           </h2>
           <p className="text-gray-600 max-w-2xl mx-auto">
-            Follow us on Instagram for updates on our products, manufacturing and natural wellness.
+            A live look at what we publish on Instagram — genuine posts and reels from our official account.
           </p>
         </div>
 
@@ -75,37 +77,42 @@ export default function InstagramFeed() {
           </div>
         </a>
 
-        {/* Posts Grid */}
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4 max-w-5xl mx-auto">
+        {/* Genuine Posts Grid — Instagram's OFFICIAL /embed/ pages in iframes.
+            These render the actual post/reel (media, caption, likes) served by
+            Instagram — no API tokens, no scraping, no product images. */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto items-start">
           {INSTAGRAM_POSTS.map((post) => (
-            <a
-              key={post.image}
-              href={post.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={post.alt}
-              title={post.alt}
-              className="group relative block aspect-square overflow-hidden rounded-xl bg-gray-100"
+            <div
+              key={post.url}
+              className="relative bg-gray-50 rounded-xl overflow-hidden shadow-sm"
             >
-              <Image
-                src={post.image}
-                alt={post.alt}
-                fill
-                sizes="(max-width: 768px) 50vw, 33vw"
-                className="object-cover transition-transform duration-500 group-hover:scale-105"
+              <iframe
+                src={post.embedUrl}
+                title={`Instagram ${post.type} — ${handle}`}
+                loading="lazy"
+                style={{
+                  width: '100%',
+                  height: 500,
+                  border: 0,
+                  display: 'block',
+                }}
               />
-              {/* Hover overlay */}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-between p-4">
-                <span className="text-white text-sm font-semibold">{post.alt}</span>
-                <FaInstagram className="text-white" size={18} />
-              </div>
-            </a>
+              {/* Fallback: if the iframe is blocked, the tile stays tappable
+                  straight through to the genuine post. */}
+              <a
+                href={post.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`View this ${post.type} on Instagram`}
+                className="sr-only"
+              />
+            </div>
           ))}
         </div>
 
         {/* Footer note */}
         <p className="text-center text-sm text-gray-500 mt-8">
-          Tap any post to view it on Instagram ·{' '}
+          Posts shown are live from{' '}
           <a
             href={profileUrl}
             target="_blank"
@@ -113,7 +120,8 @@ export default function InstagramFeed() {
             className="text-primary-600 font-semibold hover:underline"
           >
             @{INSTAGRAM_PROFILE.handle.replace('@', '')}
-          </a>
+          </a>{' '}
+          — tap any post to open it on Instagram.
         </p>
       </div>
     </section>

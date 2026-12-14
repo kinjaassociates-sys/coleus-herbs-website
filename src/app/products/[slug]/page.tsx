@@ -4,10 +4,10 @@ import Navbar from '@/components/ui/Navbar'
 import Footer from '@/components/ui/Footer'
 import WhatsAppFloat from '@/components/ui/WhatsAppFloat'
 import Image from 'next/image'
-import { getProductBySlug, products } from '@/lib/products'
+import { getProductBySlug, products, getBotanicalName } from '@/lib/products'
 import { COMPANY_INFO } from '@/lib/company'
 import Link from 'next/link'
-import { FaWhatsapp, FaArrowLeft, FaCheck, FaClipboardList, FaBoxOpen } from 'react-icons/fa'
+import { FaWhatsapp, FaArrowLeft, FaCheck, FaClipboardList, FaBoxOpen, FaLeaf } from 'react-icons/fa'
 import { FaChevronRight } from 'react-icons/fa'
 import ProductImage from '@/components/ui/ProductImage'
 import MarketplaceButtons from '@/components/ui/MarketplaceButtons'
@@ -32,12 +32,15 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.coleusherbs.com'
   const productUrl = `${baseUrl}/products/${params.slug}`
 
-  const productJsonLd = {
+  const botanicalName = getBotanicalName(product.slug)
+
+  const productJsonLd: Record<string, unknown> = {
     '@context': 'https://schema.org',
     '@type': 'Product',
     name: product.name,
     description: product.description,
     url: productUrl,
+    image: `${baseUrl}${product.image}`,
     brand: {
       '@type': 'Brand',
       name: COMPANY_INFO.name,
@@ -48,6 +51,15 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
       url: baseUrl,
     },
     category: product.category,
+  }
+  if (botanicalName) {
+    productJsonLd.additionalProperty = [
+      {
+        '@type': 'PropertyValue',
+        name: 'Botanical Name',
+        value: botanicalName,
+      },
+    ]
   }
 
   const breadcrumbJsonLd = {
@@ -103,15 +115,23 @@ export default function ProductPage({ params }: ProductPageProps) {
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.coleusherbs.com'
   const productUrl = `${baseUrl}/products/${params.slug}`
 
-  const productJsonLd = {
+  const botanicalName = getBotanicalName(product.slug)
+
+  const productJsonLd: Record<string, unknown> = {
     '@context': 'https://schema.org',
     '@type': 'Product',
     name: product.name,
     description: product.description,
     url: productUrl,
+    image: `${baseUrl}${product.image}`,
     brand: { '@type': 'Brand', name: COMPANY_INFO.name },
     manufacturer: { '@type': 'Organization', name: COMPANY_INFO.name, url: baseUrl },
     category: product.category,
+  }
+  if (botanicalName) {
+    productJsonLd.additionalProperty = [
+      { '@type': 'PropertyValue', name: 'Botanical Name', value: botanicalName },
+    ]
   }
 
   const breadcrumbJsonLd = {
@@ -157,8 +177,12 @@ export default function ProductPage({ params }: ProductPageProps) {
           <div className="grid lg:grid-cols-2 gap-12">
             {/* Product Image */}
             <div>
-              <div className={`w-full aspect-square bg-gradient-to-br from-primary-50 to-nature-100 rounded-2xl flex items-center justify-center overflow-hidden`}>
-                <span className="text-[120px]">{product.icon}</span>
+              <div className="w-full aspect-square bg-gradient-to-br from-primary-50 to-nature-100 rounded-2xl overflow-hidden">
+                <ProductImage
+                  src={product.image}
+                  alt={`${product.name} — ${product.category} product`}
+                  slug={product.slug}
+                />
               </div>
             </div>
 
@@ -173,6 +197,15 @@ export default function ProductPage({ params }: ProductPageProps) {
               <p className="text-lg text-gray-600 mb-6 leading-relaxed">
                 {product.description}
               </p>
+
+              {botanicalName && (
+                <div className="mb-6 flex items-center gap-2">
+                  <FaLeaf className="text-primary-600" size={14} />
+                  <span className="text-sm text-gray-600">
+                    Botanical name: <em className="text-gray-900 font-medium">{botanicalName}</em>
+                  </span>
+                </div>
+              )}
 
               {/* Benefits */}
               <div className="mb-8">
@@ -255,8 +288,14 @@ export default function ProductPage({ params }: ProductPageProps) {
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {relatedProducts.map((rp) => (
                 <Link key={rp.slug} href={`/products/${rp.slug}`} className="card p-6">
-                  <div className="w-full h-32 bg-gradient-to-br from-primary-50 to-nature-100 rounded-xl mb-4 flex items-center justify-center text-4xl">
-                    {rp.icon}
+                  <div className="w-full h-32 bg-gradient-to-br from-primary-50 to-nature-100 rounded-xl mb-4 overflow-hidden">
+                    <Image
+                      src={rp.image}
+                      alt={rp.name}
+                      width={200}
+                      height={128}
+                      className="w-full h-full object-contain p-3"
+                    />
                   </div>
                   <span className="text-xs font-medium text-primary-600 bg-primary-50 px-2.5 py-0.5 rounded-full">
                     {rp.category}
