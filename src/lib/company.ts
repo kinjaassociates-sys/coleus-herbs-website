@@ -14,7 +14,12 @@ export const COMPANY_INFO = {
     pincode: '560053',
     country: 'India',
   },
-  plantLocation: 'Sojat City',
+  // Registered / Corporate Office address is in `address` above (Bengaluru)
+  // Manufacturing Plant / Facility address:
+  plantAddress: {
+    label: 'Manufacturing Plant / Facility',
+    location: 'Sojat City, Pali District, Rajasthan, India',
+  },
   businessHours: 'Monday - Saturday: 9:00 AM - 6:00 PM',
   // Social media - Add your links
   social: {

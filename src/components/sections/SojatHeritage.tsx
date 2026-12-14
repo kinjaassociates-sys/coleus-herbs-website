@@ -33,11 +33,37 @@ export default function SojatHeritage() {
               <p>
                 Sojat Mehndi has received the distinction of a <strong>Geographical Indication (GI) Tag</strong> from the Government of India — an acknowledgment of its unique geographical identity and traditional heritage.
               </p>
+              <div className="bg-primary-50 rounded-xl p-5 space-y-2">
+                <div className="flex items-start gap-3">
+                  <FaAward className="text-primary-600 mt-0.5 flex-shrink-0" size={16} />
+                  <span className="text-sm text-gray-700">
+                    <strong>GI Name:</strong> Sojat Mehndi
+                  </span>
+                </div>
+                <div className="flex items-start gap-3">
+                  <FaAward className="text-primary-600 mt-0.5 flex-shrink-0" size={16} />
+                  <span className="text-sm text-gray-700">
+                    <strong>Registration Date:</strong> 14 September 2021
+                  </span>
+                </div>
+                <div className="flex items-start gap-3">
+                  <FaAward className="text-primary-600 mt-0.5 flex-shrink-0" size={16} />
+                  <span className="text-sm text-gray-700">
+                    <strong>Registered Applicant:</strong> Mehndi Vyapar Sangh Samiti
+                  </span>
+                </div>
+                <div className="flex items-start gap-3">
+                  <FaAward className="text-primary-600 mt-0.5 flex-shrink-0" size={16} />
+                  <span className="text-sm text-gray-700">
+                    <strong>GI Certificate No.:</strong> 372 &nbsp;·&nbsp; <strong>Application No.:</strong> 628
+                  </span>
+                </div>
+              </div>
               <p>
                 {COMPANY_INFO.name} sources henna with respect for this tradition. Where our products meet the applicable GI requirements, we are proud to work with <strong>Sojat GI-Tagged Mehndi</strong>.
               </p>
               <p className="text-sm text-gray-500 border-l-4 border-primary-300 pl-4">
-                <strong>Note:</strong> Sojat Mehndi is a registered Geographical Indication of the Sojat region. {COMPANY_INFO.name} does not claim to be the GI rights holder. GI-tagged designation applies to eligible products that genuinely qualify under the applicable GI requirements.
+                <strong>Note:</strong> Sojat Mehndi is a registered Geographical Indication of the Sojat region. {COMPANY_INFO.name} does not claim to be the GI rights holder or a GI authorized user. GI-tagged designation applies to eligible products that genuinely qualify under the applicable GI requirements.
               </p>
             </div>
           </div>
@@ -61,7 +87,7 @@ export default function SojatHeritage() {
                 <div className="flex items-start gap-3">
                   <FaMapMarkerAlt className="text-primary-600 mt-1 flex-shrink-0" />
                   <span className="text-sm text-gray-700">
-                    <strong>Location:</strong> Sojat City, Pali District, Rajasthan, India
+                    <strong>Location:</strong> {COMPANY_INFO.plantAddress.location}
                   </span>
                 </div>
                 <div className="flex items-start gap-3">
@@ -77,10 +103,6 @@ export default function SojatHeritage() {
                   </span>
                 </div>
               </div>
-              {/* Placeholder for verified facility details */}
-              <p className="text-xs text-gray-400">
-                [Editable placeholder: Add verified facility details — capacity, certifications, address, and facility images once documented.]
-              </p>
             </div>
           </div>
         </div>

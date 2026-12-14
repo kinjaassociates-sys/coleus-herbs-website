@@ -99,6 +99,13 @@ export default function RootLayout({
       postalCode: COMPANY_INFO.address.pincode,
       addressCountry: 'IN',
     },
+    additionalProperty: [
+      {
+        '@type': 'PropertyValue',
+        name: COMPANY_INFO.plantAddress.label,
+        value: COMPANY_INFO.plantAddress.location,
+      },
+    ],
     contactPoint: {
       '@type': 'ContactPoint',
       telephone: COMPANY_INFO.phone,

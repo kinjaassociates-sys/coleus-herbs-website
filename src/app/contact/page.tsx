@@ -91,21 +91,26 @@ export default function ContactPage() {
           </div>
         </section>
 
-        {/* Map Placeholder */}
+        {/* Locations */}
         <section id="map" className="py-16 bg-white">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 className="section-heading text-center mb-8">Our Location</h2>
-            <div className="bg-gray-100 rounded-2xl overflow-hidden h-96 flex items-center justify-center">
-              <div className="text-center">
-                <FaMapMarkerAlt className="text-primary-400 text-5xl mx-auto mb-4" />
-                <p className="text-gray-600">
-                  {COMPANY_INFO.address.street}<br />
-                  {COMPANY_INFO.address.city}, {COMPANY_INFO.address.state} - {COMPANY_INFO.address.pincode}<br />
-                  {COMPANY_INFO.address.country}
-                </p>
-                <p className="text-sm text-gray-500 mt-2">
-                  [Replace with your Google Maps embed]
-                </p>
+            <h2 className="section-heading text-center mb-8">Our Locations</h2>
+            <div className="grid md:grid-cols-2 gap-8">
+              {/* Registered / Corporate Office */}
+              <div className="card p-6">
+                <h3 className="font-semibold text-gray-900 mb-4">Registered / Corporate Office</h3>
+                <div className="space-y-1 text-gray-600 text-sm leading-relaxed">
+                  <p>{COMPANY_INFO.address.street}</p>
+                  <p>{COMPANY_INFO.address.city}, {COMPANY_INFO.address.state} - {COMPANY_INFO.address.pincode}</p>
+                  <p>{COMPANY_INFO.address.country}</p>
+                </div>
+              </div>
+              {/* Manufacturing Plant / Facility */}
+              <div className="card p-6">
+                <h3 className="font-semibold text-gray-900 mb-4">{COMPANY_INFO.plantAddress.label}</h3>
+                <div className="space-y-1 text-gray-600 text-sm leading-relaxed">
+                  <p>{COMPANY_INFO.plantAddress.location}</p>
+                </div>
               </div>
             </div>
           </div>
