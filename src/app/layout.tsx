@@ -70,13 +70,9 @@ export const metadata: Metadata = {
     apple: '/icons/apple-touch-icon.png',
   },
   manifest: '/manifest.json',
-  alternates: {
-    canonical: '/',
-    languages: {
-      en: '/',
-      'x-default': '/',
-    },
-  },
+  // No global canonical here: hard-coding '/' would make every page declare
+  // itself a duplicate of home and cause de-indexing. Next.js generates a
+  // per-page canonical from the route, and product pages set their own.
 }
 
 export default function RootLayout({
