@@ -28,7 +28,7 @@ export default function SojatHeritage() {
             </h3>
             <div className="space-y-4 text-gray-600 leading-relaxed">
               <p>
-                Sojat, a town in the Sikar district of Rajasthan, has been a historic center of henna cultivation for generations. The region's climate and soil produce henna leaves known for their deep color and quality, making Sojat synonymous with premium henna in India and beyond.
+                Sojat, a town in the Pali district of Rajasthan, has been a historic center of henna cultivation for generations. The region's climate and soil produce henna leaves known for their deep color and quality, making Sojat synonymous with premium henna in India and beyond.
               </p>
               <p>
                 Sojat Mehndi has received the distinction of a <strong>Geographical Indication (GI) Tag</strong> from the Government of India — an acknowledgment of its unique geographical identity and traditional heritage.
@@ -61,7 +61,7 @@ export default function SojatHeritage() {
                 <div className="flex items-start gap-3">
                   <FaMapMarkerAlt className="text-primary-600 mt-1 flex-shrink-0" />
                   <span className="text-sm text-gray-700">
-                    <strong>Location:</strong> Sojat City, Sikar District, Rajasthan, India
+                    <strong>Location:</strong> Sojat City, Pali District, Rajasthan, India
                   </span>
                 </div>
                 <div className="flex items-start gap-3">
