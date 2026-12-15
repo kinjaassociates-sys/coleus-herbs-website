@@ -15,7 +15,7 @@ export default function FeaturedProducts() {
   const categories = Array.from(new Set(products.map(p => p.category)))
 
   return (
-    <section className="py-16 md:py-20 lg:py-24 bg-gray-50">
+    <section id="featured" className="py-16 md:py-20 lg:py-24 bg-gray-50 scroll-mt-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
           <h2 className="section-heading">Our Premium Products</h2>

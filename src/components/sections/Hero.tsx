@@ -1,192 +1,77 @@
 'use client'
 
-import { useState, useEffect, useRef, useCallback } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
-import { FaLeaf, FaWhatsapp, FaArrowRight } from 'react-icons/fa'
-import { COMPANY_INFO } from '@/lib/company'
+import { FaCheck } from 'react-icons/fa'
 
-const sliderImages = [
-  { src: '/images/products/charcoal-face-wash.jpg', alt: 'Activated Charcoal Face Wash' },
-  { src: '/images/products/hair-color.jpg', alt: 'Hair Color - Natural Brown' },
-  { src: '/images/products/body-lotion.jpg', alt: 'Honey & Almonds Body Lotion' },
-]
+// Trust points — exact copy from the approved hero spec.
+const trustPoints = ['100% Organic & Vegan', 'No Additives', 'Premium Quality']
 
 export default function Hero() {
-  const [current, setCurrent] = useState(0)
-  const timerRef = useRef<number | null>(null)
-  const touchStartX = useRef(0)
-  const touchEndX = useRef(0)
-
-  const resetTimer = useCallback(() => {
-    if (timerRef.current) window.clearInterval(timerRef.current)
-    timerRef.current = window.setInterval(() => {
-      setCurrent((prev) => (prev + 1) % sliderImages.length)
-    }, 3000)
-  }, [])
-
-  useEffect(() => {
-    resetTimer()
-    return () => {
-      if (timerRef.current) window.clearInterval(timerRef.current)
-    }
-  }, [resetTimer])
-
-  const goTo = (index: number) => {
-    setCurrent(index)
-    resetTimer()
-  }
-
-  const handleTouchStart = (e: React.TouchEvent) => {
-    touchStartX.current = e.touches[0].clientX
-    resetTimer()
-  }
-
-  const handleTouchMove = (e: React.TouchEvent) => {
-    touchEndX.current = e.touches[0].clientX
-  }
-
-  const handleTouchEnd = () => {
-    const diff = touchStartX.current - touchEndX.current
-    if (Math.abs(diff) > 50) {
-      if (diff > 0) {
-        setCurrent((prev) => (prev + 1) % sliderImages.length)
-      } else {
-        setCurrent((prev) => (prev - 1 + sliderImages.length) % sliderImages.length)
-      }
-    }
-    resetTimer()
-  }
-
   return (
     <section className="relative bg-cream overflow-hidden">
-      {/* Background decorative elements */}
-      <div className="absolute inset-0 opacity-10 pointer-events-none">
-        <div className="absolute top-10 left-10 text-6xl md:text-8xl">🌿</div>
-        <div className="absolute top-20 right-10 text-5xl md:text-7xl">🍃</div>
-        <div className="absolute bottom-10 left-1/4 text-6xl md:text-8xl">🌱</div>
-        <div className="absolute bottom-20 right-1/3 text-5xl md:text-7xl">☘️</div>
+      {/* Soft botanical accent wash (matches the reference's ivory + sage theme) */}
+      <div className="absolute inset-0 pointer-events-none">
+        <div className="absolute -top-24 -right-24 w-96 h-96 bg-nature-100/70 rounded-full blur-3xl" />
+        <div className="absolute -bottom-32 -left-24 w-96 h-96 bg-nature-100/60 rounded-full blur-3xl" />
+        <div className="absolute top-8 right-8 text-7xl md:text-9xl opacity-[0.08] select-none">🌿</div>
+        <div className="absolute bottom-8 left-8 text-7xl md:text-9xl opacity-[0.08] select-none">☘️</div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* Top Badge */}
-        <div className="flex justify-center pt-8 pb-4">
-          <div className="inline-flex items-center gap-2 bg-primary-100 text-primary-700 px-4 py-2 rounded-full">
-            <FaLeaf size={14} />
-            <span className="text-sm font-medium">Trusted Herbal Products Supplier</span>
-          </div>
-        </div>
+      {/* Fixed navbar offset */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 lg:pt-32 pb-12 md:pb-16 relative z-10">
+        <div className="grid lg:grid-cols-2 gap-10 lg:gap-12 items-center">
+          {/* Left — text + CTA (exact approved copy) */}
+          <div className="order-2 lg:order-1">
+            <h1 className="text-4xl md:text-5xl xl:text-[3.5rem] font-extrabold tracking-tight text-gray-900 leading-[1.1] mb-5">
+              100% Pure &amp; Natural <span className="text-primary-700">Ayurvedic Herbage</span>
+            </h1>
+            <p className="text-lg md:text-xl text-gray-600 leading-relaxed mb-6 max-w-xl">
+              Nurturing Wellness with the Finest Traditional Herbal Powders, Extracts &amp; Natural Care
+            </p>
 
-        {/* Hero Main Product Image - Full Width */}
-        <div className="relative w-full mx-auto mb-10">
-          <div className="relative w-full aspect-[16/9] bg-cream">
-            <Image
-              src="/images/hero-main.webp"
-              alt="Coleus Herbs Product Range"
-              fill
-              priority
-              className="object-contain p-2 md:p-4"
-            />
-          </div>
-        </div>
-
-        {/* Hero Text Content */}
-        <div className="text-center max-w-4xl mx-auto mb-10">
-          <h1 className="text-3xl md:text-5xl lg:text-6xl font-serif font-bold text-gray-900 mb-6 leading-tight">
-            Nature's Goodness, Delivered with Quality
-          </h1>
-          <p className="text-lg md:text-xl text-gray-600 mb-8 leading-relaxed max-w-3xl mx-auto">
-            {COMPANY_INFO.name} — Your trusted partner for premium herbal powders, Ayurvedic ingredients, and natural wellness products. Serving B2B, wholesale, and export markets worldwide.
-          </p>
-          <div className="flex flex-wrap justify-center gap-4">
-            <Link href="/products" className="btn-primary">
-              Explore Products
-              <FaArrowRight className="ml-2" size={16} />
-            </Link>
-            <Link href="/contact" className="btn-secondary">
-              Contact Us
-            </Link>
-            <Link href="/b2b-enquiry" className="btn-whatsapp">
-              <FaWhatsapp className="mr-2" size={18} />
-              Get a Quote
-            </Link>
-          </div>
-        </div>
-
-        {/* Trust Indicators */}
-        <div className="flex flex-wrap justify-center gap-6 md:gap-10 text-sm text-gray-600 mb-8">
-          <div className="flex items-center gap-2">
-            <div className="w-8 h-8 bg-primary-100 rounded-full flex items-center justify-center">
-              <span className="text-primary-600 font-bold text-xs">✓</span>
-            </div>
-            <span>Premium Quality</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <div className="w-8 h-8 bg-primary-100 rounded-full flex items-center justify-center">
-              <span className="text-primary-600 font-bold text-xs">✓</span>
-            </div>
-            <span>B2B & Export Ready</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <div className="w-8 h-8 bg-primary-100 rounded-full flex items-center justify-center">
-              <span className="text-primary-600 font-bold text-xs">✓</span>
-            </div>
-            <span>100% Natural</span>
-          </div>
-        </div>
-
-        {/* Auto-sliding Product Image Carousel */}
-        <div className="pb-16">
-          <div className="max-w-5xl mx-auto">
-            <div
-              className="relative overflow-hidden rounded-2xl"
-              onTouchStart={handleTouchStart}
-              onTouchMove={handleTouchMove}
-              onTouchEnd={handleTouchEnd}
-            >
-              <div
-                className="flex transition-transform duration-700 ease-in-out"
-                style={{ transform: `translateX(-${current * 100}%)` }}
-              >
-                {sliderImages.map((image, index) => (
-                  <div key={index} className="w-full flex-shrink-0">
-                    <div className="relative w-full aspect-[16/9] md:aspect-[3/1]">
-                      <Image
-                        src={image.src}
-                        alt={image.alt}
-                        fill
-                        className="object-contain bg-cream"
-                        sizes="100vw"
-                      />
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Dots */}
-            <div className="flex justify-center gap-2 mt-6">
-              {sliderImages.map((_, index) => (
-                <button
-                  key={index}
-                  onClick={() => goTo(index)}
-                  className={`w-3 h-3 rounded-full transition-all duration-300 ${
-                    current === index
-                      ? 'bg-primary-600 w-8'
-                      : 'bg-gray-300 hover:bg-gray-400'
-                  }`}
-                  aria-label={`Go to slide ${index + 1}`}
-                />
+            {/* Trust points */}
+            <div className="flex flex-wrap gap-x-6 gap-y-3 mb-8">
+              {trustPoints.map((point) => (
+                <div key={point} className="flex items-center gap-2">
+                  <span className="w-6 h-6 rounded-full bg-primary-600 flex items-center justify-center flex-shrink-0">
+                    <FaCheck size={11} className="text-white" />
+                  </span>
+                  <span className="text-sm font-medium text-gray-700">{point}</span>
+                </div>
               ))}
             </div>
-          </div>
-        </div>
-      </div>
 
-      {/* Scroll Indicator */}
-      <div className="flex justify-center pb-8">
-        <div className="w-8 h-12 border-2 border-gray-400 rounded-full flex justify-center">
-          <div className="w-1.5 h-3 bg-gray-400 rounded-full mt-2 animate-pulse" />
+            {/* CTAs — both fully functional */}
+            <div className="flex flex-wrap gap-4">
+              <Link
+                href="#featured"
+                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-primary-700 hover:bg-primary-800 text-white font-semibold text-sm md:text-base shadow-lg shadow-primary-700/20 transition-colors"
+              >
+                Explore Our Range
+              </Link>
+              <Link
+                href="/products"
+                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-white border-2 border-primary-700 text-primary-800 hover:bg-primary-50 font-semibold text-sm md:text-base transition-colors"
+              >
+                Shop Now
+              </Link>
+            </div>
+          </div>
+
+          {/* Right — product showcase (cropped 1:1 from the approved reference image) */}
+          <div className="order-1 lg:order-2">
+            <div className="relative w-full aspect-[834/733]">
+              <Image
+                src="/images/hero-showcase.webp"
+                alt="COLEUS Herbs product range — herbal powders, extracts, charcoal face wash, hair color, body lotion and marigold cones"
+                width={834}
+                height={733}
+                priority
+                className="w-full h-full object-contain"
+              />
+            </div>
+          </div>
         </div>
       </div>
     </section>
