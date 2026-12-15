@@ -1,38 +1,45 @@
 'use client'
 
 import { useEffect } from 'react'
-import { useHomeHash } from '@/lib/homeHash'
 
 /**
  * Hash-driven tab controller for the homepage.
  *
- * The homepage section groups are rendered server-side (SEO-safe) but start
- * hidden, so the initial load shows only the Hero. When the active tab changes
- * (a real nav click, back/forward, or programmatic hash change) the matching
- * group is revealed and the others hidden.
+ * The homepage section groups are rendered server-side (SEO-safe) but start with
+ * the native `hidden` attribute, so the initial load shows only the Hero. When the
+ * URL hash matches a tab, that group is revealed and the others hidden; clicking
+ * another nav item switches tabs. No hash / unknown / #home => all hidden => Hero.
  *
- * Uses the shared useHomeHash() hook, which reacts to every tab-mutation
- * source: nav-link click events, native/programmatic hash changes, and
- * back/forward navigation.
+ * It toggles the native `hidden` attribute directly (no React state / no
+ * re-render), so hidden tabs take no layout space and there is no blank gap.
  */
+const HOME_TABS = ['about', 'products', 'quality', 'b2b', 'contact']
+
 export default function HomeTabController() {
-  const active = useHomeHash()
-
   useEffect(() => {
-    document.querySelectorAll<HTMLElement>('[data-tab]').forEach((el) => {
-      el.hidden = el.dataset.tab !== active
-    })
+    const apply = () => {
+      const hash = (window.location.hash || '').replace(/^#/, '')
+      const active = HOME_TABS.includes(hash) ? hash : null
 
-    if (active) {
-      requestAnimationFrame(() => {
-        document
-          .querySelector<HTMLElement>(`[data-tab="${active}"]`)
-          ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      document.querySelectorAll<HTMLElement>('[data-tab]').forEach((el) => {
+        el.hidden = el.dataset.tab !== active
       })
-    } else {
-      window.scrollTo({ top: 0, behavior: 'smooth' })
+
+      if (active) {
+        requestAnimationFrame(() => {
+          document
+            .querySelector<HTMLElement>(`[data-tab="${active}"]`)
+            ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+        })
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' })
+      }
     }
-  }, [active])
+
+    apply()
+    window.addEventListener('hashchange', apply)
+    return () => window.removeEventListener('hashchange', apply)
+  }, [])
 
   return null
 }
