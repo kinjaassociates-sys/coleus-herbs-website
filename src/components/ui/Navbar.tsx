@@ -3,28 +3,11 @@
 import { COMPANY_INFO } from '@/lib/company'
 import Link from 'next/link'
 import { useState, useEffect } from 'react'
-import { usePathname } from 'next/navigation'
 import { FaWhatsapp, FaBars, FaTimes } from 'react-icons/fa'
-
-// On the homepage, these nav items open in-page tab sections (hash anchors)
-// instead of navigating to separate pages. Everywhere else they keep their
-// original full-page routes.
-const HOME_TAB_HREFS: Record<string, string> = {
-  '/about': '#about',
-  '/products': '#products',
-  '/quality': '#quality',
-  '/b2b-enquiry': '#b2b',
-  '/contact': '#contact',
-}
-const HOME_TABS = ['about', 'products', 'quality', 'b2b', 'contact']
 
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false)
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
-  const [activeTab, setActiveTab] = useState<string | null>(null)
-
-  const pathname = usePathname()
-  const isHome = pathname === '/'
 
   useEffect(() => {
     const handleScroll = () => {
@@ -34,24 +17,7 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
-  // Track the active homepage tab for the active nav indicator.
-  useEffect(() => {
-    if (!isHome) return
-    const apply = () => {
-      const hash = (window.location.hash || '').replace(/^#/, '')
-      setActiveTab(HOME_TABS.includes(hash) ? hash : null)
-    }
-    apply()
-    window.addEventListener('hashchange', apply)
-    return () => window.removeEventListener('hashchange', apply)
-  }, [isHome])
-
   const navLinks = COMPANY_INFO.navLinks
-
-  // On the homepage, content items become hash anchors; other pages keep
-  // their original hrefs. Home always points to "/".
-  const hrefFor = (href: string) => (isHome ? HOME_TAB_HREFS[href] ?? href : href)
-  const isActive = (href: string) => isHome && HOME_TAB_HREFS[href] === `#${activeTab}`
 
   return (
     <nav
@@ -79,9 +45,8 @@ export default function Navbar() {
             {navLinks.map((link) => (
               <Link
                 key={link.href}
-                href={hrefFor(link.href)}
-                onClick={() => setIsMobileMenuOpen(false)}
-                className={`nav-link text-sm ${isActive(link.href) ? 'nav-link-active' : ''}`}
+                href={link.href}
+                className="nav-link text-sm"
               >
                 {link.label}
               </Link>
@@ -116,12 +81,8 @@ export default function Navbar() {
               {navLinks.map((link) => (
                 <Link
                   key={link.href}
-                  href={hrefFor(link.href)}
-                  className={`px-4 py-2 font-medium transition-colors ${
-                    isActive(link.href)
-                      ? 'text-primary-600 font-semibold bg-primary-50'
-                      : 'text-gray-700 hover:text-primary-600'
-                  }`}
+                  href={link.href}
+                  className="px-4 py-2 text-gray-700 hover:text-primary-600 font-medium transition-colors"
                   onClick={() => setIsMobileMenuOpen(false)}
                 >
                   {link.label}

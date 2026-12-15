@@ -2,7 +2,6 @@ import type { Metadata } from 'next'
 import Navbar from '@/components/ui/Navbar'
 import Footer from '@/components/ui/Footer'
 import WhatsAppFloat from '@/components/ui/WhatsAppFloat'
-import HomeTabController from '@/components/HomeTabController'
 import Hero from '@/components/sections/Hero'
 import BrandIntro from '@/components/sections/BrandIntro'
 import ProductCategories from '@/components/sections/ProductCategories'
@@ -30,42 +29,16 @@ export default function Home() {
     <main>
       <Navbar />
       <Hero />
-
-      {/* Tab-based content: every group is rendered (SEO-safe) but hidden by
-          default. HomeTabController reveals the group matching the URL hash,
-          so sections appear only when the matching nav item is clicked. */}
-      <HomeTabController />
-
-      {/* About Us */}
-      <div data-tab="about" hidden>
-        <BrandIntro />
-        <WhyChooseUs />
-      </div>
-
-      {/* Products */}
-      <div data-tab="products" hidden>
-        <ProductCategories />
-        <FeaturedProducts />
-      </div>
-
-      {/* Quality */}
-      <div data-tab="quality" hidden>
-        <QualityManufacturingStrip />
-        <CertificationLogos />
-      </div>
-
-      {/* B2B Enquiry */}
-      <div data-tab="b2b" hidden>
-        <MarketplaceAvailability />
-        <B2BEnquiryCTA />
-      </div>
-
-      {/* Contact */}
-      <div data-tab="contact" hidden>
-        <InstagramFeed />
-        <CTASection />
-      </div>
-
+      <BrandIntro />
+      <ProductCategories />
+      <FeaturedProducts />
+      <WhyChooseUs />
+      <QualityManufacturingStrip />
+      <CertificationLogos />
+      <MarketplaceAvailability />
+      <B2BEnquiryCTA />
+      <InstagramFeed />
+      <CTASection />
       <Footer />
       <WhatsAppFloat />
     </main>
