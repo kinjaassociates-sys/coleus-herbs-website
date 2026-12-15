@@ -19,6 +19,10 @@ export interface Product {
   applications: string[]
   packagingSizes: string[]
   image: string
+  // Optional multi-image gallery (main image first, additional images after).
+  // Rendered as a main image + thumbnail rail on the product detail page and
+  // emitted as a schema.org image list in the Product JSON-LD.
+  gallery?: string[]
   color: string
   icon: string
   // Approved retail pricing (PIORA-benchmarked, user-approved 2026-12-14).
@@ -97,7 +101,8 @@ export const products: Product[] = [
     benefits: ['Rich in Vitamin C', 'Powerful antioxidant', 'Supports immune health', 'Promotes healthy skin', 'Natural hair care ingredient', 'Nutrient-dense superfood'],
     applications: ['Dietary supplements', 'Hair care products', 'Skincare formulations', 'Ayurvedic preparations', 'Herbal juices'],
     packagingSizes: ['100g', '250g', '500g', '1kg', '5kg', '25kg', '50kg'],
-    image: '/images/products/amla-powder.jpg',
+    image: '/images/products/amla-powder-1.webp',
+    gallery: ['/images/products/amla-powder-1.webp', '/images/products/amla-powder-2.webp'],
     color: 'yellow-green',
     icon: '🍃',
     pricing: { mrp: 300, price: 199, size: '100g' },
@@ -157,7 +162,8 @@ export const products: Product[] = [
     benefits: ['Natural hair cleanser', 'Strengthens hair', 'Conditions naturally', 'pH balanced', 'Free from harsh chemicals', 'Traditional hair care'],
     applications: ['Hair care formulations', 'Natural shampoos', 'Hair packs', 'Conditioning treatments', 'Herbal hair products'],
     packagingSizes: ['100g', '250g', '500g', '1kg', '5kg', '25kg', '50kg'],
-    image: '/images/products/shikakai-powder.jpg',
+    image: '/images/products/shikakai-powder-1.webp',
+    gallery: ['/images/products/shikakai-powder-1.webp', '/images/products/shikakai-powder-2.webp'],
     color: 'brown',
     icon: '💆',
     pricing: { mrp: 300, price: 199, size: '100g' },
@@ -177,7 +183,8 @@ export const products: Product[] = [
     benefits: ['Natural surfactant', 'Gentle cleansing action', 'Lice-repellent properties', 'Antifungal properties', 'Eco-friendly alternative', 'Chemical-free'],
     applications: ['Natural shampoos', 'Hair care formulations', 'Skin cleansers', 'Laundry products', 'Herbal cleaning products'],
     packagingSizes: ['100g', '250g', '500g', '1kg', '5kg', '25kg', '50kg'],
-    image: '/images/products/reetha-powder.jpg',
+    image: '/images/products/reetha-powder-1.webp',
+    gallery: ['/images/products/reetha-powder-1.webp', '/images/products/reetha-powder-2.webp'],
     color: 'olive',
     icon: '🧼',
     pricing: { mrp: 275, price: 179, size: '100g' },
@@ -277,7 +284,8 @@ export const products: Product[] = [
     benefits: ['Traditional hair care herb', 'Supports healthy hair', 'Ayurvedic formulation', 'Rich in nutrients', 'Pure leaf powder', 'Chemical-free'],
     applications: ['Hair care formulations', 'Ayurvedic preparations', 'Hair oils', 'Herbal supplements', 'Wellness products'],
     packagingSizes: ['100g', '250g', '500g', '1kg', '5kg', '25kg', '50kg'],
-    image: '/images/products/bhringraj-powder.jpg',
+    image: '/images/products/bhringraj-powder-1.webp',
+    gallery: ['/images/products/bhringraj-powder-1.webp', '/images/products/bhringraj-powder-2.webp'],
     color: 'green',
     icon: '🌿',
     pricing: { mrp: 300, price: 199, size: '100g' },
@@ -297,7 +305,8 @@ export const products: Product[] = [
     benefits: ['Natural hair care', 'Rich in antioxidants', 'Supports healthy hair', 'Traditional beauty herb', 'Pure flower powder', 'Chemical-free'],
     applications: ['Hair care formulations', 'Natural shampoos', 'Herbal teas', 'Skincare products', 'Ayurvedic preparations'],
     packagingSizes: ['100g', '250g', '500g', '1kg', '5kg', '25kg', '50kg'],
-    image: '/images/products/hibiscus-powder.jpg',
+    image: '/images/products/hibiscus-powder-1.webp',
+    gallery: ['/images/products/hibiscus-powder-1.webp', '/images/products/hibiscus-powder-2.webp'],
     color: 'red',
     icon: '🌺',
     pricing: { mrp: 345, price: 225, size: '100g' },
@@ -317,7 +326,7 @@ export const products: Product[] = [
     benefits: ['Rich in antioxidants', 'Supports cognitive function', 'Natural fragrance', 'Culinary and wellness use', 'Pure dried leaves', 'Chemical-free'],
     applications: ['Herbal teas', 'Aromatherapy', 'Culinary use', 'Hair care', 'Wellness products'],
     packagingSizes: ['100g', '250g', '500g', '1kg', '5kg', '25kg', '50kg'],
-    image: '/images/products/rosemary-leaves.jpg',
+    image: '/images/products/rosemary-leaves-1.webp',
     color: 'green',
     icon: '🌱',
     pricing: { mrp: 249, price: 165, size: '100g' },

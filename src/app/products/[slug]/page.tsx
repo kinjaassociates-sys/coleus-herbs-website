@@ -11,7 +11,20 @@ import Link from 'next/link'
 import { FaWhatsapp, FaArrowLeft, FaCheck, FaClipboardList, FaBoxOpen, FaLeaf } from 'react-icons/fa'
 import { FaChevronRight } from 'react-icons/fa'
 import ProductImage from '@/components/ui/ProductImage'
+import ProductImageGallery from '@/components/ProductImageGallery'
 import MarketplaceButtons from '@/components/ui/MarketplaceButtons'
+
+// schema.org Product.image accepts a string or an array — use the full gallery
+// (main first) when a product has one.
+function productImages(product: Product, baseUrl: string): string | string[] {
+  const list =
+    product.gallery && product.gallery.length > 0
+      ? product.gallery
+      : [product.image]
+  return list.length > 1
+    ? list.map((p) => `${baseUrl}${p}`)
+    : `${baseUrl}${list[0]}`
+}
 
 interface ProductPageProps {
   params: { slug: string }
@@ -58,7 +71,7 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
     name: product.name,
     description: product.description,
     url: productUrl,
-    image: `${baseUrl}${product.image}`,
+    image: productImages(product, baseUrl),
     brand: {
       '@type': 'Brand',
       name: COMPANY_INFO.name,
@@ -143,7 +156,7 @@ export default function ProductPage({ params }: ProductPageProps) {
     name: product.name,
     description: product.description,
     url: productUrl,
-    image: `${baseUrl}${product.image}`,
+    image: productImages(product, baseUrl),
     brand: { '@type': 'Brand', name: COMPANY_INFO.name },
     manufacturer: { '@type': 'Organization', name: COMPANY_INFO.name, url: baseUrl },
     category: product.category,
@@ -199,13 +212,7 @@ export default function ProductPage({ params }: ProductPageProps) {
           <div className="grid lg:grid-cols-2 gap-12">
             {/* Product Image */}
             <div>
-              <div className="w-full aspect-square bg-gradient-to-br from-primary-50 to-nature-100 rounded-2xl overflow-hidden">
-                <ProductImage
-                  src={product.image}
-                  alt={`${product.name} — ${product.category} product`}
-                  slug={product.slug}
-                />
-              </div>
+              <ProductImageGallery product={product} />
             </div>
 
             {/* Product Info */}
