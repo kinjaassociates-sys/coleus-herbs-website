@@ -8,10 +8,10 @@ export const COMPANY_INFO = {
   // NOTE: No phone/WhatsApp numbers are published on this site.
   // Enquiries go through the /b2b-enquiry form and email above.
   address: {
-    street: 'No 25/1, 2nd Floor, Sri Sai Baba Complex, Hospital Rd, Anchepet, Chickpet',
+    street: '#8, 10th Cross, Kanaka Nagar, Post - RT Nagar',
     city: 'Bengaluru',
     state: 'Karnataka',
-    pincode: '560053',
+    pincode: '560032',
     country: 'India',
   },
   // Corporate / Head Office address is in `address` above (Bengaluru)
