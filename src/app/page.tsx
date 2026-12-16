@@ -1,11 +1,23 @@
 import type { Metadata } from 'next'
-import Navbar from '@/components/ui/Navbar'
-import Footer from '@/components/ui/Footer'
 import WhatsAppFloat from '@/components/ui/WhatsAppFloat'
-import Hero from '@/components/sections/Hero'
+import { COMPANY_INFO } from '@/lib/company'
+
+// LUXURY "HERITAGE BOTANICAL" HOMEPAGE (e-commerce Phase 3/4)
+//
+// Premium frame + signature commerce sections live under
+// src/components/luxury/. The mid-page content sections (Why Choose Us,
+// Certifications, Marketplace, Customer Reviews, B2B, Instagram, CTA) are
+// the existing components — kept intact so no SEO content is lost.
+//
+// ROLLBACK: delete src/components/luxury/ and restore this file to its
+// pre-luxury version (git revert of the commit that introduced it).
+
+import LuxuryHeader from '@/components/luxury/LuxuryHeader'
+import LuxuryHero from '@/components/luxury/LuxuryHero'
+import ShopByCategory from '@/components/luxury/ShopByCategory'
+import BestSellers from '@/components/luxury/BestSellers'
+import LuxuryFooter from '@/components/luxury/LuxuryFooter'
 import BrandIntro from '@/components/sections/BrandIntro'
-import ProductCategories from '@/components/sections/ProductCategories'
-import FeaturedProducts from '@/components/sections/FeaturedProducts'
 import WhyChooseUs from '@/components/sections/WhyChooseUs'
 import QualityManufacturingStrip from '@/components/sections/QualityManufacturingStrip'
 import CertificationLogos from '@/components/sections/CertificationLogos'
@@ -14,11 +26,10 @@ import CustomerReviews from '@/components/sections/CustomerReviews'
 import B2BEnquiryCTA from '@/components/sections/B2BEnquiryCTA'
 import InstagramFeed from '@/components/sections/InstagramFeed'
 import CTASection from '@/components/sections/CTASection'
-import { COMPANY_INFO } from '@/lib/company'
 
 export const metadata: Metadata = {
   title: `${COMPANY_INFO.name} | Premium Herbal Products & Natural Wellness`,
-  description: `${COMPANY_INFO.name} is a manufacturer and exporter of premium herbal powders, Ayurvedic ingredients and natural personal-care products. Trusted B2B, wholesale and export partner.`,
+  description: `${COMPANY_INFO.name} is a manufacturer and exporter of premium herbal powders, Ayurvedic ingredients and natural personal-care products. Trusted B2C, B2B, wholesale and export partner.`,
   keywords: ['Herbal Products Company', 'Neem Powder Supplier', 'Ashwagandha Powder', 'Natural Herbal Products', 'Ayurvedic Herbal Ingredients', 'Herbal Powder Wholesale', 'Bulk Herbal Products Supplier', 'Herbal Products Exporter'],
   alternates: {
     canonical: process.env.NEXT_PUBLIC_SITE_URL || 'https://www.coleusherbs.com',
@@ -28,11 +39,11 @@ export const metadata: Metadata = {
 export default function Home() {
   return (
     <main>
-      <Navbar />
-      <Hero />
+      <LuxuryHeader />
+      <LuxuryHero />
       <BrandIntro />
-      <ProductCategories />
-      <FeaturedProducts />
+      <ShopByCategory />
+      <BestSellers />
       <WhyChooseUs />
       <QualityManufacturingStrip />
       <CertificationLogos />
@@ -41,7 +52,7 @@ export default function Home() {
       <B2BEnquiryCTA />
       <InstagramFeed />
       <CTASection />
-      <Footer />
+      <LuxuryFooter />
       <WhatsAppFloat />
     </main>
   )
