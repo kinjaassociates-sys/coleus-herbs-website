@@ -10,6 +10,7 @@ import WhyChooseUs from '@/components/sections/WhyChooseUs'
 import QualityManufacturingStrip from '@/components/sections/QualityManufacturingStrip'
 import CertificationLogos from '@/components/sections/CertificationLogos'
 import MarketplaceAvailability from '@/components/sections/MarketplaceAvailability'
+import CustomerReviews from '@/components/sections/CustomerReviews'
 import B2BEnquiryCTA from '@/components/sections/B2BEnquiryCTA'
 import InstagramFeed from '@/components/sections/InstagramFeed'
 import CTASection from '@/components/sections/CTASection'
@@ -36,6 +37,7 @@ export default function Home() {
       <QualityManufacturingStrip />
       <CertificationLogos />
       <MarketplaceAvailability />
+      <CustomerReviews />
       <B2BEnquiryCTA />
       <InstagramFeed />
       <CTASection />
