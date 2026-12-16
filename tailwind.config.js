@@ -50,6 +50,24 @@ module.exports = {
         // ring (avg of the image's 4 edge strips) so the section blends
         // seamlessly with the image edge.
         cream: '#F6F2E7',
+        // Luxury botanical program (e-commerce redesign): warm ivory canvas
+        // and an elegant, muted gold accent for hairline borders, badges
+        // and premium CTAs. Deliberately understated — gold is an accent,
+        // never a fill.
+        ivory: '#FAF7F0',
+        gold: {
+          50: '#FBF7EC',
+          100: '#F5ECD4',
+          200: '#EAD8A8',
+          300: '#DDBE7B',
+          400: '#D0A94F',
+          500: '#C19A3D',
+          600: '#A87F2E',
+          700: '#8A6528',
+          800: '#715223',
+          900: '#5C421F',
+          950: '#3A2812',
+        },
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', 'sans-serif'],
