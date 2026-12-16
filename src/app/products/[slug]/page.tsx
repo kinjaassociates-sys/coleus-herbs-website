@@ -1,19 +1,19 @@
 import { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import Navbar from '@/components/ui/Navbar'
-import Footer from '@/components/ui/Footer'
+import LuxuryHeader from '@/components/luxury/LuxuryHeader'
+import LuxuryFooter from '@/components/luxury/LuxuryFooter'
 import WhatsAppFloat from '@/components/ui/WhatsAppFloat'
-import Image from 'next/image'
 import { getProductBySlug, products, getBotanicalName, getDiscountPct } from '@/lib/products'
 import type { Product } from '@/lib/products'
 import { COMPANY_INFO } from '@/lib/company'
 import Link from 'next/link'
-import { FaWhatsapp, FaArrowLeft, FaCheck, FaClipboardList, FaBoxOpen, FaLeaf } from 'react-icons/fa'
+import { FaWhatsapp, FaCheck, FaClipboardList, FaBoxOpen, FaLeaf, FaArrowRight, FaGlobeAmericas } from 'react-icons/fa'
 import { FaChevronRight } from 'react-icons/fa'
-import ProductImage from '@/components/ui/ProductImage'
 import ProductImageGallery from '@/components/ProductImageGallery'
 import MarketplaceButtons from '@/components/ui/MarketplaceButtons'
 import ProductReviews from '@/components/reviews/ProductReviews'
+import ProductCard from '@/components/luxury/ProductCard'
+import { SectionHeading } from '@/components/luxury/primitives'
 
 // schema.org Product.image accepts a string or an array — use the full gallery
 // (main first) when a product has one.
@@ -192,15 +192,15 @@ export default function ProductPage({ params }: ProductPageProps) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
 
-      <Navbar />
+      <LuxuryHeader />
 
       {/* Breadcrumb */}
-      <div className="pt-20 bg-white border-b border-gray-100">
+      <div className="bg-ivory border-b border-gray-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
           <nav className="flex items-center gap-2 text-sm text-gray-500">
-            <Link href="/" className="hover:text-primary-600">Home</Link>
+            <Link href="/" className="hover:text-primary-700 transition-colors">Home</Link>
             <FaChevronRight size={12} />
-            <Link href="/products" className="hover:text-primary-600">Products</Link>
+            <Link href="/products" className="hover:text-primary-700 transition-colors">Products</Link>
             <FaChevronRight size={12} />
             <span className="text-gray-900 font-medium">{product.name}</span>
           </nav>
@@ -218,19 +218,17 @@ export default function ProductPage({ params }: ProductPageProps) {
 
             {/* Product Info */}
             <div>
-              <span className="inline-block text-sm font-medium text-primary-600 bg-primary-50 px-3 py-1 rounded-full mb-4">
+              <span className="inline-block text-xs font-semibold tracking-[0.15em] uppercase text-gold-700 bg-gold-500/10 px-3.5 py-1.5 rounded-full mb-4">
                 {product.category}
               </span>
-              <h1 className="text-3xl md:text-4xl font-serif font-bold text-gray-900 mb-4">
+              <h1 className="text-3xl md:text-4xl font-serif font-semibold text-gray-900 leading-tight mb-4">
                 {product.name}
               </h1>
-              <p className="text-lg text-gray-600 mb-6 leading-relaxed">
-                {product.description}
-              </p>
+              <p className="text-lg text-gray-600 mb-6 leading-relaxed">{product.description}</p>
 
               {botanicalName && (
                 <div className="mb-6 flex items-center gap-2">
-                  <FaLeaf className="text-primary-600" size={14} />
+                  <FaLeaf className="text-primary-700" size={14} />
                   <span className="text-sm text-gray-600">
                     Botanical name: <em className="text-gray-900 font-medium">{botanicalName}</em>
                   </span>
@@ -239,35 +237,33 @@ export default function ProductPage({ params }: ProductPageProps) {
 
               {/* Pricing */}
               {product.pricing ? (
-                <div className="mb-8 p-5 rounded-2xl bg-gradient-to-br from-primary-50 to-nature-50 border border-primary-100">
+                <div className="mb-8 p-5 md:p-6 rounded-3xl bg-ivory border border-gold-300/40">
                   <div className="flex flex-wrap items-baseline gap-x-4 gap-y-2">
                     <span className="text-3xl font-bold text-gray-900">
                       ₹{product.pricing.price}
                     </span>
                     <span className="text-lg text-gray-400 line-through">₹{product.pricing.mrp}</span>
                     {getDiscountPct(product.pricing) !== undefined && (
-                      <span className="text-sm font-semibold text-primary-700 bg-primary-100 px-2.5 py-1 rounded-full">
+                      <span className="text-sm font-semibold text-primary-800 bg-primary-900/5 border border-primary-900/10 px-2.5 py-1 rounded-full">
                         {getDiscountPct(product.pricing)}% off
                       </span>
                     )}
-                    <span className="text-sm text-gray-500">
-                      for {product.pricing.size}
-                    </span>
+                    <span className="text-sm text-gray-500">for {product.pricing.size}</span>
                   </div>
                   <p className="text-sm text-gray-500 mt-2">
                     Retail price · Larger pack sizes available · Bulk &amp; wholesale prices on enquiry
                   </p>
 
                   {product.bulkPrices && product.bulkPrices.length > 0 && (
-                    <div className="mt-4 pt-4 border-t border-primary-100">
-                      <p className="text-xs font-semibold uppercase tracking-wide text-primary-700 mb-2">
+                    <div className="mt-4 pt-4 border-t border-gold-300/40">
+                      <p className="text-xs font-semibold uppercase tracking-[0.15em] text-gold-700 mb-3">
                         Bulk / Wholesale (per pack)
                       </p>
                       <div className="grid grid-cols-2 gap-2">
                         {product.bulkPrices.map((b) => (
                           <div
                             key={b.size}
-                            className="flex items-baseline justify-between rounded-lg bg-white/70 border border-primary-100 px-3 py-2"
+                            className="flex items-baseline justify-between rounded-xl bg-white border border-gray-100 px-3.5 py-2.5"
                           >
                             <span className="text-sm font-medium text-gray-900">{b.size}</span>
                             <span className="text-sm font-bold text-gray-900">
@@ -277,14 +273,14 @@ export default function ProductPage({ params }: ProductPageProps) {
                           </div>
                         ))}
                       </div>
-                      <p className="text-xs text-gray-500 mt-2">
+                      <p className="text-xs text-gray-500 mt-2.5">
                         Prices shown per kg for each pack size · Export/contract pricing on confirmation
                       </p>
                     </div>
                   )}
                 </div>
               ) : (
-                <div className="mb-8 p-5 rounded-2xl bg-gradient-to-br from-primary-50 to-nature-50 border border-primary-100">
+                <div className="mb-8 p-5 rounded-3xl bg-ivory border border-gold-300/40">
                   <p className="text-sm text-gray-600">
                     <span className="font-semibold text-gray-900">B2B / Wholesale product.</span>{' '}
                     Custom formulations and contract packaging available — contact us for a quote.
@@ -351,14 +347,31 @@ export default function ProductPage({ params }: ProductPageProps) {
               </div>
 
               {/* CTA Buttons */}
-              <div className="flex flex-wrap gap-4">
-                <Link href="/b2b-enquiry" className="btn-primary">
-                  Enquire Now
+              <div className="flex flex-wrap gap-3">
+                <Link
+                  href="/b2b-enquiry"
+                  className="inline-flex items-center gap-2 px-7 py-3.5 bg-primary-900 text-ivory font-semibold rounded-full hover:bg-primary-800 transition-colors shadow-sm"
+                >
+                  Enquire now <FaArrowRight size={13} />
                 </Link>
-                <Link href="/b2b-enquiry" className="btn-whatsapp">
-                  <FaWhatsapp className="mr-2" size={18} />
-                  WhatsApp Enquiry
+                <Link
+                  href="/b2b-enquiry"
+                  className="inline-flex items-center gap-2 px-7 py-3.5 bg-gold-500/15 text-gold-700 font-semibold rounded-full hover:bg-gold-500/25 transition-colors"
+                >
+                  <FaWhatsapp size={16} /> WhatsApp Enquiry
                 </Link>
+              </div>
+
+              {/* Trust row */}
+              <div className="mt-7 flex flex-wrap gap-x-6 gap-y-2">
+                {[
+                  { icon: FaLeaf, label: '100% natural' },
+                  { icon: FaGlobeAmericas, label: 'Export ready' },
+                ].map((t) => (
+                  <span key={t.label} className="inline-flex items-center gap-2 text-xs text-gray-500">
+                    <t.icon className="text-gold-600" size={13} /> {t.label}
+                  </span>
+                ))}
               </div>
             </div>
           </div>
@@ -370,36 +383,23 @@ export default function ProductPage({ params }: ProductPageProps) {
 
       {/* Related Products */}
       {relatedProducts.length > 0 && (
-        <section className="py-16 bg-gray-50">
+        <section className="py-16 md:py-20 bg-ivory">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 className="section-heading text-center mb-12">Related Products</h2>
+            <SectionHeading
+              kicker="Keep Exploring"
+              title="Related Products"
+              className="!mb-12"
+            />
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {relatedProducts.map((rp) => (
-                <Link key={rp.slug} href={`/products/${rp.slug}`} className="card p-6">
-                  <div className="w-full h-32 bg-gradient-to-br from-primary-50 to-nature-100 rounded-xl mb-4 overflow-hidden">
-                    <Image
-                      src={rp.image}
-                      alt={rp.name}
-                      width={200}
-                      height={128}
-                      className="w-full h-full object-contain p-3"
-                    />
-                  </div>
-                  <span className="text-xs font-medium text-primary-600 bg-primary-50 px-2.5 py-0.5 rounded-full">
-                    {rp.category}
-                  </span>
-                  <h3 className="text-lg font-bold text-gray-900 mt-2 group-hover:text-primary-600 transition-colors">
-                    {rp.name}
-                  </h3>
-                  <p className="text-sm text-gray-500 mt-1">{rp.description.slice(0, 80)}...</p>
-                </Link>
+                <ProductCard key={rp.slug} product={rp} compact />
               ))}
             </div>
           </div>
         </section>
       )}
 
-      <Footer />
+      <LuxuryFooter />
       <WhatsAppFloat />
     </main>
   )

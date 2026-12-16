@@ -3,6 +3,7 @@ import Link from 'next/link'
 import Navbar from '@/components/ui/Navbar'
 import Footer from '@/components/ui/Footer'
 import WhatsAppFloat from '@/components/ui/WhatsAppFloat'
+import { PageHeader } from '@/components/luxury/primitives'
 import { COMPANY_INFO } from '@/lib/company'
 
 export const metadata: Metadata = {
@@ -17,16 +18,15 @@ export default function ReturnsPage() {
   return (
     <main>
       <Navbar />
-      <div className="pt-20">
-        <section className="py-16 bg-gradient-to-br from-nature-50 via-white to-primary-50">
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <h1 className="text-4xl md:text-5xl font-serif font-bold text-gray-900 mb-4">
-              Return & Refund Policy
-            </h1>
-            <p className="text-gray-600">Last updated: December 2024</p>
-          </div>
-        </section>
+      <PageHeader
+        dark
+        crumbs={['Home', 'Returns']}
+        kicker="Policy"
+        title="Return & Refund Policy"
+        subtitle="Last updated: December 2024"
+      />
 
+      <div>
         <section className="py-16 bg-white">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 prose prose-lg max-w-none">
             <h2>1. Returns</h2>

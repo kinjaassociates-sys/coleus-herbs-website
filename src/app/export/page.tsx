@@ -5,6 +5,7 @@ import WhatsAppFloat from '@/components/ui/WhatsAppFloat'
 import EnquiryForm from '@/components/forms/EnquiryForm'
 import CTASection from '@/components/sections/CTASection'
 import BulkPricingTable from '@/components/sections/BulkPricingTable'
+import { PageHeader } from '@/components/luxury/primitives'
 import { COMPANY_INFO } from '@/lib/company'
 import { FaGlobeAmericas, FaShip, FaFileExport, FaShieldAlt } from 'react-icons/fa'
 
@@ -43,18 +44,15 @@ export default function ExportPage() {
   return (
     <main>
       <Navbar />
-      <div className="pt-20">
-        <section className="py-16 bg-gradient-to-br from-primary-600 to-primary-800">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <h1 className="text-4xl md:text-5xl font-serif font-bold text-white mb-4">
-              Export & International Business
-            </h1>
-            <p className="text-xl text-primary-100 max-w-3xl mx-auto">
-              Your reliable partner for herbal product exports. Quality products, complete documentation, and timely delivery worldwide.
-            </p>
-          </div>
-        </section>
+      <PageHeader
+        dark
+        crumbs={['Home', 'Export']}
+        kicker="Global Supply"
+        title="Export & International Business"
+        subtitle="Your reliable partner for herbal product exports. Quality products, complete documentation, and timely delivery worldwide."
+      />
 
+      <div>
         <section className="py-16 bg-white">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">

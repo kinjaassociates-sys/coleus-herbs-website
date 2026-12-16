@@ -1,6 +1,6 @@
-'use client'
-
 import { FaLeaf, FaAward, FaTruck, FaUsers, FaHandshake, FaGlobeAmericas } from 'react-icons/fa'
+import { SectionHeading } from '@/components/luxury/primitives'
+import Reveal from '@/components/luxury/Reveal'
 
 const features = [
   {
@@ -37,35 +37,37 @@ const features = [
 
 export default function WhyChooseUs() {
   return (
-    <section className="py-16 md:py-20 lg:py-24 bg-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-12">
-          <h2 className="section-heading">Why Choose Us</h2>
-          <p className="section-subheading">
-            We are committed to delivering the finest herbal products with unmatched quality, reliability, and service.
-          </p>
-        </div>
+    <section className="py-20 md:py-28 bg-white relative overflow-hidden">
+      {/* ambient texture */}
+      <div className="absolute inset-0 pointer-events-none opacity-[0.04] select-none">
+        <div className="absolute top-10 right-10 text-8xl">🌿</div>
+      </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <Reveal>
+          <SectionHeading
+            kicker="The COLEUS Standard"
+            title="Why Choose COLEUS HERBS"
+            subtitle="We are committed to delivering the finest herbal products with unmatched quality, reliability, and service."
+          />
+        </Reveal>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {features.map((feature, index) => (
-            <div
-              key={feature.title}
-              className="card p-8 text-center group"
-              style={{ animationDelay: `${index * 100}ms` }}
-            >
-              <div className="w-16 h-16 mx-auto mb-5 bg-primary-100 rounded-full flex items-center justify-center group-hover:bg-primary-600 transition-colors duration-300">
-                <feature.icon
-                  size={28}
-                  className="text-primary-600 group-hover:text-white transition-colors duration-300"
-                />
+            <Reveal key={feature.title} delay={index * 0.05}>
+              <div className="group card h-full p-8 text-center bg-ivory/60 border-gray-100 hover:border-gold-300">
+                <div className="w-16 h-16 mx-auto mb-5 bg-primary-900/5 border border-gold-400/30 rounded-full flex items-center justify-center transition-all duration-300 group-hover:bg-primary-900">
+                  <feature.icon
+                    size={26}
+                    className="text-primary-800 group-hover:text-gold-300 transition-colors duration-300"
+                  />
+                </div>
+                <h3 className="text-xl font-serif font-semibold text-gray-900 mb-3 group-hover:text-primary-800 transition-colors">
+                  {feature.title}
+                </h3>
+                <p className="text-gray-600 leading-relaxed text-[15px]">{feature.description}</p>
               </div>
-              <h3 className="text-xl font-bold text-gray-900 mb-3">
-                {feature.title}
-              </h3>
-              <p className="text-gray-600 leading-relaxed">
-                {feature.description}
-              </p>
-            </div>
+            </Reveal>
           ))}
         </div>
       </div>

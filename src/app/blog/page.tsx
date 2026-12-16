@@ -4,6 +4,7 @@ import Footer from '@/components/ui/Footer'
 import WhatsAppFloat from '@/components/ui/WhatsAppFloat'
 import { COMPANY_INFO } from '@/lib/company'
 import Link from 'next/link'
+import { PageHeader } from '@/components/luxury/primitives'
 import { FaArrowRight, FaCalendar, FaUser } from 'react-icons/fa'
 
 export const metadata: Metadata = {
@@ -57,18 +58,15 @@ export default function BlogPage() {
   return (
     <main>
       <Navbar />
-      <div className="pt-20">
-        <section className="py-16 bg-gradient-to-br from-nature-50 via-white to-primary-50">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <h1 className="text-4xl md:text-5xl font-serif font-bold text-gray-900 mb-4">
-              Herbal Knowledge & Insights
-            </h1>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              Explore articles, guides, and insights about herbal products, Ayurvedic ingredients, and the natural wellness industry.
-            </p>
-          </div>
-        </section>
+      <PageHeader
+        dark
+        crumbs={['Home', 'Blog']}
+        kicker="Insights"
+        title="Herbal Knowledge & Insights"
+        subtitle="Explore articles, guides, and insights about herbal products, Ayurvedic ingredients, and the natural wellness industry."
+      />
 
+      <div>
         <section className="py-16 bg-white">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid md:grid-cols-2 gap-8">

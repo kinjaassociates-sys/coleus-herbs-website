@@ -3,6 +3,7 @@ import Navbar from '@/components/ui/Navbar'
 import Footer from '@/components/ui/Footer'
 import WhatsAppFloat from '@/components/ui/WhatsAppFloat'
 import CTASection from '@/components/sections/CTASection'
+import { PageHeader } from '@/components/luxury/primitives'
 import { COMPANY_INFO } from '@/lib/company'
 import { FaCheckCircle, FaLeaf, FaFlask, FaShieldAlt } from 'react-icons/fa'
 
@@ -20,18 +21,13 @@ export default function QualityPage() {
       <Navbar />
 
       {/* Hero */}
-      <section className="pt-24 pb-16 bg-gradient-to-br from-nature-50 via-white to-primary-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto">
-            <h1 className="text-4xl md:text-5xl font-serif font-bold text-gray-900 mb-6">
-              Our Quality Commitment
-            </h1>
-            <p className="text-xl text-gray-600 leading-relaxed">
-              Uncompromising quality standards ensure that every COLEUS HERBS product meets the highest benchmarks of purity, safety, and efficacy.
-            </p>
-          </div>
-        </div>
-      </section>
+      <PageHeader
+        dark
+        crumbs={['Home', 'Quality']}
+        kicker="Quality"
+        title="Our Quality Commitment"
+        subtitle="Uncompromising quality standards ensure that every COLEUS HERBS product meets the highest benchmarks of purity, safety, and efficacy."
+      />
 
       {/* Quality Pillars */}
       <section className="py-16 md:py-20 bg-white">

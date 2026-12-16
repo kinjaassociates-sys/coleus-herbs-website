@@ -2,31 +2,40 @@ import type { Metadata } from 'next'
 import WhatsAppFloat from '@/components/ui/WhatsAppFloat'
 import { COMPANY_INFO } from '@/lib/company'
 
-// LUXURY "HERITAGE BOTANICAL" HOMEPAGE (e-commerce Phase 3/4)
+// LUXURY "HERITAGE BOTANICAL" HOMEPAGE — premium storefront (Phase 5)
 //
-// Premium frame + signature commerce sections live under
-// src/components/luxury/. The mid-page content sections (Why Choose Us,
-// Certifications, Marketplace, Customer Reviews, B2B, Instagram, CTA) are
-// the existing components — kept intact so no SEO content is lost.
+// Two design references combined:
+//   • VAHDAM — the premium visual design (forest-green / ivory / gold, serif
+//     type, generous spacing, cinematic hero + section bands).
+//   • AMAN HERBALS — the e-commerce homepage structure (category browsing,
+//     carousels, featured collections, testimonials, B2B).
 //
-// ROLLBACK: delete src/components/luxury/ and restore this file to its
-// pre-luxury version (git revert of the commit that introduced it).
+// The premium frame + commerce sections live under src/components/luxury/ and
+// src/components/sections/ (the mid-page content sections, kept so no SEO
+// content is lost). Rollback = revert this file + delete the new luxury files.
+//
+// 15 sections, in order:
+//   1 Announcement bar  · 2 Premium header + mega menu  · 3 Hero
+//   4 Shop by Category  · 5 Most Loved  · 6 Best Sellers  · 7 Featured
+//   Collections  · 8 Promotional Banner  · 9 Why Choose  · 10 About Our Brand
+//   11 Ingredients & Quality  · 12 Testimonials  · 13 B2B/Wholesale/Private
+//   Label  · 14 Newsletter  · 15 Premium Footer
 
 import LuxuryHeader from '@/components/luxury/LuxuryHeader'
 import LuxuryHero from '@/components/luxury/LuxuryHero'
 import ShopByCategory from '@/components/luxury/ShopByCategory'
+import MostLoved from '@/components/luxury/MostLoved'
 import BestSellers from '@/components/luxury/BestSellers'
-import LuxuryFooter from '@/components/luxury/LuxuryFooter'
-import WelcomePopup from '@/components/luxury/WelcomePopup'
+import FeaturedCollections from '@/components/luxury/FeaturedCollections'
+import PromoBanner from '@/components/luxury/PromoBanner'
 import BrandIntro from '@/components/sections/BrandIntro'
 import WhyChooseUs from '@/components/sections/WhyChooseUs'
 import QualityManufacturingStrip from '@/components/sections/QualityManufacturingStrip'
-import CertificationLogos from '@/components/sections/CertificationLogos'
-import MarketplaceAvailability from '@/components/sections/MarketplaceAvailability'
 import CustomerReviews from '@/components/sections/CustomerReviews'
 import B2BEnquiryCTA from '@/components/sections/B2BEnquiryCTA'
-import InstagramFeed from '@/components/sections/InstagramFeed'
-import CTASection from '@/components/sections/CTASection'
+import Newsletter from '@/components/luxury/Newsletter'
+import LuxuryFooter from '@/components/luxury/LuxuryFooter'
+import WelcomePopup from '@/components/luxury/WelcomePopup'
 
 export const metadata: Metadata = {
   title: `${COMPANY_INFO.name} | Premium Herbal Products & Natural Wellness`,
@@ -40,20 +49,48 @@ export const metadata: Metadata = {
 export default function Home() {
   return (
     <main>
+      {/* 1 + 2 */}
       <LuxuryHeader />
+
+      {/* 3 */}
       <LuxuryHero />
-      <BrandIntro />
+
+      {/* 4 */}
       <ShopByCategory />
+
+      {/* 5 */}
+      <MostLoved />
+
+      {/* 6 */}
       <BestSellers />
+
+      {/* 7 */}
+      <FeaturedCollections />
+
+      {/* 8 */}
+      <PromoBanner />
+
+      {/* 9 */}
       <WhyChooseUs />
+
+      {/* 10 */}
+      <BrandIntro />
+
+      {/* 11 */}
       <QualityManufacturingStrip />
-      <CertificationLogos />
-      <MarketplaceAvailability />
+
+      {/* 12 */}
       <CustomerReviews />
+
+      {/* 13 */}
       <B2BEnquiryCTA />
-      <InstagramFeed />
-      <CTASection />
+
+      {/* 14 */}
+      <Newsletter />
+
+      {/* 15 */}
       <LuxuryFooter />
+
       <WhatsAppFloat />
       <WelcomePopup />
     </main>

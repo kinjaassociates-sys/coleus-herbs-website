@@ -19,12 +19,17 @@ export default function LuxuryFooter() {
       {/* top gold hairline */}
       <div className="h-px bg-gradient-to-r from-transparent via-gold-500/60 to-transparent" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-20">
+      {/* ambient texture */}
+      <div className="absolute inset-0 pointer-events-none opacity-[0.05] select-none">
+        <div className="absolute top-20 left-10 text-8xl">🌿</div>
+      </div>
+
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-20">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
           {/* Brand */}
           <div>
             <div className="flex items-center gap-3 mb-6">
-              <div className="w-14 h-14 relative bg-ivory/10 rounded-full flex items-center justify-center">
+              <div className="w-14 h-14 relative bg-ivory/10 rounded-full flex items-center justify-center border border-gold-400/30">
                 <Image
                   src={COMPANY_INFO.logo}
                   alt={COMPANY_INFO.name}
@@ -39,8 +44,8 @@ export default function LuxuryFooter() {
               </div>
             </div>
             <p className="text-ivory/60 mb-6 leading-relaxed text-sm">
-              Premium Ayurvedic powders and personal-care products — made in India, trusted for home
-              wellness, B2B and export.
+              Premium Ayurvedic powders and personal-care products — made in India,
+              trusted for home wellness, B2B and export.
             </p>
             <div className="flex gap-3">
               {[

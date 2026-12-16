@@ -4,6 +4,7 @@ import Footer from '@/components/ui/Footer'
 import WhatsAppFloat from '@/components/ui/WhatsAppFloat'
 import EnquiryForm from '@/components/forms/EnquiryForm'
 import CTASection from '@/components/sections/CTASection'
+import { PageHeader } from '@/components/luxury/primitives'
 import { COMPANY_INFO } from '@/lib/company'
 import { FaEnvelope, FaWhatsapp, FaMapMarkerAlt, FaClock } from 'react-icons/fa'
 
@@ -19,18 +20,15 @@ export default function ContactPage() {
   return (
     <main>
       <Navbar />
-      <div className="pt-20">
-        <section className="py-16 bg-gradient-to-br from-primary-600 to-primary-800">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <h1 className="text-4xl md:text-5xl font-serif font-bold text-white mb-4">
-              Contact Us
-            </h1>
-            <p className="text-xl text-primary-100 max-w-3xl mx-auto">
-              We would love to hear from you. Reach out for product enquiries, partnerships, or any questions.
-            </p>
-          </div>
-        </section>
+      <PageHeader
+        dark
+        crumbs={['Home', 'Contact']}
+        kicker="Reach Out"
+        title="Contact Us"
+        subtitle="We would love to hear from you. Reach out for product enquiries, partnerships, or any questions."
+      />
 
+      <div>
         {/* Contact Cards */}
         <section className="py-12 bg-white">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
