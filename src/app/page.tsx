@@ -17,6 +17,7 @@ import LuxuryHero from '@/components/luxury/LuxuryHero'
 import ShopByCategory from '@/components/luxury/ShopByCategory'
 import BestSellers from '@/components/luxury/BestSellers'
 import LuxuryFooter from '@/components/luxury/LuxuryFooter'
+import WelcomePopup from '@/components/luxury/WelcomePopup'
 import BrandIntro from '@/components/sections/BrandIntro'
 import WhyChooseUs from '@/components/sections/WhyChooseUs'
 import QualityManufacturingStrip from '@/components/sections/QualityManufacturingStrip'
@@ -54,6 +55,7 @@ export default function Home() {
       <CTASection />
       <LuxuryFooter />
       <WhatsAppFloat />
+      <WelcomePopup />
     </main>
   )
 }
