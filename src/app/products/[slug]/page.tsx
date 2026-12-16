@@ -13,7 +13,6 @@ import { FaChevronRight } from 'react-icons/fa'
 import ProductImage from '@/components/ui/ProductImage'
 import ProductImageGallery from '@/components/ProductImageGallery'
 import MarketplaceButtons from '@/components/ui/MarketplaceButtons'
-import ProductReviews from '@/components/reviews/ProductReviews'
 
 // schema.org Product.image accepts a string or an array — use the full gallery
 // (main first) when a product has one.
@@ -364,9 +363,6 @@ export default function ProductPage({ params }: ProductPageProps) {
           </div>
         </div>
       </section>
-
-      {/* Product Reviews */}
-      <ProductReviews product={product} />
 
       {/* Related Products */}
       {relatedProducts.length > 0 && (
