@@ -13,6 +13,7 @@ import ProductImageGallery from '@/components/ProductImageGallery'
 import MarketplaceButtons from '@/components/ui/MarketplaceButtons'
 import ProductReviews from '@/components/reviews/ProductReviews'
 import ProductCard from '@/components/luxury/ProductCard'
+import AddToCartButton from '@/components/luxury/AddToCartButton'
 import { SectionHeading } from '@/components/luxury/primitives'
 
 // schema.org Product.image accepts a string or an array — use the full gallery
@@ -244,7 +245,7 @@ export default function ProductPage({ params }: ProductPageProps) {
                     </span>
                     <span className="text-lg text-gray-400 line-through">₹{product.pricing.mrp}</span>
                     {getDiscountPct(product.pricing) !== undefined && (
-                      <span className="text-sm font-semibold text-primary-800 bg-primary-900/5 border border-primary-900/10 px-2.5 py-1 rounded-full">
+                      <span className="text-sm font-semibold text-primary-800 bg-primary-700/5 border border-primary-700/10 px-2.5 py-1 rounded-full">
                         {getDiscountPct(product.pricing)}% off
                       </span>
                     )}
@@ -348,12 +349,7 @@ export default function ProductPage({ params }: ProductPageProps) {
 
               {/* CTA Buttons */}
               <div className="flex flex-wrap gap-3">
-                <Link
-                  href="/b2b-enquiry"
-                  className="inline-flex items-center gap-2 px-7 py-3.5 bg-primary-900 text-ivory font-semibold rounded-full hover:bg-primary-800 transition-colors shadow-sm"
-                >
-                  Enquire now <FaArrowRight size={13} />
-                </Link>
+                <AddToCartButton product={product} />
                 <Link
                   href="/b2b-enquiry"
                   className="inline-flex items-center gap-2 px-7 py-3.5 bg-gold-500/15 text-gold-700 font-semibold rounded-full hover:bg-gold-500/25 transition-colors"

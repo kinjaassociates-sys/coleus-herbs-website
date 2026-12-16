@@ -35,10 +35,21 @@ export async function GET(req: Request) {
   const offset = parseInt(url.searchParams.get('offset') ?? '0', 10) || 0
   reviews = reviews.slice(offset, offset + limit)
 
+  // Per-slug aggregates — lets a catalog of cards show each product's real
+  // rating (only when it has at least one approved review; never invented).
+  const bySlug: Record<string, { average: number; total: number }> = {}
+  if (!filter) {
+    for (const p of products) {
+      const a = await aggregate({ productSlug: p.slug })
+      if (a.total > 0) bySlug[p.slug] = { average: a.average, total: a.total }
+    }
+  }
+
   return NextResponse.json({
     reviews,
     aggregate: aggregateData,
     totalApproved,
+    bySlug,
   })
 }
 

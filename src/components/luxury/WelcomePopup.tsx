@@ -4,14 +4,11 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { X } from 'lucide-react'
 
 /**
- * WelcomePopup — luxury "Heritage Botanical" first-visit popup.
+ * WelcomePopup — first-visit popup (Aman-matched).
  *
- * Shows once per session on the homepage: a deep-forest overlay with an
- * ivory card, gold hairline accents, Playfair Display headings and a
- * smooth fade-in. "Explore Now" takes the visitor to the products page.
- *
- * Lives under src/components/luxury/ so it rolls back with the rest of
- * the premium layer (delete the folder + remove it from page.tsx).
+ * Shows once per session on the homepage: a soft dark-gray overlay with a
+ * clean white card, sans-serif headings, teal accents and a black ink
+ * button. "Explore Now" takes the visitor to the products page.
  */
 const SESSION_KEY = 'coleus-welcome-popup-shown'
 
@@ -42,12 +39,12 @@ export function WelcomePopupDialog({ open, onClose }: { open: boolean; onClose: 
       role="dialog"
       aria-modal="true"
       aria-labelledby="welcome-popup-title"
-      className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 bg-[#0F552C]/80 backdrop-blur-sm animate-fade-in"
+      className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 bg-primary-950/70 backdrop-blur-sm animate-fade-in"
     >
       {/* Card — smooth fade + gentle scale-up on entrance */}
-      <div className="relative w-full max-w-md bg-ivory rounded-2xl border border-gold-300/40 shadow-2xl overflow-hidden animate-popup-in">
-        {/* Gold hairline top accent */}
-        <div className="h-1 bg-gradient-to-r from-transparent via-gold-400 to-transparent" />
+      <div className="relative w-full max-w-md bg-white rounded-2xl border border-gray-200 shadow-2xl overflow-hidden animate-popup-in">
+        {/* Teal hairline top accent */}
+        <div className="h-1 bg-gold-500" />
 
         {/* Close (×) button */}
         <button
@@ -61,9 +58,9 @@ export function WelcomePopupDialog({ open, onClose }: { open: boolean; onClose: 
         </button>
 
         <div className="px-6 sm:px-10 pt-10 sm:pt-12 pb-8 sm:pb-10 flex flex-col items-center text-center">
-          {/* Botanical mark */}
-          <div className="w-14 h-14 rounded-full bg-primary-700/10 border border-gold-400/50 flex items-center justify-center mb-5">
-            <svg viewBox="0 0 24 24" className="w-7 h-7 text-primary-700" fill="none" aria-hidden="true">
+          {/* Botanical mark — teal */}
+          <div className="w-14 h-14 rounded-full bg-gold-50 border border-gold-200 flex items-center justify-center mb-5">
+            <svg viewBox="0 0 24 24" className="w-7 h-7 text-gold-500" fill="none" aria-hidden="true">
               <path
                 d="M12 21c0-6 0-9 0-11"
                 stroke="currentColor"
@@ -85,7 +82,7 @@ export function WelcomePopupDialog({ open, onClose }: { open: boolean; onClose: 
 
           <h2
             id="welcome-popup-title"
-            className="text-2xl sm:text-3xl font-serif font-semibold text-gray-900 leading-tight"
+            className="text-2xl sm:text-3xl font-sans font-semibold tracking-tight text-gray-900 leading-tight"
           >
             Welcome to Coleus Herbs!
           </h2>
@@ -94,17 +91,10 @@ export function WelcomePopupDialog({ open, onClose }: { open: boolean; onClose: 
             We&apos;re delighted to have you here. Discover the goodness of nature with us!
           </p>
 
-          {/* Gold hairline divider */}
-          <div className="flex items-center justify-center gap-3 my-6">
-            <span className="block h-px w-10 bg-gold-400/60" />
-            <span className="block w-1.5 h-1.5 rotate-45 bg-gold-500" />
-            <span className="block h-px w-10 bg-gold-400/60" />
-          </div>
-
           <a
             href="/products"
             onClick={onClose}
-            className="inline-flex items-center justify-center px-8 py-3.5 bg-gold-500 text-white font-semibold tracking-wide text-sm uppercase rounded-full shadow-md hover:bg-gold-600 hover:shadow-lg transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:ring-offset-2"
+            className="inline-flex items-center justify-center px-8 py-3.5 bg-primary-700 text-white font-semibold tracking-wide text-sm rounded-full shadow-md hover:bg-primary-800 transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:ring-offset-2"
           >
             Explore Now
           </a>

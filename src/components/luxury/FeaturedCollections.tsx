@@ -11,7 +11,7 @@ import Reveal from './Reveal'
  * every tile is a real, working destination. Four curated collections keep the
  * grid balanced; each one is a genuine subset of the existing catalogue.
  */
-const FEATURED = ['herbal-powders', 'hair-care', 'skin-care', 'wellness-superfoods'] as const
+const FEATURED = ['herbal-powders', 'herbal-hair-care', 'skincare', 'superfood-powders'] as const
 
 const TILES = FEATURED.map((slug) => {
   const group = CATEGORY_GROUPS.find((g) => g.slug === slug)!
@@ -39,7 +39,7 @@ export default function FeaturedCollections() {
             <Reveal key={tile.slug} delay={i * 0.06}>
               <Link
                 href={tile.link ?? `/products?category=${tile.slug}`}
-                className="group relative block rounded-3xl overflow-hidden bg-white border border-gray-100 h-full"
+                className="group relative block rounded-3xl overflow-hidden bg-white border border-gray-200 h-full hover:border-gold-300 hover:shadow-md transition-all duration-300"
               >
                 <div className="relative aspect-[16/10] sm:aspect-[16/9] overflow-hidden">
                   <Image
@@ -50,28 +50,24 @@ export default function FeaturedCollections() {
                     sizes="(min-width: 640px) 50vw, 100vw"
                     className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-primary-950/85 via-primary-950/25 to-transparent" />
                 </div>
 
-                <div className="absolute inset-x-0 bottom-0 p-6 md:p-7">
-                  <p className="text-[11px] font-semibold tracking-[0.2em] uppercase text-gold-300 mb-1.5">
+                <div className="p-6 md:p-7">
+                  <p className="text-[11px] font-semibold tracking-[0.2em] uppercase text-gold-600 mb-1.5">
                     {tile.count} products
                   </p>
-                  <h3 className="text-2xl md:text-[1.7rem] font-serif font-semibold text-ivory leading-tight">
+                  <h3 className="text-2xl md:text-[1.7rem] font-sans font-semibold tracking-tight text-gray-900 leading-tight">
                     {tile.name}
                   </h3>
-                  <p className="mt-1 text-sm text-ivory/70 max-w-md">{tile.tagline}</p>
+                  <p className="mt-1 text-sm text-gray-500 max-w-md">{tile.tagline}</p>
 
-                  <span className="mt-4 inline-flex items-center gap-2 text-xs font-semibold text-ivory">
-                    <span className="relative w-16 h-px bg-ivory/40 overflow-hidden">
-                      <span className="absolute inset-y-0 left-0 w-full bg-gold-400 -translate-x-full group-hover:translate-x-0 transition-transform duration-500" />
+                  <span className="mt-4 inline-flex items-center gap-2 text-xs font-semibold text-gray-900 group-hover:text-gold-600 transition-colors">
+                    <span className="relative w-16 h-px bg-gray-300 overflow-hidden">
+                      <span className="absolute inset-y-0 left-0 w-full bg-gold-500 -translate-x-full group-hover:translate-x-0 transition-transform duration-500" />
                     </span>
-                    Shop the collection <FaArrowRight size={11} className="text-gold-300" />
+                    Shop the collection <FaArrowRight size={11} className="text-gold-600" />
                   </span>
                 </div>
-
-                {/* Gold corner */}
-                <div className="absolute top-4 right-4 w-8 h-8 border-t-2 border-r-2 border-gold-400/70 rounded-tr-xl" />
               </Link>
             </Reveal>
           ))}
@@ -80,7 +76,7 @@ export default function FeaturedCollections() {
         <Reveal delay={0.1} className="text-center mt-12">
           <Link
             href="/products"
-            className="inline-flex items-center gap-2 px-8 py-3.5 border-2 border-primary-900 text-primary-900 font-semibold rounded-full hover:bg-primary-900 hover:text-ivory transition-colors"
+            className="inline-flex items-center gap-2 px-8 py-3.5 border-2 border-primary-700 text-primary-700 font-semibold rounded-full hover:bg-primary-700 hover:text-white transition-colors"
           >
             Browse the full catalog <FaArrowRight size={14} />
           </Link>

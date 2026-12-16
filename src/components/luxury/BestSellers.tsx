@@ -34,7 +34,7 @@ export default function BestSellers() {
           </span>
           <Link
             href="/products"
-            className="inline-flex items-center gap-2 px-8 py-3.5 border-2 border-primary-900 text-primary-900 font-semibold rounded-full hover:bg-primary-900 hover:text-ivory transition-colors"
+            className="inline-flex items-center gap-2 px-8 py-3.5 border-2 border-primary-700 text-primary-700 font-semibold rounded-full hover:bg-primary-700 hover:text-white transition-colors"
           >
             Explore All Products <FaArrowRight size={14} />
           </Link>

@@ -17,7 +17,7 @@ export default function B2BEnquiryCTA() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <Reveal className="flex flex-col items-center gap-4 mb-14">
           <Kicker>Partner With Us</Kicker>
-          <h2 className="text-3xl md:text-4xl lg:text-[2.75rem] font-serif font-semibold text-gray-900 text-center">
+          <h2 className="text-3xl md:text-4xl lg:text-[2.75rem] font-sans font-semibold tracking-tight text-gray-900 text-center">
             B2B, Wholesale &amp; Private Label
           </h2>
           <GoldDivider />
@@ -32,16 +32,16 @@ export default function B2BEnquiryCTA() {
             <Reveal key={opt.title} delay={i * 0.05}>
               <Link
                 href={opt.href}
-                className="group card h-full flex flex-col bg-white border-gray-100 p-7 hover:border-gold-300 hover:shadow-[0_18px_40px_-20px_rgba(7,51,24,0.28)]"
+                className="group card h-full flex flex-col bg-white border-gray-100 p-7 hover:border-gold-300 hover:shadow-[0_18px_40px_-20px_rgba(0,0,0,0.12)]"
               >
-                <div className="w-14 h-14 bg-primary-900/5 border border-gold-400/30 rounded-2xl flex items-center justify-center mb-5 group-hover:bg-primary-900 transition-all duration-300">
-                  <opt.icon className="text-primary-800 group-hover:text-gold-300 transition-colors duration-300" size={22} />
+                <div className="w-14 h-14 bg-gold-50 border border-gold-200 rounded-2xl flex items-center justify-center mb-5 group-hover:bg-gold-500 transition-all duration-300">
+                  <opt.icon className="text-gold-500 group-hover:text-white transition-colors duration-300" size={22} />
                 </div>
-                <h3 className="text-lg font-serif font-semibold text-gray-900 mb-2 group-hover:text-primary-800 transition-colors">
+                <h3 className="text-lg font-sans font-semibold text-gray-900 mb-2 group-hover:text-gold-600 transition-colors">
                   {opt.title}
                 </h3>
                 <p className="text-sm text-gray-600 leading-relaxed flex-1">{opt.note}</p>
-                <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-gold-700 group-hover:gap-2.5 transition-all duration-300">
+                <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-gold-600 group-hover:gap-2.5 transition-all duration-300">
                   Enquire now <FaArrowRight size={12} />
                 </span>
               </Link>
@@ -50,15 +50,14 @@ export default function B2BEnquiryCTA() {
 
           {/* Filler card for visual balance on 3-column layouts */}
           <Reveal delay={0.25}>
-            <div className="card h-full flex flex-col justify-center items-center text-center bg-primary-900 border-primary-900 p-7 relative overflow-hidden">
-              <div className="absolute -top-10 -right-10 w-32 h-32 bg-gold-500/10 rounded-full blur-2xl" />
-              <p className="text-white text-xl font-serif font-semibold mb-2">Need something specific?</p>
-              <p className="text-ivory/60 text-sm mb-6">
+            <div className="card h-full flex flex-col justify-center items-center text-center bg-gold-500 border-gold-500 p-7 relative overflow-hidden">
+              <p className="text-white text-xl font-sans font-semibold mb-2">Need something specific?</p>
+              <p className="text-white/80 text-sm mb-6">
                 Tell us exactly what you need and we will prepare a dedicated offer.
               </p>
               <Link
                 href="/b2b-enquiry"
-                className="inline-flex items-center justify-center gap-2 bg-gold-500 text-primary-950 font-semibold px-6 py-3 rounded-full hover:bg-gold-400 transition-colors"
+                className="inline-flex items-center justify-center gap-2 bg-white text-gold-700 font-semibold px-6 py-3 rounded-full hover:bg-gray-50 transition-colors"
               >
                 Start an enquiry <FaArrowRight size={13} />
               </Link>

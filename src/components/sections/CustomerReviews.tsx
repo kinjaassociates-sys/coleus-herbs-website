@@ -24,15 +24,11 @@ export default function CustomerReviews() {
   const featured = data.reviews.slice(0, 6)
 
   return (
-    <section className="relative py-20 md:py-28 bg-ivory overflow-hidden" aria-labelledby="reviews-heading">
-      <div className="absolute inset-0 pointer-events-none opacity-[0.05] select-none">
-        <div className="absolute top-10 right-10 text-8xl">🌿</div>
-      </div>
-
+    <section className="relative py-20 md:py-24 bg-cream border-t border-gray-100 overflow-hidden" aria-labelledby="reviews-heading">
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <Reveal className="flex flex-col items-center gap-4 mb-14">
           <Kicker>Customer Testimonials</Kicker>
-          <h2 id="reviews-heading" className="text-3xl md:text-4xl lg:text-[2.75rem] font-serif font-semibold text-gray-900 text-center">
+          <h2 id="reviews-heading" className="text-3xl md:text-4xl lg:text-[2.75rem] font-sans font-semibold tracking-tight text-gray-900 text-center">
             Words From Our Customers
           </h2>
           <GoldDivider />
@@ -55,7 +51,7 @@ export default function CustomerReviews() {
                 <ReviewDistribution data={data.aggregate} />
                 <Link
                   href="/reviews"
-                  className="mt-7 inline-flex items-center justify-center gap-2 w-full px-6 py-3 bg-primary-900 text-ivory text-sm font-semibold rounded-full hover:bg-primary-800 transition-colors"
+                  className="mt-7 inline-flex items-center justify-center gap-2 w-full px-6 py-3 bg-primary-700 text-white text-sm font-semibold rounded-full hover:bg-primary-800 transition-colors"
                 >
                   Read all reviews <FaArrowRight size={12} />
                 </Link>

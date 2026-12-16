@@ -1,4 +1,21 @@
 /** @type {import('tailwindcss').Config} */
+/**
+ * Aman Herbals "exact match" theme.
+ *
+ * Every token below is sampled from amanherbals.com (Shopify "Horizon" theme)
+ * and is used verbatim — no invented colors, gradients or fonts.
+ *   • Canvas/white ....... #ffffff
+ *   • Ink (buttons/text) . #262626, #303030, #000000
+ *   • Brand accent ....... teal #108474  (+ tints #edf5f5 / #C5F7F0)
+ *   • Discount / sale .... red  #EB001B   (+ #DE3618)
+ *   • Neutrals ........... #f9fafb, #f2f2f2, #e3e3e3, #DFDFDF
+ *   • Fonts ................ Helvetica/Arial (body + heading) + Inter (accent)
+ *   • Container ........... 1200px
+ *
+ * The existing class names (primary / gold / ivory / secondary / nature) are
+ * KEPT so the ~50 components that reference them keep working — only the
+ * underlying hex values are remapped to Aman's palette.
+ */
 module.exports = {
   content: [
     './src/pages/**/*.{js,ts,jsx,tsx,mdx}',
@@ -8,70 +25,103 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        // Nature-inspired, premium herbal brand palette
+        // Ink / charcoal — the near-black Aman uses for buttons, header text
+        // and dark sections. #262626 is the primary button background.
         primary: {
-          50: '#f2fdf4',
-          100: '#e1f9e5',
-          200: '#c4f2cd',
-          300: '#92e5a7',
-          400: '#58d07d',
-          500: '#2cb85c',
-          600: '#1fa34d',
-          700: '#18863f',
-          800: '#146837',
-          900: '#0f552c',
-          950: '#073318',
+          50: '#f5f5f5',
+          100: '#e8e8e8',
+          200: '#d2d2d2',
+          300: '#b0b0b0',
+          400: '#8a8a8a',
+          500: '#616161',
+          600: '#303030',
+          700: '#262626',
+          800: '#1a1a1a',
+          900: '#111111',
+          950: '#0a0a0a',
         },
+        // Brand accent = Aman teal #108474. Kept under the `gold` key so the
+        // existing `bg-gold-*` / `text-gold-*` / `border-gold-*` usages become
+        // teal, matching Aman's CTA + accent color.
+        gold: {
+          50: '#edf5f5',
+          100: '#C5F7F0',
+          200: '#a9e7dc',
+          300: '#7fd4c4',
+          400: '#45c1ad',
+          500: '#108474',
+          600: '#0e7566',
+          700: '#0c5f55',
+          800: '#0a544c',
+          900: '#083f38',
+          950: '#063029',
+        },
+        // Announcement-bar tan — sampled from Aman's header-announcements
+        // section block (#8d785d with #000000 text).
+        tan: {
+          50: '#f4f1ec',
+          100: '#e5dfd4',
+          300: '#b3a48c',
+          400: '#9a8a70',
+          500: '#8d785d',
+          600: '#74634c',
+          700: '#5b4d3b',
+        },
+        // Sale / discount — Aman's red badge color.
+        discount: {
+          50: '#fdecec',
+          100: '#fbd0d0',
+          300: '#f48a8a',
+          400: '#DE3618',
+          500: '#EB001B',
+          600: '#c40017',
+          700: '#9e0013',
+          800: '#7a0010',
+          900: '#4d0008',
+        },
+        // Aman canvas + tints.
+        ivory: '#ffffff',
+        cream: '#f9fafb',
+        // Neutral gray scale (Aman's section backgrounds + borders).
         secondary: {
-          50: '#faf8f3',
-          100: '#f5f1e7',
-          200: '#eae3cc',
-          300: '#ddd0a8',
-          400: '#cfb67f',
-          500: '#c3a560',
-          600: '#b5944e',
-          700: '#96773f',
-          800: '#7a6138',
-          900: '#645031',
+          50: '#f9fafb',
+          100: '#f2f2f2',
+          200: '#e3e3e3',
+          300: '#d2d2d2',
+          400: '#b0b0b0',
+          500: '#8a8a8a',
+          600: '#616161',
+          700: '#303030',
+          800: '#262626',
+          900: '#1a1a1a',
         },
         nature: {
-          50: '#f6f9f3',
-          100: '#e7efe0',
-          200: '#cfdfc1',
-          300: '#a8c796',
-          400: '#7ea86a',
-          500: '#5d8b48',
-          600: '#486e39',
-          700: '#3a5730',
-          800: '#30472a',
-          900: '#283a24',
-        },
-        // Studio cream sampled from the hero banner's own outer background
-        // ring (avg of the image's 4 edge strips) so the section blends
-        // seamlessly with the image edge.
-        cream: '#F6F2E7',
-        // Luxury botanical program (e-commerce redesign): warm ivory canvas
-        // and an elegant, muted gold accent for hairline borders, badges
-        // and premium CTAs. Deliberately understated — gold is an accent,
-        // never a fill.
-        ivory: '#FAF7F0',
-        gold: {
-          50: '#FBF7EC',
-          100: '#F5ECD4',
-          200: '#EAD8A8',
-          300: '#DDBE7B',
-          400: '#D0A94F',
-          500: '#C19A3D',
-          600: '#A87F2E',
-          700: '#8A6528',
-          800: '#715223',
-          900: '#5C421F',
-          950: '#3A2812',
+          50: '#f9fafb',
+          100: '#f2f2f2',
+          200: '#e3e3e3',
+          300: '#d2d2d2',
+          400: '#b0b0b0',
+          500: '#8a8a8a',
+          600: '#616161',
+          700: '#303030',
+          800: '#262626',
+          900: '#1a1a1a',
         },
       },
+      // Aman uses Helvetica/Arial for body & headings and Inter for
+      // sub-heading / accent. `serif` is intentionally pointed at the same
+      // sans stack so the site-wide `font-serif` usages render sans-serif
+      // (Aman has no serif face at all) without editing every component.
       fontFamily: {
-        sans: ['Inter', 'system-ui', 'sans-serif'],
-        serif: ['Playfair Display', 'Georgia', 'serif'],
+        sans: ['Helvetica', 'Arial', 'Inter', 'system-ui', 'sans-serif'],
+        serif: ['Helvetica', 'Arial', 'Inter', 'sans-serif'],
+      },
+      // Match Aman's 1200px store container (override the default 7xl=1280).
+      maxWidth: {
+        '7xl': '75rem', // 75rem = 1200px
+      },
+      letterSpacing: {
+        tight: '-0.02em',
       },
       animation: {
         'fade-in': 'fadeIn 0.8s ease-out',

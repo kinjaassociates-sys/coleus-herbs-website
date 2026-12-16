@@ -1,6 +1,6 @@
 'use client'
 
-import { Suspense, useMemo, useState } from 'react'
+import { Suspense, useEffect, useMemo, useState } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { FaArrowDown, FaSearch, FaTimes, FaSlidersH } from 'react-icons/fa'
 import { products } from '@/lib/products'
@@ -45,11 +45,22 @@ function sortProducts(list: Product[], sort: SortKey): Product[] {
 function CatalogGrid() {
   const router = useRouter()
   const searchParams = useSearchParams()
-  const [query, setQuery] = useState('')
 
+  // Search is URL-driven (?q=) so the header search can deep-link to
+  // /products?q=… and the filter state is shareable + back-button safe.
+  // A local `draft` mirrors the box while typing; submit commits it to the URL.
+  const query = searchParams.get('q') ?? ''
+  const [draft, setDraft] = useState(query)
+  const [draftStale, setDraftStale] = useState(false)
   const categorySlug = searchParams.get('category') ?? ''
   const sort = (searchParams.get('sort') as SortKey) || 'featured'
   const activeGroup = categorySlug ? getCategoryGroup(categorySlug) : undefined
+
+  // Re-sync the box when the URL changes from outside (header search, back/forward).
+  useEffect(() => {
+    setDraft(query)
+    setDraftStale(false)
+  }, [query])
 
   const setParam = (key: string, value: string | null) => {
     const params = new URLSearchParams(searchParams.toString())
@@ -57,6 +68,11 @@ function CatalogGrid() {
     else params.set(key, value)
     const qs = params.toString()
     router.replace(qs ? `/products?${qs}` : '/products', { scroll: false })
+  }
+
+  const submitSearch = (e: React.FormEvent) => {
+    e.preventDefault()
+    setParam('q', draft.trim() || null)
   }
 
   const baseList = useMemo(
@@ -73,7 +89,8 @@ function CatalogGrid() {
           p.name.toLowerCase().includes(q) ||
           p.shortName.toLowerCase().includes(q) ||
           p.category.toLowerCase().includes(q) ||
-          p.description.toLowerCase().includes(q),
+          p.description.toLowerCase().includes(q) ||
+          p.benefits.some((b) => b.toLowerCase().includes(q)),
       )
     }
     return sortProducts(list, sort)
@@ -95,7 +112,7 @@ function CatalogGrid() {
                 onClick={() => setParam('category', null)}
                 className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${
                   !activeGroup
-                    ? 'bg-primary-900 text-ivory'
+                    ? 'bg-primary-700 text-white'
                     : 'bg-ivory border border-gray-200 text-gray-600 hover:border-gold-300'
                 }`}
               >
@@ -108,7 +125,7 @@ function CatalogGrid() {
                   onClick={() => setParam('category', g.slug)}
                   className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${
                     activeGroup?.slug === g.slug
-                      ? 'bg-primary-900 text-ivory'
+                      ? 'bg-primary-700 text-white'
                       : 'bg-ivory border border-gray-200 text-gray-600 hover:border-gold-300'
                   }`}
                 >
@@ -140,16 +157,28 @@ function CatalogGrid() {
         </div>
 
         {/* Search */}
-        <div className="relative mt-5">
+        <form onSubmit={submitSearch} className="relative mt-5">
           <FaSearch className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" size={15} />
           <input
             type="search"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            value={draft}
+            onChange={(e) => {
+              setDraft(e.target.value)
+              setDraftStale(e.target.value !== query)
+            }}
             placeholder="Search herbal powders, skincare, hair care…"
+            aria-label="Search products"
             className="w-full pl-11 pr-4 py-3.5 bg-ivory border border-gray-200 rounded-full text-sm text-gray-800 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-gold-500/40 focus:border-transparent transition"
           />
-        </div>
+          {draftStale && (
+            <button
+              type="submit"
+              className="absolute right-2 top-1/2 -translate-y-1/2 px-4 py-2 bg-primary-700 text-white text-xs font-semibold rounded-full hover:bg-primary-800 transition-colors"
+            >
+              Search
+            </button>
+          )}
+        </form>
       </div>
 
       {/* Results header */}
@@ -161,17 +190,32 @@ function CatalogGrid() {
           <p className="text-sm text-gray-500 mt-1">
             {resultCount} {resultCount === 1 ? 'product' : 'products'}
             {activeGroup ? ` in ${activeGroup.name}` : ' in our range'}
+            {query.trim() ? ` · matching “${query.trim()}”` : ''}
           </p>
         </div>
-        {activeGroup && (
-          <button
-            type="button"
-            onClick={() => setParam('category', null)}
-            className="inline-flex items-center gap-2 text-sm font-semibold text-gold-700 hover:text-gold-800 transition-colors"
-          >
-            <FaTimes size={12} /> Clear filter
-          </button>
-        )}
+        <div className="flex items-center gap-3">
+          {activeGroup && (
+            <button
+              type="button"
+              onClick={() => setParam('category', null)}
+              className="inline-flex items-center gap-2 text-sm font-semibold text-gold-700 hover:text-gold-800 transition-colors"
+            >
+              <FaTimes size={12} /> Clear filter
+            </button>
+          )}
+          {query.trim() && (
+            <button
+              type="button"
+              onClick={() => {
+                setDraft('')
+                setParam('q', null)
+              }}
+              className="inline-flex items-center gap-2 text-sm font-semibold text-gray-500 hover:text-gray-800 transition-colors"
+            >
+              <FaTimes size={12} /> Clear search
+            </button>
+          )}
+        </div>
       </div>
 
       {/* Grid */}
@@ -186,15 +230,21 @@ function CatalogGrid() {
       ) : (
         <div className="text-center py-20 bg-ivory rounded-3xl">
           <div className="text-5xl mb-4">🌿</div>
-          <h3 className="text-xl font-serif font-semibold text-gray-900 mb-2">No products found</h3>
+          <h3 className="text-xl font-sans font-semibold text-gray-900 mb-2">No products found</h3>
           <p className="text-gray-500 mb-6">Try a different search term or clear the filters.</p>
           <button
             type="button"
             onClick={() => {
-              setQuery('')
-              setParam('category', null)
+              setDraft('')
+              // Clear category + search in one URL update (avoids a race
+              // between two sequential router.replace calls).
+              const params = new URLSearchParams(searchParams.toString())
+              params.delete('category')
+              params.delete('q')
+              const qs = params.toString()
+              router.replace(qs ? `/products?${qs}` : '/products', { scroll: false })
             }}
-            className="inline-flex items-center gap-2 px-6 py-3 bg-primary-900 text-ivory font-semibold rounded-full hover:bg-primary-800 transition-colors"
+            className="inline-flex items-center gap-2 px-6 py-3 bg-primary-700 text-white font-semibold rounded-full hover:bg-primary-800 transition-colors"
           >
             <FaTimes size={12} /> Reset filters
           </button>
@@ -208,7 +258,6 @@ export default function ProductCatalog() {
   return (
     <>
       <PageHeader
-        dark
         crumbs={['Home', 'Products']}
         kicker="The Range"
         title="Our Products"
@@ -230,22 +279,21 @@ export default function ProductCatalog() {
         <CatalogGrid />
       </Suspense>
 
-      {/* B2B strip under the catalog */}
+      {/* B2B strip under the catalog — Aman light/teal band */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
         <Reveal>
-          <div className="relative bg-primary-950 rounded-3xl overflow-hidden p-8 md:p-12 text-center">
-            <div className="absolute -top-20 -right-10 w-64 h-64 bg-gold-500/10 rounded-full blur-3xl" />
+          <div className="relative bg-gold-500 rounded-3xl overflow-hidden p-8 md:p-12 text-center">
             <div className="relative z-10">
-              <h3 className="text-2xl md:text-3xl font-serif font-semibold text-ivory mb-3">
+              <h3 className="text-2xl md:text-3xl font-sans font-semibold tracking-tight text-white mb-3">
                 Ordering in volume?
               </h3>
-              <p className="text-ivory/70 max-w-xl mx-auto mb-7">
+              <p className="text-white/80 max-w-xl mx-auto mb-7">
                 Every product above is available in bulk tiers and for export, with private
                 label options. Get a tailored wholesale quote.
               </p>
               <a
                 href="/b2b-enquiry"
-                className="inline-flex items-center gap-2 px-8 py-3.5 bg-gold-500 text-primary-950 font-semibold rounded-full hover:bg-gold-400 transition-colors"
+                className="inline-flex items-center gap-2 px-8 py-3.5 bg-white text-gold-700 font-semibold rounded-full hover:bg-gray-50 transition-colors"
               >
                 Request a bulk quote <FaArrowDown className="rotate-90" size={13} />
               </a>
