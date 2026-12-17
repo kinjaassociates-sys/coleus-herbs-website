@@ -42,7 +42,7 @@ export default function V16HomePage() {
   const handleInfo = (name: string) => {
     const infoMessages: Record<string, string> = {
       'About Us': 'COLEUS HERBS PRIVATE LIMITED — herbal products and natural wellness solutions.',
-      'Contact Us': 'No 25/1, 2nd Floor, Sri Sai Baba Complex, Hospital Rd, Anchepet, Chickpet, Bengaluru, Karnataka - 560053, India.',
+      'Contact Us': 'COLEUS HERBS PRIVATE LIMITED, #8, 10th Cross, Kanaka Nagar, Post - RT Nagar, Bangalore-560032.',
       'Our Quality': 'Quality documentation is pending confirmation.',
       'Manufacturing': 'Manufacturing details are pending confirmation.',
       'Why Choose Us': 'Explore our range of herbal products.',
@@ -88,7 +88,7 @@ export default function V16HomePage() {
 
       {/* CTA banner */}
       <section className="section-banner bg-[#f2f2e7] text-center py-10 mt-6">
-        <h2 className="text-3xl font-normal mb-2">Discover COLEUSWELLNESS</h2>
+        <h2 className="text-3xl font-normal mb-2">Discover COLEUS HERBS</h2>
         <p>Herbal powders, personal care and botanical products.</p>
         <button onClick={() => handleFilter('Shop')} className="primary bg-white border border-black px-5 py-3 rounded-[3px] cursor-pointer mt-3 text-sm">
           Shop all products

@@ -51,11 +51,9 @@ export default function V16Footer({ onInfo }: { onInfo: (name: string) => void }
               <path d="M12 1a8 8 0 0 0-8 8c0 6 8 14 8 14s8-8 8-14a8 8 0 0 0-8-8zm0 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6z" />
             </svg>
             <span>
-              No 25/1, 2nd Floor, Sri Sai Baba<br />
-              Complex, Hospital Rd, Anchepet,<br />
-              Chickpet<br />
-              Bengaluru, Karnataka - 560053<br />
-              India
+              COLEUS HERBS PRIVATE LIMITED,<br />
+              #8, 10th Cross, Kanaka Nagar, Post - RT Nagar,<br />
+              Bangalore-560032
             </span>
           </div>
           <div className="footer-contact flex gap-3.5 items-start mb-4.5">
