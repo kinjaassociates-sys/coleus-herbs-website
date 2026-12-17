@@ -2,12 +2,15 @@
 
 import { useState, useEffect } from 'react'
 
+type Review = { name: string; title: string; body: string; rating: number }
+type ReviewsMap = Record<string, Review[]>
+
 function escapeHtml(str: string): string {
   return str.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c] || c))
 }
 
 export default function V16ReviewsSection({ productId }: { productId: number }) {
-  const [reviews, setReviews] = useState<Record<string, { name: string; title: string; body: string; rating: number }>>({})
+  const [reviews, setReviews] = useState<ReviewsMap>({})
   const [showForm, setShowForm] = useState(false)
   const [formData, setFormData] = useState({ name: '', title: '', body: '', rating: 5 })
 

@@ -1,5 +1,11 @@
+'use client'
+
+import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { V16Product } from '@/lib/v16-products'
+
+type Review = { name: string; title: string; body: string; rating: number }
+type ReviewsMap = Record<string, Review[]>
 
 export default function V16ProductCard({ product }: { product: V16Product }) {
   const discount = Math.round((1 - product.price / product.mrp) * 100)
@@ -50,7 +56,7 @@ function dispatchCartEvent(cart: Record<number, number>) {
 }
 
 function V16ProductReviews({ productId }: { productId: number }) {
-  const [reviews, setReviews] = useState<Record<string, { name: string; title: string; body: string; rating: number }>>({})
+  const [reviews, setReviews] = useState<ReviewsMap>({})
 
   useEffect(() => {
     try {

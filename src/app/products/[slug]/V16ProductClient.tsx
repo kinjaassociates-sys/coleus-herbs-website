@@ -1,7 +1,10 @@
 'use client'
+
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
-import { getV16ProductById, getDiscountPercent, v16Products } from '@/lib/v16-products'
+import { v16Products } from '@/lib/v16-products'
+import V16ReviewsSection from '@/components/v16/V16ReviewsSection'
+import V16ReviewsBadge from '@/components/v16/V16ReviewsBadge'
 
 export default function V16ProductClient({ product, slug }: { product: any; slug: string }) {
   const relatedProducts = v16Products.filter((p) => p.category === product.category && p.id !== product.id).slice(0, 5)
@@ -15,6 +18,7 @@ export default function V16ProductClient({ product, slug }: { product: any; slug
           <span className="text-gray-900 font-medium">{product.name}</span>
         </div>
       </nav>
+
       <section className="detailpage max-w-[1350px] mx-auto px-[4%] py-8">
         <div className="detailtop grid grid-cols-1 md:grid-cols-2 gap-12">
           <div>
@@ -27,10 +31,10 @@ export default function V16ProductClient({ product, slug }: { product: any; slug
               <del className="text-gray-500">Rs. {product.mrp.toFixed(2)}</del>{' '}
               <span className="text-black font-bold ml-2">Rs. {product.price.toFixed(2)}</span>
             </p>
-            <ReviewsBadge productId={product.id} />
+            <V16ReviewsBadge productId={product.id} />
             <label className="block text-sm font-medium mb-1 mt-4">Size</label>
             <div className="packbox border border-black rounded-[5px] p-2.5 mb-2.5 text-[14px]">
-              <small className="bg-[#fff0ee] text-[#ad493e] px-[3px] py-[3px] rounded-sm">Sale {getDiscountPercent(product)}% off</small>
+              <small className="bg-[#fff0ee] text-[#ad493e] px-[3px] py-[3px] rounded-sm">Sale {product.mrp > 0 ? Math.round((1 - product.price / product.mrp) * 100) : 0}% off</small>
               <div>{product.size} (Pack of 1)</div>
               <b>Rs. {product.price.toFixed(2)}</b>{' '}
               <del>MRP Rs. {product.mrp.toFixed(2)}</del>
@@ -40,9 +44,40 @@ export default function V16ProductClient({ product, slug }: { product: any; slug
               <div className="stepper flex items-center border border-black rounded-full overflow-hidden flex-0 w-[106px]">
                 <StepperButton />
               </div>
-              <button onClick={addToCart} className="outline-buy flex-1 border border-black bg-white rounded-[12px] py-3 px-4 cursor-pointer text-sm font-medium hover:bg-gray-50">Add to cart</button>
+              <button
+                onClick={() => {
+                  if (typeof window !== 'undefined') {
+                    const qtyInput = document.getElementById('qty') as HTMLInputElement | null
+                    const qty = Math.max(1, Math.min(99, qtyInput ? Number(qtyInput.value) : 1))
+                    const cart = JSON.parse(localStorage.getItem('coleus-cart') || '{}')
+                    cart[product.id] = (cart[product.id] || 0) + Math.floor(qty)
+                    localStorage.setItem('coleus-cart', JSON.stringify(cart))
+                    window.dispatchEvent(new Event('cart-updated'))
+                    window.dispatchEvent(new CustomEvent('coleus-cart-changed', { detail: cart }))
+                  }
+                }}
+                className="outline-buy flex-1 border border-black bg-white rounded-[12px] py-3 px-4 cursor-pointer text-sm font-medium hover:bg-gray-50"
+              >
+                Add to cart
+              </button>
             </div>
-            <button onClick={buyNow} className="primary buy-now w-full bg-black text-white border-0 rounded-[12px] py-3 mt-2.5 cursor-pointer font-medium text-sm hover:bg-black/80">Buy it now</button>
+            <button
+              onClick={() => {
+                if (typeof window !== 'undefined') {
+                  const qtyInput = document.getElementById('qty') as HTMLInputElement | null
+                  const qty = Math.max(1, Math.min(99, qtyInput ? Number(qtyInput.value) : 1))
+                  const cart = JSON.parse(localStorage.getItem('coleus-cart') || '{}')
+                  cart[product.id] = (cart[product.id] || 0) + Math.floor(qty)
+                  localStorage.setItem('coleus-cart', JSON.stringify(cart))
+                  window.dispatchEvent(new Event('cart-updated'))
+                  window.dispatchEvent(new CustomEvent('coleus-cart-changed', { detail: cart }))
+                  alert('Checkout preview\n\nLive ordering is disabled until merchant, shipping and payment settings are configured.')
+                }
+              }}
+              className="primary buy-now w-full bg-black text-white border-0 rounded-[12px] py-3 mt-2.5 cursor-pointer font-medium text-sm hover:bg-black/80"
+            >
+              Buy it now
+            </button>
             <div className="trust-strip grid grid-cols-3 gap-2 bg-[#f6f7fa] p-3.5 mt-4 text-center">
               <div><span>🌿</span><strong className="block text-[clamp(13px,1.5vw,23px)]">Botanical care</strong><p className="text-gray-600 text-[14px] m-0">Explore our collection</p></div>
               <div><span>🧴</span><strong className="block text-[clamp(13px,1.5vw,23px)]">Product details</strong><p className="text-gray-600 text-[14px] m-0">Read before use</p></div>
@@ -50,6 +85,7 @@ export default function V16ProductClient({ product, slug }: { product: any; slug
             </div>
           </div>
         </div>
+
         <section className="description max-w-[1000px] mx-auto mt-12 leading-[1.7] text-[17px]">
           <h2 className="text-[30px] font-normal mb-4">{product.name} – {product.size}</h2>
           <h3 className="text-xl font-medium mb-2">🌿 Product Description</h3>
@@ -63,7 +99,9 @@ export default function V16ProductClient({ product, slug }: { product: any; slug
                   <tr><th style={{ textAlign: 'left', padding: 8, borderBottom: '1px solid #ddd' }}>Product</th><th style={{ textAlign: 'center', padding: 8, borderBottom: '1px solid #ddd' }}>Quantity</th></tr>
                 </thead>
                 <tbody>
-                  {product.contents.map((c) => <tr key={c}><td style={{ padding: 8, borderBottom: '1px solid #ddd' }}>{c}</td><td style={{ textAlign: 'center', padding: 8, borderBottom: '1px solid #ddd' }}>100 g</td></tr>)}
+                  {product.contents.map((c: string) => (
+                    <tr key={c}><td style={{ padding: 8, borderBottom: '1px solid #ddd' }}>{c}</td><td style={{ textAlign: 'center', padding: 8, borderBottom: '1px solid #ddd' }}>100 g</td></tr>
+                  ))}
                   <tr><th style={{ textAlign: 'left', padding: 8 }}>Total</th><th style={{ textAlign: 'center', padding: 8 }}>{product.contents.length * 100} g</th></tr>
                 </tbody>
               </table>
@@ -94,12 +132,16 @@ export default function V16ProductClient({ product, slug }: { product: any; slug
             </tbody>
           </table>
         </section>
-        <ReviewsSection productId={product.id} />
+
+        <V16ReviewsSection productId={product.id} />
+
         {relatedProducts.length > 0 && (
           <section className="related mt-12">
             <h2 className="text-[30px] font-normal mb-5">You may also like</h2>
             <div className="grid grid-cols-4 gap-[22px]">
-              {relatedProducts.map((p) => <ProductCardWrapper key={p.id} product={p} />)}
+              {relatedProducts.map((p) => (
+                <V16ProductCardWrapper key={p.id} product={p} />
+              ))}
             </div>
           </section>
         )}
@@ -108,29 +150,20 @@ export default function V16ProductClient({ product, slug }: { product: any; slug
   )
 }
 
-function addToCart() {
-  const product = (window as any).__V16_PRODUCT__
-  if (!product) return
-  const qtyInput = document.getElementById('qty') as HTMLInputElement | null
-  const qty = Math.max(1, Math.min(99, qtyInput ? Number(qtyInput.value) : 1))
-  const cart = JSON.parse(localStorage.getItem('coleus-cart') || '{}')
-  cart[product.id] = (cart[product.id] || 0) + Math.floor(qty)
-  localStorage.setItem('coleus-cart', JSON.stringify(cart))
-  window.dispatchEvent(new Event('cart-updated'))
-  window.dispatchEvent(new CustomEvent('coleus-cart-changed', { detail: cart }))
-}
-
-function buyNow() {
-  addToCart()
-  alert('Checkout preview\n\nLive ordering is disabled until merchant, shipping and payment settings are configured. No personal information or payment is collected.')
-}
-
 function ProductThumbs({ product }: { product: { id: number; name: string; image: string; gallery?: string[] } }) {
-  const [mainSrc, setMainSrc] = useState(product.image)
   return (
     <div className="product-thumbs flex gap-3 mt-3">
       {(product.gallery || [product.image]).map((src, i) => (
-        <button key={i} type="button" onClick={() => { const img = document.getElementById('main-product-image') as HTMLImageElement | null; if (img) img.src = src }} aria-label={`View product image ${i + 1}`} className={`w-[85px] p-1 border rounded-[8px] bg-white cursor-pointer ${src === mainSrc ? 'border-black' : 'border-gray-300'}`}>
+        <button
+          key={i}
+          type="button"
+          onClick={() => {
+            const img = document.getElementById('main-product-image') as HTMLImageElement | null
+            if (img) img.src = src
+          }}
+          aria-label={`View product image ${i + 1}`}
+          className="w-[85px] p-1 border border-gray-300 rounded-[8px] bg-white cursor-pointer"
+        >
           <img src={src} alt={`${product.name} view ${i + 1}`} className="w-full h-[76px] object-contain" />
         </button>
       ))}
@@ -148,8 +181,8 @@ function StepperButton() {
   )
 }
 
-function ProductCardWrapper({ product }: { product: { id: number; name: string; price: number; mrp: number; size: string; image: string } }) {
-  const discount = getDiscountPercent({ price: product.price, mrp: product.mrp, size: product.size })
+function V16ProductCardWrapper({ product }: { product: any }) {
+  const discount = product.mrp > 0 ? Math.round((1 - product.price / product.mrp) * 100) : 0
   return (
     <article className="product relative min-w-0 border border-black rounded-[20px] overflow-hidden text-center flex flex-col">
       <span className="sale absolute right-2.5 top-2.5 bg-white rounded-full px-[10px] py-[10px] text-xs font-semibold z-10">Sale {discount}%</span>
@@ -163,73 +196,21 @@ function ProductCardWrapper({ product }: { product: { id: number; name: string; 
         <del className="text-gray-500 text-[13px]">Rs. {product.mrp.toFixed(2)}</del>{' '}
         <b className="text-black">Rs. {product.price.toFixed(2)}</b>
       </p>
-      <ReviewsBadge productId={product.id} />
-      <button onClick={() => { const cart = JSON.parse(localStorage.getItem('coleus-cart') || '{}'); cart[product.id] = (cart[product.id] || 0) + 1; localStorage.setItem('coleus-cart', JSON.stringify(cart)); window.dispatchEvent(new Event('cart-updated')); window.dispatchEvent(new CustomEvent('coleus-cart-changed', { detail: cart })); }} className="add w-full bg-black text-white border-0 rounded-[40px] mx-5 mb-6 mt-auto py-[12px] text-[13px] font-bold cursor-pointer hover:bg-black/80">ADD TO CART</button>
+      <V16ReviewsBadge productId={product.id} />
+      <button
+        onClick={() => {
+          if (typeof window !== 'undefined') {
+            const cart = JSON.parse(localStorage.getItem('coleus-cart') || '{}')
+            cart[product.id] = (cart[product.id] || 0) + 1
+            localStorage.setItem('coleus-cart', JSON.stringify(cart))
+            window.dispatchEvent(new Event('cart-updated'))
+            window.dispatchEvent(new CustomEvent('coleus-cart-changed', { detail: cart }))
+          }
+        }}
+        className="add w-full bg-black text-white border-0 rounded-[40px] mx-5 mb-6 mt-auto py-[12px] text-[13px] font-bold cursor-pointer hover:bg-black/80"
+      >
+        ADD TO CART
+      </button>
     </article>
-  )
-}
-
-function ReviewsBadge({ productId }: { productId: number }) {
-  const [reviews, setReviews] = useState<Record<string, { name: string; title: string; body: string; rating: number }>>({})
-  useEffect(() => { try { setReviews(JSON.parse(localStorage.getItem('coleus-reviews-v1') || '{}')) } catch { setReviews({}) } }, [])
-  const productReviews = reviews[productId] || []
-  const avg = productReviews.length ? productReviews.reduce((s, r) => s + r.rating, 0) / productReviews.length : 0
-  return <div className="reviews text-[#168575] mx-3 mb-2 text-left text-[13px]">{productReviews.length > 0 ? `${'★'.repeat(Math.round(avg))}${'☆'.repeat(5 - Math.round(avg))} ${productReviews.length} review${productReviews.length === 1 ? '' : 's'}` : 'No reviews yet'}</div>
-}
-
-function ReviewsSection({ productId }: { productId: number }) {
-  const [reviews, setReviews] = useState<Record<string, { name: string; title: string; body: string; rating: number }>>({})
-  const [showForm, setShowForm] = useState(false)
-  const [formData, setFormData] = useState({ name: '', title: '', body: '', rating: 5 })
-  useEffect(() => { try { setReviews(JSON.parse(localStorage.getItem('coleus-reviews-v1') || '{}')) } catch { setReviews({}) } }, [])
-  const productReviews = reviews[productId] || []
-  const n = productReviews.length
-  const avg = n ? productReviews.reduce((sum, r) => sum + r.rating, 0) / n : 0
-  const submit = (e: React.FormEvent) => {
-    e.preventDefault()
-    if (!formData.name || !formData.title || !formData.body) return
-    const next = { ...reviews }
-    next[productId] = [{ ...formData, rating: Number(formData.rating) }, ...(next[productId] || [])]
-    setReviews(next)
-    localStorage.setItem('coleus-reviews-v1', JSON.stringify(next))
-    setFormData({ name: '', title: '', body: '', rating: 5 })
-    setShowForm(false)
-  }
-  return (
-    <section className="customer-reviews mt-12 mx-auto max-w-[1100px] border-b border-gray-200 py-5 px-0">
-      <h2 className="text-center font-normal text-[22px] m-0 mb-6">Customer Reviews</h2>
-      <div className="review-summary grid grid-cols-1 md:grid-cols-3 items-center text-center">
-        <div className="p-3">
-          <span className="text-[#108374] text-[17px] whitespace-nowrap">{'★'.repeat(Math.round(avg))}{'☆'.repeat(5 - Math.round(avg))}</span>
-          <br />{n ? avg.toFixed(2) + ' out of 5' : 'Not rated yet'}<br />Based on {n} review{n === 1 ? '' : 's'}
-        </div>
-        <div className="p-3">
-          {[5,4,3,2,1].map((k) => { const count = productReviews.filter((x) => x.rating === k).length; return (<div key={k} className="rating-line"><span className="rating-stars">{'★'.repeat(k)}{'☆'.repeat(5 - k)}</span><div className="rating-track"><span style={{ width: `${n ? 100 * count / n : 0}%` }} /></div><span>{count}</span></div>) })}
-        </div>
-        <div className="p-3">
-          <button type="button" onClick={() => setShowForm((v) => !v)} className="review-button">{showForm ? 'Close form' : 'Write a review'}</button>
-        </div>
-      </div>
-      {showForm && (
-        <form className="review-form" onSubmit={submit}>
-          <label>Name<input name="name" value={formData.name} onChange={(e) => setFormData((f) => ({ ...f, name: e.target.value }))} required maxLength={80} className="block w-full border border-gray-400 rounded px-3 py-2 mt-2" /></label>
-          <label>Rating<select name="rating" value={formData.rating} onChange={(e) => setFormData((f) => ({ ...f, rating: Number(e.target.value) }))} className="block w-full border border-gray-400 rounded px-3 py-2 mt-2">{[5,4,3,2,1].map((k) => <option key={k} value={k}>{k} star{k === 1 ? '' : 's'}</option>)}</select></label>
-          <label>Review title<input name="title" value={formData.title} onChange={(e) => setFormData((f) => ({ ...f, title: e.target.value }))} required maxLength={120} className="block w-full border border-gray-400 rounded px-3 py-2 mt-2" /></label>
-          <label>Your review<textarea name="body" value={formData.body} onChange={(e) => setFormData((f) => ({ ...f, body: e.target.value }))} required maxLength={1500} className="block w-full border border-gray-400 rounded px-3 py-2 mt-2 min-h-[100px]" /></label>
-          <button type="submit" className="review-button mt-3">Submit review</button>
-          <p className="review-note">Preview: reviews are saved on this browser only.</p>
-        </form>
-      )}
-      <div className="mt-6">
-        {productReviews.map((x, idx) => (
-          <article key={idx} className="review-entry">
-            <span className="rating-stars">{'★'.repeat(x.rating)}{'☆'.repeat(5 - x.rating)}</span>
-            <h3 className="m-0 mt-1">{x.title}</h3>
-            <p className="m-0">{x.body}</p>
-            <small>— {x.name}</small>
-          </article>
-        ))}
-      </div>
-    </section>
   )
 }

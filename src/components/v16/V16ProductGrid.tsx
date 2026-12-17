@@ -1,12 +1,13 @@
 'use client'
 
 import { useState, useEffect, useMemo } from 'react'
+import Link from 'next/link'
 import { v16Products, getFeaturedOrder } from '@/lib/v16-products'
 import V16ProductCard from './V16ProductCard'
 
 type Sort = 'default' | 'low' | 'high' | 'name'
 
-export default function V16ProductGrid({ category, searchQuery, onViewProduct }: { category: string; searchQuery: string; onViewProduct: (id: number) => void }) {
+export default function V16ProductGrid({ category, searchQuery, onViewProduct }: { category: string; searchQuery: string; onViewProduct?: (id: number) => void }) {
   const [sort, setSort] = useState<Sort>('default')
 
   const list = useMemo(() => {
@@ -67,7 +68,7 @@ export default function V16ProductGrid({ category, searchQuery, onViewProduct }:
   )
 }
 
-function V16ProductCardWrapper({ product, onViewProduct }: { product: typeof v16Products[0]; onViewProduct: (id: number) => void }) {
+function V16ProductCardWrapper({ product, onViewProduct }: { product: typeof v16Products[0]; onViewProduct?: (id: number) => void }) {
   const discount = Math.round((1 - product.price / product.mrp) * 100)
 
   return (
@@ -101,7 +102,7 @@ function V16ProductCardWrapper({ product, onViewProduct }: { product: typeof v16
             localStorage.setItem('coleus-cart', JSON.stringify(cart))
             window.dispatchEvent(new Event('cart-updated'))
             window.dispatchEvent(new CustomEvent('coleus-cart-changed', { detail: cart }))
-            onViewProduct(-1)
+            onViewProduct?.(0)
           }
         }}
         className="add w-full bg-black text-white border-0 rounded-[40px] mx-5 mb-6 mt-auto py-[12px] text-[13px] font-bold cursor-pointer hover:bg-black/80"
@@ -112,8 +113,11 @@ function V16ProductCardWrapper({ product, onViewProduct }: { product: typeof v16
   )
 }
 
+type Review = { name: string; title: string; body: string; rating: number }
+type ReviewsMap = Record<string, Review[]>
+
 function V16ReviewsBadge({ productId }: { productId: number }) {
-  const [reviews, setReviews] = useState<Record<string, { name: string; title: string; body: string; rating: number }>>({})
+  const [reviews, setReviews] = useState<ReviewsMap>({})
 
   useEffect(() => {
     try {
