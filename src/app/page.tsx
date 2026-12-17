@@ -25,6 +25,7 @@ import LuxuryHeader from '@/components/luxury/LuxuryHeader'
 import LuxuryHero from '@/components/luxury/LuxuryHero'
 import ShopByCategory from '@/components/luxury/ShopByCategory'
 import MostLoved from '@/components/luxury/MostLoved'
+import MostLovedProducts from '@/components/luxury/MostLovedProducts'
 import BestSellers from '@/components/luxury/BestSellers'
 import FeaturedCollections from '@/components/luxury/FeaturedCollections'
 import PromoBanner from '@/components/luxury/PromoBanner'
@@ -54,6 +55,10 @@ export default function Home() {
 
       {/* 3 */}
       <LuxuryHero />
+
+      {/* 3a — NEW: "Most Loved Products" carousel, immediately below the Hero
+          (self-contained; all other sections keep their order unchanged) */}
+      <MostLovedProducts />
 
       {/* 4 */}
       <ShopByCategory />
