@@ -58,7 +58,7 @@ export default function V16ProductGrid({ category, searchQuery, onViewProduct }:
           </select>
         </div>
       </div>
-      <div className="grid grid-cols-4 gap-[22px]" id="grid">
+      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2 md:gap-[22px]" id="grid">
         {list.map((product) => (
           <V16ProductCardWrapper key={product.id} product={product} onViewProduct={onViewProduct} />
         ))}

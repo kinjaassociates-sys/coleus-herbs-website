@@ -57,50 +57,61 @@
 }
 
 /* V16 product grid overrides */
+#grid,
 #grid.catalogue-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 22px;
-  overflow: visible;
-  scroll-snap-type: none;
-  padding-right: 0;
-  align-items: stretch;
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 22px !important;
+  overflow: visible !important;
+  scroll-snap-type: none !important;
+  padding-right: 0 !important;
+  align-items: stretch !important;
 }
+#grid .product,
 #grid.catalogue-grid .product {
-  min-width: 0;
-  scroll-snap-align: none;
+  min-width: 0 !important;
+  scroll-snap-align: none !important;
+  flex: none !important;
 }
+#grid .product img,
 #grid.catalogue-grid .product img {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 1;
-  object-fit: cover;
+  width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 1 !important;
+  object-fit: cover !important;
 }
+#grid .product .add,
 #grid.catalogue-grid .product .add {
-  margin-top: auto;
+  margin-top: auto !important;
 }
 @media (max-width: 1024px) {
+  #grid,
   #grid.catalogue-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
   }
 }
 @media (max-width: 700px) {
+  #grid,
   #grid.catalogue-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
   }
+  #grid .product h3,
   #grid.catalogue-grid .product h3 {
-    font-size: 16px;
+    font-size: 16px !important;
   }
+  #grid .product .add,
   #grid.catalogue-grid .product .add {
-    width: calc(100% - 16px);
-    margin: 8px;
-    margin-top: auto;
-    font-size: 13px;
-    padding: 12px 4px;
+    width: calc(100% - 16px) !important;
+    margin: 8px !important;
+    margin-top: auto !important;
+    font-size: 13px !important;
+    padding: 12px 4px !important;
   }
+  #grid .sale,
   #grid.catalogue-grid .sale {
-    font-size: 12px;
-    padding: 6px 8px;
+    font-size: 12px !important;
+    padding: 6px 8px !important;
   }
 }
 @media (max-width: 700px) {
