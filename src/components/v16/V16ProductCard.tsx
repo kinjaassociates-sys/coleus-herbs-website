@@ -43,7 +43,7 @@ export default function V16ProductCard({ product }: { product: V16Product }) {
             dispatchCartEvent(cart)
           }
         }}
-        className="add w-full bg-black text-white border-0 rounded-[40px] mx-5 mb-6 mt-auto py-[12px] text-[13px] font-bold cursor-pointer"
+        className="add w-full bg-black text-white border-0 rounded-[40px] mb-4 mt-auto py-[12px] text-[13px] font-bold cursor-pointer hover:bg-black/80 whitespace-nowrap"
       >
         ADD TO CART
       </button>
