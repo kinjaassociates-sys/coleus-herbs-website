@@ -22,8 +22,8 @@ export default function V16Header({ onFilter }: { onFilter: (cat: string) => voi
 
   const updateCartCount = useCallback(() => {
     try {
-      const cart = JSON.parse(localStorage.getItem('coleus-cart') || '{}')
-      setCartCount(Object.values(cart).reduce((a: number, b: number) => a + b, 0))
+      const cart = JSON.parse(localStorage.getItem('coleus-cart') || '{}') as Record<number, number>
+      setCartCount(Object.values(cart).reduce((a, b) => a + b, 0))
     } catch {
       setCartCount(0)
     }
