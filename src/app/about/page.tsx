@@ -4,6 +4,7 @@ import Footer from '@/components/ui/Footer'
 import WhatsAppFloat from '@/components/ui/WhatsAppFloat'
 import CTASection from '@/components/sections/CTASection'
 import SojatHeritage from '@/components/sections/SojatHeritage'
+import { PageHeader } from '@/components/luxury/primitives'
 import { COMPANY_INFO } from '@/lib/company'
 import { FaLeaf, FaHeart, FaBullseye, FaUsers, FaHandshake } from 'react-icons/fa'
 
@@ -21,18 +22,13 @@ export default function AboutPage() {
       <Navbar />
 
       {/* Hero */}
-      <section className="pt-24 pb-16 bg-gradient-to-br from-nature-50 via-white to-primary-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto">
-            <h1 className="text-4xl md:text-5xl font-serif font-bold text-gray-900 mb-6">
-              About {COMPANY_INFO.name}
-            </h1>
-            <p className="text-xl text-gray-600 leading-relaxed">
-              Your trusted partner in premium herbal products and natural wellness solutions. We bridge the gap between nature and industry with quality, integrity, and commitment.
-            </p>
-          </div>
-        </div>
-      </section>
+      <PageHeader
+        dark
+        crumbs={['Home', 'About Us']}
+        kicker="Our Story"
+        title="About COLEUS HERBS"
+        subtitle="Your trusted partner in premium herbal products and natural wellness solutions. We bridge the gap between nature and industry with quality, integrity, and commitment."
+      />
 
       {/* Who We Are */}
       <section className="py-16 md:py-20 bg-white">

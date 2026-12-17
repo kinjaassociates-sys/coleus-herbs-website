@@ -1,5 +1,7 @@
 import type { Metadata } from 'next'
 import { COMPANY_INFO } from '@/lib/company'
+import { CartProvider } from '@/lib/cart/CartProvider'
+import { RatingsProvider } from '@/lib/reviews/RatingsProvider'
 import './globals.css'
 
 export const metadata: Metadata = {
@@ -148,7 +150,9 @@ export default function RootLayout({
         />
       </head>
       <body>
-        {children}
+        <CartProvider>
+          <RatingsProvider>{children}</RatingsProvider>
+        </CartProvider>
       </body>
     </html>
   )

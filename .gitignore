@@ -43,3 +43,6 @@ Thumbs.db
 
 # Image placeholders (add your actual images to public/images/)
 # Do NOT commit actual product photos
+
+.vercel
+.env*

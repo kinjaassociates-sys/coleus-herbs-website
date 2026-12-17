@@ -3,6 +3,7 @@ import Navbar from '@/components/ui/Navbar'
 import Footer from '@/components/ui/Footer'
 import WhatsAppFloat from '@/components/ui/WhatsAppFloat'
 import CTASection from '@/components/sections/CTASection'
+import { PageHeader } from '@/components/luxury/primitives'
 import { COMPANY_INFO } from '@/lib/company'
 import { FaLeaf, FaAward, FaTruck, FaUsers, FaHandshake, FaGlobeAmericas, FaClock, FaShieldAlt } from 'react-icons/fa'
 
@@ -61,18 +62,15 @@ export default function WhyUsPage() {
   return (
     <main>
       <Navbar />
-      <div className="pt-20">
-        <section className="py-16 bg-gradient-to-br from-nature-50 via-white to-primary-50">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <h1 className="text-4xl md:text-5xl font-serif font-bold text-gray-900 mb-4">
-              Why Choose {COMPANY_INFO.name}
-            </h1>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              We are committed to excellence in every aspect — from sourcing to delivery. Here is why businesses trust us.
-            </p>
-          </div>
-        </section>
+      <PageHeader
+        dark
+        crumbs={['Home', 'Why Us']}
+        kicker="The COLEUS Standard"
+        title="Why Choose COLEUS HERBS"
+        subtitle="We are committed to excellence in every aspect — from sourcing to delivery. Here is why businesses trust us."
+      />
 
+      <div>
         <section className="py-16 bg-white">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">

@@ -1,107 +1,13 @@
-'use client'
-
-import { COMPANY_INFO } from '@/lib/company'
-import Link from 'next/link'
-import { useState, useEffect } from 'react'
-import { FaWhatsapp, FaBars, FaTimes } from 'react-icons/fa'
-
-export default function Navbar() {
-  const [isScrolled, setIsScrolled] = useState(false)
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20)
-    }
-    window.addEventListener('scroll', handleScroll)
-    return () => window.removeEventListener('scroll', handleScroll)
-  }, [])
-
-  const navLinks = COMPANY_INFO.navLinks
-
-  return (
-    <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled
-          ? 'bg-white/95 backdrop-blur-md shadow-md'
-          : 'bg-white/80 backdrop-blur-sm'
-      }`}
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 lg:h-20">
-          {/* Logo */}
-          <Link href="/" className="flex-shrink-0 group">
-            <div className="w-36 h-36 relative">
-              <img
-                src={COMPANY_INFO.logo}
-                alt={COMPANY_INFO.name}
-                className="object-contain w-full h-full"
-              />
-            </div>
-          </Link>
-
-          {/* Desktop Navigation */}
-          <div className="hidden lg:flex items-center gap-8">
-            {navLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className="nav-link text-sm"
-              >
-                {link.label}
-              </Link>
-            ))}
-          </div>
-
-          {/* CTA Buttons */}
-          <div className="hidden lg:flex items-center gap-4">
-            <Link
-              href="/b2b-enquiry"
-              className="btn-whatsapp text-sm"
-            >
-              <FaWhatsapp className="mr-2" size={18} />
-              Enquire Now
-            </Link>
-          </div>
-
-          {/* Mobile Menu Button */}
-          <button
-            className="lg:hidden p-2 text-gray-700"
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            aria-label="Toggle menu"
-          >
-            {isMobileMenuOpen ? <FaTimes size={24} /> : <FaBars size={24} />}
-          </button>
-        </div>
-
-        {/* Mobile Menu */}
-        {isMobileMenuOpen && (
-          <div className="lg:hidden bg-white border-t border-gray-100 py-4 animate-slide-down">
-            <div className="flex flex-col gap-3">
-              {navLinks.map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className="px-4 py-2 text-gray-700 hover:text-primary-600 font-medium transition-colors"
-                  onClick={() => setIsMobileMenuOpen(false)}
-                >
-                  {link.label}
-                </Link>
-              ))}
-              <div className="px-4 pt-3 border-t border-gray-100">
-                <Link
-                  href="/b2b-enquiry"
-                  className="btn-whatsapp w-full justify-center"
-                  onClick={() => setIsMobileMenuOpen(false)}
-                >
-                  <FaWhatsapp className="mr-2" size={18} />
-                  Enquire Now
-                </Link>
-              </div>
-            </div>
-          </div>
-        )}
-      </div>
-    </nav>
-  )
-}
+/**
+ * Chrome re-export — the premium site-wide header.
+ *
+ * Every subpage still does `import Navbar from '@/components/ui/Navbar'`;
+ * this now resolves to the luxury "Heritage Botanical" header (announcement
+ * bar + sticky premium nav + 9-category mega menu) so the whole site shares
+ * one premium frame with the homepage. The legacy white navbar was replaced
+ * by this to keep imports untouched across ~17 pages.
+ *
+ * The 'use client' directive travels with the target module, so this re-export
+ * preserves the client boundary.
+ */
+export { default } from '@/components/luxury/LuxuryHeader'

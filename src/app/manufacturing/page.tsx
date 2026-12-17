@@ -3,6 +3,7 @@ import Navbar from '@/components/ui/Navbar'
 import Footer from '@/components/ui/Footer'
 import WhatsAppFloat from '@/components/ui/WhatsAppFloat'
 import CTASection from '@/components/sections/CTASection'
+import { PageHeader } from '@/components/luxury/primitives'
 import { COMPANY_INFO } from '@/lib/company'
 import { FaIndustry, FaCogs, FaLeaf } from 'react-icons/fa'
 
@@ -18,18 +19,15 @@ export default function ManufacturingPage() {
   return (
     <main>
       <Navbar />
-      <div className="pt-20">
-        <section className="py-16 bg-gradient-to-br from-nature-50 via-white to-primary-50">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <h1 className="text-4xl md:text-5xl font-serif font-bold text-gray-900 mb-4">
-              Our Manufacturing & Processing
-            </h1>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              Combining traditional wisdom with modern processing technology to deliver premium quality herbal products.
-            </p>
-          </div>
-        </section>
+      <PageHeader
+        dark
+        crumbs={['Home', 'Manufacturing']}
+        kicker="How We Work"
+        title="Our Manufacturing & Processing"
+        subtitle="Combining traditional wisdom with modern processing technology to deliver premium quality herbal products."
+      />
 
+      <div>
         <section className="py-16 bg-white">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid md:grid-cols-3 gap-8">

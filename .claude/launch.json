@@ -4,6 +4,18 @@
     {
       "name": "coleus-local",
       "url": "http://localhost:3000"
+    },
+    {
+      "name": "coleus-prod",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "start"],
+      "port": 3000
+    },
+    {
+      "name": "coleus-dev",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev"],
+      "port": 3000
     }
   ]
 }
