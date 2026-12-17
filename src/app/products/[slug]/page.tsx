@@ -1,402 +1,337 @@
 import { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import LuxuryHeader from '@/components/luxury/LuxuryHeader'
-import LuxuryFooter from '@/components/luxury/LuxuryFooter'
-import WhatsAppFloat from '@/components/ui/WhatsAppFloat'
-import { getProductBySlug, products, getBotanicalName, getDiscountPct } from '@/lib/products'
-import type { Product } from '@/lib/products'
-import { COMPANY_INFO } from '@/lib/company'
+import { getV16ProductBySlug, v16Products, getDiscountPercent, getV16ProductById, slugMap } from '@/lib/v16-products'
 import Link from 'next/link'
-import { FaWhatsapp, FaCheck, FaClipboardList, FaBoxOpen, FaLeaf, FaArrowRight, FaGlobeAmericas } from 'react-icons/fa'
-import { FaChevronRight } from 'react-icons/fa'
-import ProductImageGallery from '@/components/ProductImageGallery'
-import MarketplaceButtons from '@/components/ui/MarketplaceButtons'
-import ProductReviews from '@/components/reviews/ProductReviews'
-import ProductCard from '@/components/luxury/ProductCard'
-import AddToCartButton from '@/components/luxury/AddToCartButton'
-import { SectionHeading } from '@/components/luxury/primitives'
-
-// schema.org Product.image accepts a string or an array — use the full gallery
-// (main first) when a product has one.
-function productImages(product: Product, baseUrl: string): string | string[] {
-  const list =
-    product.gallery && product.gallery.length > 0
-      ? product.gallery
-      : [product.image]
-  return list.length > 1
-    ? list.map((p) => `${baseUrl}${p}`)
-    : `${baseUrl}${list[0]}`
-}
-
-interface ProductPageProps {
-  params: { slug: string }
-}
-
-// Offer schema — emitted only when the product has an approved retail price.
-// No incomplete Offer schema is ever generated for B2B / enquiry-only products.
-function buildOffer(product: Product, baseUrl: string) {
-  if (!product.pricing) return null
-  const discount = getDiscountPct(product.pricing)
-  return {
-    '@type': 'AggregateOffer',
-    lowPrice: product.pricing.price,
-    highPrice: product.pricing.mrp,
-    priceCurrency: 'INR',
-    offerCount: 1,
-    url: `${baseUrl}/products/${product.slug}`,
-    availability: 'https://schema.org/InStock',
-    ...(discount !== undefined ? { percentOff: discount } : {}),
-  }
-}
+import { useState, useEffect } from 'react'
 
 export function generateStaticParams() {
-  return products.map((product) => ({
-    slug: product.slug,
-  }))
+  return v16Products.map((p) => ({ slug: slugMap[p.id] }))
 }
 
-export async function generateMetadata({ params }: ProductPageProps): Promise<Metadata> {
-  const product = getProductBySlug(params.slug)
-
-  if (!product) {
-    return { title: 'Product Not Found' }
-  }
-
+export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
+  const product = getV16ProductBySlug(params.slug)
+  if (!product) return { title: 'Product Not Found' }
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.coleusherbs.com'
-  const productUrl = `${baseUrl}/products/${params.slug}`
-
-  const botanicalName = getBotanicalName(product.slug)
-
-  const productJsonLd: Record<string, unknown> = {
-    '@context': 'https://schema.org',
-    '@type': 'Product',
-    name: product.name,
-    description: product.description,
-    url: productUrl,
-    image: productImages(product, baseUrl),
-    brand: {
-      '@type': 'Brand',
-      name: COMPANY_INFO.name,
-    },
-    manufacturer: {
-      '@type': 'Organization',
-      name: COMPANY_INFO.name,
-      url: baseUrl,
-    },
-    category: product.category,
-  }
-  if (botanicalName) {
-    productJsonLd.additionalProperty = [
-      {
-        '@type': 'PropertyValue',
-        name: 'Botanical Name',
-        value: botanicalName,
-      },
-    ]
-  }
-  const offer = buildOffer(product, baseUrl)
-  if (offer) productJsonLd.offer = offer
-
-  const breadcrumbJsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      {
-        '@type': 'ListItem',
-        position: 1,
-        name: 'Home',
-        item: baseUrl,
-      },
-      {
-        '@type': 'ListItem',
-        position: 2,
-        name: 'Products',
-        item: `${baseUrl}/products`,
-      },
-      {
-        '@type': 'ListItem',
-        position: 3,
-        name: product.name,
-        item: productUrl,
-      },
-    ],
-  }
-
+  const productUrl = `${baseUrl}/products/${slugMap[product.id]}`
   return {
-    title: `${product.name}`,
-    description: `${product.description} Available in multiple packaging sizes. Contact us for bulk orders and wholesale enquiries.`,
-    keywords: [product.name, product.category, product.shortName + ' powder supplier', product.shortName + ' wholesale', 'bulk ' + product.shortName],
-    alternates: {
-      canonical: productUrl,
-    },
-    other: {
-      'product-jsonld': JSON.stringify(productJsonLd),
-      'breadcrumb-jsonld': JSON.stringify(breadcrumbJsonLd),
-    },
+    title: `${product.name} | COLEUS HERBS`,
+    description: `${product.title}. ${product.description}`,
+    alternates: { canonical: productUrl },
   }
 }
 
-export default function ProductPage({ params }: ProductPageProps) {
-  const product = getProductBySlug(params.slug)
+export default function V16ProductPage({ params }: { params: { slug: string } }) {
+  const product = getV16ProductBySlug(params.slug)
+  if (!product) notFound()
 
-  if (!product) {
-    notFound()
-  }
-
-  const relatedProducts = products
-    .filter((p) => p.category === product.category && p.slug !== product.slug)
-    .slice(0, 3)
-
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.coleusherbs.com'
-  const productUrl = `${baseUrl}/products/${params.slug}`
-
-  const botanicalName = getBotanicalName(product.slug)
-
-  const productJsonLd: Record<string, unknown> = {
-    '@context': 'https://schema.org',
-    '@type': 'Product',
-    name: product.name,
-    description: product.description,
-    url: productUrl,
-    image: productImages(product, baseUrl),
-    brand: { '@type': 'Brand', name: COMPANY_INFO.name },
-    manufacturer: { '@type': 'Organization', name: COMPANY_INFO.name, url: baseUrl },
-    category: product.category,
-  }
-  if (botanicalName) {
-    productJsonLd.additionalProperty = [
-      { '@type': 'PropertyValue', name: 'Botanical Name', value: botanicalName },
-    ]
-  }
-  const offer = buildOffer(product, baseUrl)
-  if (offer) productJsonLd.offer = offer
-
-  const breadcrumbJsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: baseUrl },
-      { '@type': 'ListItem', position: 2, name: 'Products', item: `${baseUrl}/products` },
-      { '@type': 'ListItem', position: 3, name: product.name, item: productUrl },
-    ],
-  }
+  const relatedProducts = v16Products
+    .filter((p) => p.category === product.category && p.id !== product.id)
+    .slice(0, 5)
 
   return (
     <main>
-      {/* JSON-LD Structured Data */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
-      />
+      <nav aria-label="Breadcrumb" className="border-b border-gray-100 py-4 px-[5%]">
+        <div className="max-w-7xl mx-auto px-4 flex items-center gap-2 text-sm text-gray-500">
+          <Link href="/" className="hover:underline">Home</Link>
+          <span>/</span>
+          <span className="text-gray-900 font-medium">{product.name}</span>
+        </div>
+      </nav>
 
-      <LuxuryHeader />
+      <section className="detailpage max-w-[1350px] mx-auto px-[4%] py-8">
+        <div className="detailtop grid grid-cols-1 md:grid-cols-2 gap-12">
+          <div>
+            <img id="main-product-image" src={product.image} alt={product.name} className="w-full max-h-[300px] object-contain rounded-[12px]" />
+            {product.gallery && product.gallery.length > 1 && <ProductThumbs product={product} />}
+          </div>
+          <div className="purchase">
+            <h1 className="text-[30px] font-normal m-0 mb-3 leading-[1.25]">{product.name} | {product.size}</h1>
+            <p className="detailprice text-[20px] m-0 mb-2">
+              <del className="text-gray-500">Rs. {product.mrp.toFixed(2)}</del>{' '}
+              <span className="text-black font-bold ml-2">Rs. {product.price.toFixed(2)}</span>
+            </p>
+            <V16ReviewsBadge productId={product.id} />
+            <label className="block text-sm font-medium mb-1 mt-4">Size</label>
+            <div className="packbox border border-black rounded-[5px] p-2.5 mb-2.5 text-[14px]">
+              <small className="bg-[#fff0ee] text-[#ad493e] px-[3px] py-[3px] rounded-sm">Sale {getDiscountPercent(product)}% off</small>
+              <div>{product.size} (Pack of 1)</div>
+              <b>Rs. {product.price.toFixed(2)}</b>{' '}
+              <del>MRP Rs. {product.mrp.toFixed(2)}</del>
+              <div className="text-gray-500 text-[12px]">Illustrative price</div>
+            </div>
+            <div className="purchase-row flex gap-2.5 mt-4">
+              <div className="stepper flex items-center border border-black rounded-full overflow-hidden flex-0 w-[106px]">
+                <StepperButton productId={product.id} />
+              </div>
+              <button
+                onClick={() => {
+                  if (typeof window !== 'undefined') {
+                    const qtyInput = document.getElementById('qty') as HTMLInputElement | null
+                    const qty = Math.max(1, Math.min(99, qtyInput ? Number(qtyInput.value) : 1))
+                    const cart = JSON.parse(localStorage.getItem('coleus-cart') || '{}')
+                    cart[product.id] = (cart[product.id] || 0) + Math.floor(qty)
+                    localStorage.setItem('coleus-cart', JSON.stringify(cart))
+                    window.dispatchEvent(new Event('cart-updated'))
+                    window.dispatchEvent(new CustomEvent('coleus-cart-changed', { detail: cart }))
+                  }
+                }}
+                className="outline-buy flex-1 border border-black bg-white rounded-[12px] py-3 px-4 cursor-pointer text-sm font-medium hover:bg-gray-50"
+              >
+                Add to cart
+              </button>
+            </div>
+            <button
+              onClick={() => {
+                if (typeof window !== 'undefined') {
+                  const qty = Math.max(1, Math.min(99, Number(document.getElementById('qty')?.value) || 1))
+                  const cart = JSON.parse(localStorage.getItem('coleus-cart') || '{}')
+                  cart[product.id] = (cart[product.id] || 0) + Math.floor(qty)
+                  localStorage.setItem('coleus-cart', JSON.stringify(cart))
+                  window.dispatchEvent(new Event('cart-updated'))
+                  window.dispatchEvent(new CustomEvent('coleus-cart-changed', { detail: cart }))
+                  alert('Checkout preview\n\nLive ordering is disabled until merchant, shipping and payment settings are configured. No personal information or payment is collected.')
+                }
+              }}
+              className="primary buy-now w-full bg-black text-white border-0 rounded-[12px] py-3 mt-2.5 cursor-pointer font-medium text-sm hover:bg-black/80"
+            >
+              Buy it now
+            </button>
+            <div className="trust-strip grid grid-cols-3 gap-2 bg-[#f6f7fa] p-3.5 mt-4 text-center">
+              <div><span>🌿</span><strong className="block text-[clamp(13px,1.5vw,23px)]">Botanical care</strong><p className="text-gray-600 text-[14px] m-0">Explore our collection</p></div>
+              <div><span>🧴</span><strong className="block text-[clamp(13px,1.5vw,23px)]">Product details</strong><p className="text-gray-600 text-[14px] m-0">Read before use</p></div>
+              <div><span>🔒</span><strong className="block text-[clamp(13px,1.5vw,23px)]">Payment</strong><p className="text-gray-600 text-[14px] m-0">Checkout preview</p></div>
+            </div>
+          </div>
+        </div>
 
-      {/* Breadcrumb */}
-      <div className="bg-ivory border-b border-gray-100">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-          <nav className="flex items-center gap-2 text-sm text-gray-500">
-            <Link href="/" className="hover:text-primary-700 transition-colors">Home</Link>
-            <FaChevronRight size={12} />
-            <Link href="/products" className="hover:text-primary-700 transition-colors">Products</Link>
-            <FaChevronRight size={12} />
-            <span className="text-gray-900 font-medium">{product.name}</span>
-          </nav>
+        <section className="description max-w-[1000px] mx-auto mt-12 leading-[1.7] text-[17px]">
+          <h2 className="text-[30px] font-normal mb-4">{product.name} – {product.size}</h2>
+          <h3 className="text-xl font-medium mb-2">🌿 Product Description</h3>
+          <h3 className="text-xl font-medium mb-2">{product.title}</h3>
+          <p>{product.description}</p>
+          {product.contents && product.contents.length > 0 && (
+            <>
+              <h3 className="text-xl font-medium mt-6 mb-2">What's Inside the Combo?</h3>
+              <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+                <thead>
+                  <tr><th style={{ textAlign: 'left', padding: 8, borderBottom: '1px solid #ddd' }}>Product</th><th style={{ textAlign: 'center', padding: 8, borderBottom: '1px solid #ddd' }}>Quantity</th></tr>
+                </thead>
+                <tbody>
+                  {product.contents.map((c) => (
+                    <tr key={c}><td style={{ padding: 8, borderBottom: '1px solid #ddd' }}>{c}</td><td style={{ textAlign: 'center', padding: 8, borderBottom: '1px solid #ddd' }}>100 g</td></tr>
+                  ))}
+                  <tr><th style={{ textAlign: 'left', padding: 8 }}>Total</th><th style={{ textAlign: 'center', padding: 8 }}>{product.contents.length * 100} g</th></tr>
+                </tbody>
+              </table>
+            </>
+          )}
+          <h3 className="text-xl font-medium mt-6 mb-2">Why Choose {product.name}?</h3>
+          <ul className="list-disc pl-6">
+            <li>Convenient {product.size} pack</li>
+            <li>Designed for the intended botanical care routine</li>
+            <li>{product.title}</li>
+          </ul>
+          <hr className="border-0 border-t border-gray-200 my-7" />
+          <h2 className="text-[30px] font-normal mb-3">How to Use</h2>
+          <p>{product.use}</p>
+          <hr className="border-0 border-t border-gray-200 my-7" />
+          <h2 className="text-[30px] font-normal mb-3">Ingredients</h2>
+          <p>{product.contents ? product.contents.join(', ') : product.name}. Full ingredient list and purity claims pending label verification.</p>
+          <h2 className="text-[30px] font-normal mb-3 mt-6">Safety Information</h2>
+          <p>Follow the approved product label. For external products, patch test before use. Discontinue if irritation occurs. Keep away from children.</p>
+          <h2 className="text-[30px] font-normal mb-3 mt-6">Complete Product Details</h2>
+          <table className="specs border-collapse w-full">
+            <tbody>
+              <tr><th className="border border-gray-300 px-3 py-2 text-left">Product</th><td className="border border-gray-300 px-3 py-2">{product.name}</td></tr>
+              <tr><th className="border border-gray-300 px-3 py-2 text-left">Brand</th><td className="border border-gray-300 px-3 py-2">COLEUS</td></tr>
+              <tr><th className="border border-gray-300 px-3 py-2 text-left">Net contents</th><td className="border border-gray-300 px-3 py-2">{product.size}</td></tr>
+              <tr><th className="border border-gray-300 px-3 py-2 text-left">Category</th><td className="border border-gray-300 px-3 py-2">{product.category}</td></tr>
+              <tr><th className="border border-gray-300 px-3 py-2 text-left">Manufacturer &amp; shelf life</th><td className="border border-gray-300 px-3 py-2">Pending confirmation</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <V16ReviewsSection productId={product.id} />
+
+        {relatedProducts.length > 0 && (
+          <section className="related mt-12">
+            <h2 className="text-[30px] font-normal mb-5">You may also like</h2>
+            <div className="grid grid-cols-4 gap-[22px]">
+              {relatedProducts.map((p) => (
+                <V16ProductCardWrapper key={p.id} product={p} />
+              ))}
+            </div>
+          </section>
+        )}
+      </section>
+    </main>
+  )
+}
+
+function ProductThumbs({ product }: { product: { id: number; name: string; image: string; gallery?: string[] } }) {
+  const [mainSrc, setMainSrc] = useState(product.image)
+  return (
+    <div className="product-thumbs flex gap-3 mt-3">
+      {(product.gallery || [product.image]).map((src, i) => (
+        <button
+          key={i}
+          type="button"
+          onClick={() => {
+            const img = document.getElementById('main-product-image') as HTMLImageElement | null
+            if (img) img.src = src
+          }}
+          aria-label={`View product image ${i + 1}`}
+          className={`w-[85px] p-1 border rounded-[8px] bg-white cursor-pointer ${src === mainSrc ? 'border-black' : 'border-gray-300'}`}
+        >
+          <img src={src} alt={`${product.name} view ${i + 1}`} className="w-full h-[76px] object-contain" />
+        </button>
+      ))}
+    </div>
+  )
+}
+
+function StepperButton({ productId }: { productId: number }) {
+  return (
+    <>
+      <button
+        aria-label="Decrease quantity"
+        onClick={() => {
+          const qty = document.getElementById('qty') as HTMLInputElement | null
+          if (qty) qty.value = String(Math.max(1, (Number(qty.value) || 1) - 1))
+        }}
+        className="bg-white border-0 p-3 cursor-pointer"
+      >
+        −
+      </button>
+      <input id="qty" type="number" min="1" max="99" defaultValue={1} aria-label="Quantity" className="border-0 w-9 text-center p-0" />
+      <button
+        aria-label="Increase quantity"
+        onClick={() => {
+          const qty = document.getElementById('qty') as HTMLInputElement | null
+          if (qty) qty.value = String(Math.min(99, (Number(qty.value) || 1) + 1))
+        }}
+        className="bg-white border-0 p-3 cursor-pointer"
+      >
+        +
+      </button>
+    </>
+  )
+}
+
+function V16ProductCardWrapper({ product }: { product: { id: number; name: string; price: number; mrp: number; size: string; image: string } }) {
+  const discount = getDiscountPercent({ price: product.price, mrp: product.mrp, size: product.size })
+  return (
+    <article className="product relative min-w-0 border border-black rounded-[20px] overflow-hidden text-center flex flex-col">
+      <span className="sale absolute right-2.5 top-2.5 bg-white rounded-full px-[10px] py-[10px] text-xs font-semibold z-10">Sale {discount}%</span>
+      <Link href={`/products/${product.id}`} className="block">
+        <img src={product.image} alt={product.name} loading="lazy" className="w-full aspect-square object-cover bg-white cursor-pointer" />
+      </Link>
+      <h3 className="text-[16px] font-medium mx-3 mt-3 mb-2 text-left">
+        <Link href={`/products/${product.id}`} className="text-inherit no-underline">{product.name} | {product.size}</Link>
+      </h3>
+      <p className="mx-3 mb-2 text-left">
+        <del className="text-gray-500 text-[13px]">Rs. {product.mrp.toFixed(2)}</del>{' '}
+        <b className="text-black">Rs. {product.price.toFixed(2)}</b>
+      </p>
+      <V16ReviewsBadge productId={product.id} />
+      <button
+        onClick={() => {
+          if (typeof window !== 'undefined') {
+            const cart = JSON.parse(localStorage.getItem('coleus-cart') || '{}')
+            cart[product.id] = (cart[product.id] || 0) + 1
+            localStorage.setItem('coleus-cart', JSON.stringify(cart))
+            window.dispatchEvent(new Event('cart-updated'))
+            window.dispatchEvent(new CustomEvent('coleus-cart-changed', { detail: cart }))
+          }
+        }}
+        className="add w-full bg-black text-white border-0 rounded-[40px] mx-5 mb-6 mt-auto py-[12px] text-[13px] font-bold cursor-pointer hover:bg-black/80"
+      >
+        ADD TO CART
+      </button>
+    </article>
+  )
+}
+
+function V16ReviewsBadge({ productId }: { productId: number }) {
+  const [reviews, setReviews] = useState<Record<string, { name: string; title: string; body: string; rating: number }>>({})
+  useEffect(() => {
+    try { setReviews(JSON.parse(localStorage.getItem('coleus-reviews-v1') || '{}')) } catch { setReviews({}) }
+  }, [])
+  const productReviews = reviews[productId] || []
+  const avg = productReviews.length ? productReviews.reduce((s, r) => s + r.rating, 0) / productReviews.length : 0
+  return (
+    <div className="reviews text-[#168575] mx-3 mb-2 text-left text-[13px]">
+      {productReviews.length > 0 ? `${'★'.repeat(Math.round(avg))}${'☆'.repeat(5 - Math.round(avg))} ${productReviews.length} review${productReviews.length === 1 ? '' : 's'}` : 'No reviews yet'}
+    </div>
+  )
+}
+
+function V16ReviewsSection({ productId }: { productId: number }) {
+  const [reviews, setReviews] = useState<Record<string, { name: string; title: string; body: string; rating: number }>>({})
+  const [showForm, setShowForm] = useState(false)
+  const [formData, setFormData] = useState({ name: '', title: '', body: '', rating: 5 })
+  useEffect(() => {
+    try { setReviews(JSON.parse(localStorage.getItem('coleus-reviews-v1') || '{}')) } catch { setReviews({}) }
+  }, [])
+  const productReviews = reviews[productId] || []
+  const n = productReviews.length
+  const avg = n ? productReviews.reduce((sum, r) => sum + r.rating, 0) / n : 0
+  const submit = (e: React.FormEvent) => {
+    e.preventDefault()
+    if (!formData.name || !formData.title || !formData.body) return
+    const next = { ...reviews }
+    next[productId] = [{ ...formData, rating: Number(formData.rating) }, ...(next[productId] || [])]
+    setReviews(next)
+    localStorage.setItem('coleus-reviews-v1', JSON.stringify(next))
+    setFormData({ name: '', title: '', body: '', rating: 5 })
+    setShowForm(false)
+  }
+  return (
+    <section className="customer-reviews mt-12 mx-auto max-w-[1100px] border-b border-gray-200 py-5 px-0">
+      <h2 className="text-center font-normal text-[22px] m-0 mb-6">Customer Reviews</h2>
+      <div className="review-summary grid grid-cols-1 md:grid-cols-3 items-center text-center">
+        <div className="p-3">
+          <span className="text-[#108374] text-[17px] whitespace-nowrap">{'★'.repeat(Math.round(avg))}{'☆'.repeat(5 - Math.round(avg))}</span>
+          <br />{n ? avg.toFixed(2) + ' out of 5' : 'Not rated yet'}<br />Based on {n} review{n === 1 ? '' : 's'}
+        </div>
+        <div className="p-3">
+          {[5,4,3,2,1].map((k) => {
+            const count = productReviews.filter((x) => x.rating === k).length
+            return (
+              <div key={k} className="rating-line">
+                <span className="rating-stars">{'★'.repeat(k)}{'☆'.repeat(5 - k)}</span>
+                <div className="rating-track"><span style={{ width: `${n ? 100 * count / n : 0}%` }} /></div>
+                <span>{count}</span>
+              </div>
+            )
+          })}
+        </div>
+        <div className="p-3">
+          <button type="button" onClick={() => setShowForm((v) => !v)} className="review-button">{showForm ? 'Close form' : 'Write a review'}</button>
         </div>
       </div>
 
-      {/* Product Detail */}
-      <section className="py-12 md:py-16 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid lg:grid-cols-2 gap-12">
-            {/* Product Image */}
-            <div>
-              <ProductImageGallery product={product} />
-            </div>
-
-            {/* Product Info */}
-            <div>
-              <span className="inline-block text-xs font-semibold tracking-[0.15em] uppercase text-gold-700 bg-gold-500/10 px-3.5 py-1.5 rounded-full mb-4">
-                {product.category}
-              </span>
-              <h1 className="text-3xl md:text-4xl font-serif font-semibold text-gray-900 leading-tight mb-4">
-                {product.name}
-              </h1>
-              <p className="text-lg text-gray-600 mb-6 leading-relaxed">{product.description}</p>
-
-              {botanicalName && (
-                <div className="mb-6 flex items-center gap-2">
-                  <FaLeaf className="text-primary-700" size={14} />
-                  <span className="text-sm text-gray-600">
-                    Botanical name: <em className="text-gray-900 font-medium">{botanicalName}</em>
-                  </span>
-                </div>
-              )}
-
-              {/* Pricing */}
-              {product.pricing ? (
-                <div className="mb-8 p-5 md:p-6 rounded-3xl bg-ivory border border-gold-300/40">
-                  <div className="flex flex-wrap items-baseline gap-x-4 gap-y-2">
-                    <span className="text-3xl font-bold text-gray-900">
-                      ₹{product.pricing.price}
-                    </span>
-                    <span className="text-lg text-gray-400 line-through">₹{product.pricing.mrp}</span>
-                    {getDiscountPct(product.pricing) !== undefined && (
-                      <span className="text-sm font-semibold text-primary-800 bg-primary-700/5 border border-primary-700/10 px-2.5 py-1 rounded-full">
-                        {getDiscountPct(product.pricing)}% off
-                      </span>
-                    )}
-                    <span className="text-sm text-gray-500">for {product.pricing.size}</span>
-                  </div>
-                  <p className="text-sm text-gray-500 mt-2">
-                    Retail price · Larger pack sizes available · Bulk &amp; wholesale prices on enquiry
-                  </p>
-
-                  {product.bulkPrices && product.bulkPrices.length > 0 && (
-                    <div className="mt-4 pt-4 border-t border-gold-300/40">
-                      <p className="text-xs font-semibold uppercase tracking-[0.15em] text-gold-700 mb-3">
-                        Bulk / Wholesale (per pack)
-                      </p>
-                      <div className="grid grid-cols-2 gap-2">
-                        {product.bulkPrices.map((b) => (
-                          <div
-                            key={b.size}
-                            className="flex items-baseline justify-between rounded-xl bg-white border border-gray-100 px-3.5 py-2.5"
-                          >
-                            <span className="text-sm font-medium text-gray-900">{b.size}</span>
-                            <span className="text-sm font-bold text-gray-900">
-                              ₹{b.pricePerKg.toLocaleString('en-IN')}
-                              <span className="text-xs font-normal text-gray-500">/kg</span>
-                            </span>
-                          </div>
-                        ))}
-                      </div>
-                      <p className="text-xs text-gray-500 mt-2.5">
-                        Prices shown per kg for each pack size · Export/contract pricing on confirmation
-                      </p>
-                    </div>
-                  )}
-                </div>
-              ) : (
-                <div className="mb-8 p-5 rounded-3xl bg-ivory border border-gold-300/40">
-                  <p className="text-sm text-gray-600">
-                    <span className="font-semibold text-gray-900">B2B / Wholesale product.</span>{' '}
-                    Custom formulations and contract packaging available — contact us for a quote.
-                  </p>
-                </div>
-              )}
-
-              {/* Benefits */}
-              <div className="mb-8">
-                <h3 className="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2">
-                  <FaCheck className="text-primary-600" size={20} />
-                  Key Benefits
-                </h3>
-                <div className="grid sm:grid-cols-2 gap-3">
-                  {product.benefits.map((benefit) => (
-                    <div key={benefit} className="flex items-start gap-2">
-                      <div className="w-5 h-5 bg-primary-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
-                        <FaCheck size={10} className="text-primary-600" />
-                      </div>
-                      <span className="text-gray-600 text-sm">{benefit}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Applications */}
-              <div className="mb-8">
-                <h3 className="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2">
-                  <FaClipboardList className="text-primary-600" size={20} />
-                  Applications
-                </h3>
-                <div className="flex flex-wrap gap-2">
-                  {product.applications.map((app) => (
-                    <span key={app} className="text-sm text-gray-700 bg-gray-100 px-3 py-1.5 rounded-full">
-                      {app}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              {/* Packaging Sizes */}
-              <div className="mb-8">
-                <h3 className="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2">
-                  <FaBoxOpen className="text-primary-600" size={20} />
-                  Available Packaging Sizes
-                </h3>
-                <div className="flex flex-wrap gap-2">
-                  {product.packagingSizes.map((size) => (
-                    <span key={size} className="text-sm font-medium text-primary-700 bg-primary-50 border border-primary-200 px-3 py-1.5 rounded-full">
-                      {size}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              {/* Marketplace Buy Buttons */}
-              <div className="mb-6">
-                <MarketplaceButtons
-                  amazonUrl={product.marketplaceUrls?.amazon}
-                  flipkartUrl={product.marketplaceUrls?.flipkart}
-                  meeshoUrl={product.marketplaceUrls?.meesho}
-                  productName={product.name}
-                />
-              </div>
-
-              {/* CTA Buttons */}
-              <div className="flex flex-wrap gap-3">
-                <AddToCartButton product={product} />
-                <Link
-                  href="/b2b-enquiry"
-                  className="inline-flex items-center gap-2 px-7 py-3.5 bg-gold-500/15 text-gold-700 font-semibold rounded-full hover:bg-gold-500/25 transition-colors"
-                >
-                  <FaWhatsapp size={16} /> WhatsApp Enquiry
-                </Link>
-              </div>
-
-              {/* Trust row */}
-              <div className="mt-7 flex flex-wrap gap-x-6 gap-y-2">
-                {[
-                  { icon: FaLeaf, label: '100% natural' },
-                  { icon: FaGlobeAmericas, label: 'Export ready' },
-                ].map((t) => (
-                  <span key={t.label} className="inline-flex items-center gap-2 text-xs text-gray-500">
-                    <t.icon className="text-gold-600" size={13} /> {t.label}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Product Reviews */}
-      <ProductReviews product={product} />
-
-      {/* Related Products */}
-      {relatedProducts.length > 0 && (
-        <section className="py-16 md:py-20 bg-ivory">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <SectionHeading
-              kicker="Keep Exploring"
-              title="Related Products"
-              className="!mb-12"
-            />
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {relatedProducts.map((rp) => (
-                <ProductCard key={rp.slug} product={rp} compact />
-              ))}
-            </div>
-          </div>
-        </section>
+      {showForm && (
+        <form className="review-form" onSubmit={submit}>
+          <label>Name<input name="name" value={formData.name} onChange={(e) => setFormData((f) => ({ ...f, name: e.target.value }))} required maxLength={80} className="block w-full border border-gray-400 rounded px-3 py-2 mt-2" /></label>
+          <label>Rating<select name="rating" value={formData.rating} onChange={(e) => setFormData((f) => ({ ...f, rating: Number(e.target.value) }))} className="block w-full border border-gray-400 rounded px-3 py-2 mt-2">{[5,4,3,2,1].map((k) => <option key={k} value={k}>{k} star{k === 1 ? '' : 's'}</option>)}</select></label>
+          <label>Review title<input name="title" value={formData.title} onChange={(e) => setFormData((f) => ({ ...f, title: e.target.value }))} required maxLength={120} className="block w-full border border-gray-400 rounded px-3 py-2 mt-2" /></label>
+          <label>Your review<textarea name="body" value={formData.body} onChange={(e) => setFormData((f) => ({ ...f, body: e.target.value }))} required maxLength={1500} className="block w-full border border-gray-400 rounded px-3 py-2 mt-2 min-h-[100px]" /></label>
+          <button type="submit" className="review-button mt-3">Submit review</button>
+          <p className="review-note">Preview: reviews are saved on this browser only.</p>
+        </form>
       )}
 
-      <LuxuryFooter />
-      <WhatsAppFloat />
-    </main>
+      <div className="mt-6">
+        {productReviews.map((x, idx) => (
+          <article key={idx} className="review-entry">
+            <span className="rating-stars">{'★'.repeat(x.rating)}{'☆'.repeat(5 - x.rating)}</span>
+            <h3 className="m-0 mt-1">{x.title}</h3>
+            <p className="m-0">{x.body}</p>
+            <small>— {x.name}</small>
+          </article>
+        ))}
+      </div>
+    </section>
   )
 }
