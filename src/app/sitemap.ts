@@ -1,5 +1,5 @@
 import { MetadataRoute } from 'next'
-import { products, getAllProductSlugs } from '@/lib/products'
+import { v16Products, slugMap } from '@/lib/v16-products'
 import { COMPANY_INFO } from '@/lib/company'
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -23,15 +23,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/returns`, priority: 0.3, changeFrequency: 'yearly' as const },
   ]
 
-  const productPages = getAllProductSlugs().map((slug) => {
-    const product = products.find((p) => p.slug === slug)
-    return {
-      url: `${baseUrl}/products/${slug}`,
-      lastModified: new Date(),
-      priority: 0.8,
-      changeFrequency: 'weekly' as const,
-    }
-  })
+  const productPages = v16Products.map((p) => ({
+    url: `${baseUrl}/products/${slugMap[p.id]}`,
+    lastModified: new Date(),
+    priority: 0.8,
+    changeFrequency: 'weekly' as const,
+  }))
 
   return [...staticPages, ...productPages]
 }
