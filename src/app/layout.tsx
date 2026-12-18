@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { COMPANY_INFO } from '@/lib/company'
 import { CartProvider } from '@/lib/cart/CartProvider'
 import { RatingsProvider } from '@/lib/reviews/RatingsProvider'
+import SupabaseProvider from '@/components/SupabaseProvider'
 import './globals.css'
 
 export const metadata: Metadata = {
@@ -150,9 +151,11 @@ export default function RootLayout({
         />
       </head>
       <body>
-        <CartProvider>
-          <RatingsProvider>{children}</RatingsProvider>
-        </CartProvider>
+        <SupabaseProvider>
+          <CartProvider>
+            <RatingsProvider>{children}</RatingsProvider>
+          </CartProvider>
+        </SupabaseProvider>
       </body>
     </html>
   )
