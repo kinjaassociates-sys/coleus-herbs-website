@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { V16Product } from '@/lib/v16-products'
 import { useCart } from '@/lib/cart/CartProvider'
+import { slugMap } from '@/lib/v16-products'
 
 type Review = { name: string; title: string; body: string; rating: number }
 type ReviewsMap = Record<string, Review[]>
@@ -17,7 +18,7 @@ export default function V16ProductCard({ product }: { product: V16Product }) {
       <span className="sale absolute right-2.5 top-2.5 bg-white rounded-full px-[10px] py-[10px] text-xs font-semibold">
         Sale {discount}%
       </span>
-      <Link href={`/products/${product.id}`} className="block">
+      <Link href={`/products/${slugMap[product.id]}`} className="block">
         <img
           src={product.image}
           alt={product.name}
@@ -26,7 +27,7 @@ export default function V16ProductCard({ product }: { product: V16Product }) {
         />
       </Link>
       <h3 className="text-[16px] font-medium mx-3 mt-3 mb-2 text-left">
-        <Link href={`/products/${product.id}`} className="text-inherit no-underline">
+        <Link href={`/products/${slugMap[product.id]}`} className="text-inherit no-underline">
           {product.name} | {product.size}
         </Link>
       </h3>

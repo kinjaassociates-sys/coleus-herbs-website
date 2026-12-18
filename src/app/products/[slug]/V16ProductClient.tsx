@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
-import { v16Products } from '@/lib/v16-products'
+import { v16Products, slugMap } from '@/lib/v16-products'
 import { useCart } from '@/lib/cart/CartProvider'
 import V16ReviewsSection from '@/components/v16/V16ReviewsSection'
 import V16ReviewsBadge from '@/components/v16/V16ReviewsBadge'
@@ -177,11 +177,11 @@ function V16ProductCardWrapper({ product }: { product: any }) {
   return (
     <article className="product relative min-w-0 border border-black rounded-[20px] overflow-hidden text-center flex flex-col">
       <span className="sale absolute right-2.5 top-2.5 bg-white rounded-full px-[10px] py-[10px] text-xs font-semibold z-10">Sale {discount}%</span>
-      <Link href={`/products/${product.id}`} className="block">
+      <Link href={`/products/${slugMap[product.id]}`} className="block">
         <img src={product.image} alt={product.name} loading="lazy" className="w-full aspect-square object-cover bg-white cursor-pointer" />
       </Link>
       <h3 className="text-[16px] font-medium mx-3 mt-3 mb-2 text-left">
-        <Link href={`/products/${product.id}`} className="text-inherit no-underline">{product.name} | {product.size}</Link>
+        <Link href={`/products/${slugMap[product.id]}`} className="text-inherit no-underline">{product.name} | {product.size}</Link>
       </h3>
       <p className="mx-3 mb-2 text-left">
         <del className="text-gray-500 text-[13px]">Rs. {product.mrp.toFixed(2)}</del>{' '}
