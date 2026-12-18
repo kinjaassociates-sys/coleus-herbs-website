@@ -13,7 +13,7 @@ if (!url || !anonKey) {
 
 const SupabaseContext = createContext<ReturnType<typeof createBrowserClient<Database>> | null>(null)
 
-export function SupabaseProvider({ children }: { children: React.ReactNode }) {
+export default function SupabaseProvider({ children }: { children: React.ReactNode }) {
   const [supabase] = useState(() =>
     createBrowserClient<Database>(url, anonKey, {
       auth: { autoRefreshToken: true, persistSession: true, detectSessionInUrl: true },

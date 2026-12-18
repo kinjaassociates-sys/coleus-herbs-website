@@ -6,7 +6,7 @@ export async function GET() {
   const isAdmin = await requireAdmin()
   if (!isAdmin) return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
 
-  const [{ data: orders }, { data: items }, { data: products }, { data: customers }] = await Promise([
+  const [{ data: orders }, { data: items }, { data: products }, { data: customers }] = await Promise.all([
     supabaseAdmin.from('orders').select('*').order('created_at', { ascending: false }).limit(100),
     supabaseAdmin.from('order_items').select('*'),
     supabaseAdmin.from('products').select('*'),
