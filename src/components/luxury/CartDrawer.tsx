@@ -45,12 +45,11 @@ export default function CartDrawer() {
 
   return (
     <div className="fixed inset-0 z-[70]" role="dialog" aria-modal="true" aria-label="Shopping cart">
-      {/* Overlay */}
-      <button
-        type="button"
+      {/* Overlay — stopPropagation prevents panel clicks from bubbling here */}
+      <div
         onClick={closeCart}
         className="absolute inset-0 bg-primary-950/60 backdrop-blur-sm cursor-default"
-        aria-label="Close cart"
+        aria-hidden="true"
       />
 
       {/* Panel */}
