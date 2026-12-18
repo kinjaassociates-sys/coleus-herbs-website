@@ -21,7 +21,6 @@ const nextConfig = {
   },
   async redirects() {
     return [
-      { source: '/products/neem-powder', destination: '/products/neem-powder', permanent: true },
       { source: '/products/multani-mitti', destination: '/products/multani-mitti-powder', permanent: true },
       { source: '/products/charcoal-face-wash', destination: '/products/charcoal-face-wash-with-aloe-vera', permanent: true },
       { source: '/products/hair-color', destination: '/products/hair-color-3-0-brown', permanent: true },
