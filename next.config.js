@@ -17,8 +17,6 @@ const nextConfig = {
     NEXT_PUBLIC_SITE_URL: process.env.NEXT_PUBLIC_SITE_URL || 'https://www.coleusherbs.com',
     NEXT_PUBLIC_COMPANY_NAME: process.env.NEXT_PUBLIC_COMPANY_NAME || 'COLEUS HERBS PRIVATE LIMITED',
   },
-  typescript: { ignoreBuildErrors: true },
-  eslint: { ignoreDuringBuilds: true },
   async redirects() {
     return [
       { source: '/products/multani-mitti', destination: '/products/multani-mitti-powder', permanent: true },

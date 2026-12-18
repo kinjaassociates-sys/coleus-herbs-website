@@ -4,11 +4,12 @@
  * Never import this file from a client component.
  */
 import { createClient } from '@supabase/supabase-js'
+import type { Database } from '@/supabase/types'
 
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL
 const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY
 
-let _supabaseAdmin: ReturnType<typeof createClient> | null = null
+let _supabaseAdmin: ReturnType<typeof createClient<Database>> | null = null
 
 export function getSupabaseAdmin() {
   if (!url || !serviceRoleKey) {
@@ -19,7 +20,7 @@ export function getSupabaseAdmin() {
     }) as any
   }
   if (!_supabaseAdmin) {
-    _supabaseAdmin = createClient(url, serviceRoleKey, {
+    _supabaseAdmin = createClient<Database>(url, serviceRoleKey, {
       auth: { autoRefreshToken: false, persistSession: false },
     })
   }
