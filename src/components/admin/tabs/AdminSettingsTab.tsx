@@ -18,12 +18,13 @@ const DEFAULTS: Record<string, string> = {
 
 export default function AdminSettingsTab() {
   const supabase = useSupabase()
+  const db = supabase as any
   const [settings, setSettings] = useState<Record<string, string>>({ ...DEFAULTS })
   const [saved, setSaved] = useState(false)
 
   useEffect(() => {
     ;(async () => {
-      const { data } = await supabase.from('site_settings').select('key, value')
+      const { data } = await db.from('site_settings').select('key, value')
       const map: Record<string, string> = { ...DEFAULTS }
       ;(data || []).forEach((s: any) => { map[s.key] = typeof s.value === 'string' ? s.value : JSON.stringify(s.value) })
       setSettings(map)
@@ -35,7 +36,7 @@ export default function AdminSettingsTab() {
   }
 
   async function save() {
-    const updates = Object.entries(settings).map(([key, value]) => supabase.from('site_settings').upsert({ key, value }))
+    const updates = Object.entries(settings).map(([key, value]) => db.from('site_settings').upsert({ key, value }))
     await Promise.all(updates)
     setSaved(true)
     setTimeout(() => setSaved(false), 2000)

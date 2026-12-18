@@ -33,6 +33,8 @@ interface Order {
 
 export default function CustomerModal({ open, onClose }: { open: boolean; onClose: () => void }) {
   const supabase = useSupabase()
+  const db = supabase as any
+  const configured = !!process.env.NEXT_PUBLIC_SUPABASE_URL
   const [mode, setMode] = useState<Mode>('login')
   const [profile, setProfile] = useState<{ name: string; email: string; phone: string } | null>(null)
   const [addresses, setAddresses] = useState<Address[]>([])
@@ -53,12 +55,13 @@ export default function CustomerModal({ open, onClose }: { open: boolean; onClos
   async function loadSession() {
     const { data: { session } } = await supabase.auth.getSession()
     if (!session?.user) { setProfile(null); return }
-    const { data } = await supabase.from('profiles').select('*').eq('id', session.user.id).single()
+    const db = supabase as any
+    const { data } = await db.from('profiles').select('*').eq('id', session.user.id).single()
     if (data) {
       setProfile({ name: data.name, email: data.email, phone: data.phone || '' })
-      const [{ data: addrs }, { data: ords }] = await Promise([
-        supabase.from('addresses').select('*').eq('user_id', session.user.id).order('is_default', { ascending: false }),
-        supabase.from('orders').select('*, order_items(*)').eq('user_id', session.user.id).order('created_at', { ascending: false }),
+      const [{ data: addrs }, { data: ords }] = await Promise.all([
+        db.from('addresses').select('*').eq('user_id', session.user.id).order('is_default', { ascending: false }),
+        db.from('orders').select('*, order_items(*)').eq('user_id', session.user.id).order('created_at', { ascending: false }),
       ])
       setAddresses(addrs || [])
       setOrders((ords || []).map((o: any) => ({ ...o, items: o.order_items || [] })))
@@ -75,7 +78,7 @@ export default function CustomerModal({ open, onClose }: { open: boolean; onClos
     const phone = fd.get('phone') as string
     const password = fd.get('password') as string
     if (!name || !email || !password) { setError('Name, email and password are required.'); setLoading(false); return }
-    const { data, error } = await supabase.auth.signUp({ email, password, options: { data: { name, phone } } })
+    const { error } = await supabase.auth.signUp({ email, password, options: { data: { name, phone } } })
     if (error) { setError(error.message); setLoading(false); return }
     setSuccess('Registration successful! Please check your email to verify your account.')
     setMode('login')

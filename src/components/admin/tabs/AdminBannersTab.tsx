@@ -5,20 +5,21 @@ import { useSupabase } from '@/components/SupabaseProvider'
 
 export default function AdminBannersTab() {
   const supabase = useSupabase()
+  const db = supabase as any
   const [banners, setBanners] = useState<any[]>([])
   const [form, setForm] = useState({ title: '', subtitle: '', image: '', link: '', link_text: '', active: true, sort_order: 0 })
   const [editing, setEditing] = useState<any | null>(null)
 
   async function load() {
-    const { data } = await supabase.from('hero_banners').select('*').order('sort_order')
+    const { data } = await db.from('hero_banners').select('*').order('sort_order')
     setBanners(data || [])
   }
   useEffect(() => { load() }, [])
 
   async function save(e: React.FormEvent) {
     e.preventDefault()
-    if (editing) await supabase.from('hero_banners').update(form).eq('id', editing.id)
-    else await supabase.from('hero_banners').insert(form)
+    if (editing) await db.from('hero_banners').update(form).eq('id', editing.id)
+    else await db.from('hero_banners').insert(form)
     setEditing(null)
     setForm({ title: '', subtitle: '', image: '', link: '', link_text: '', active: true, sort_order: 0 })
     load()
@@ -46,7 +47,7 @@ export default function AdminBannersTab() {
               <p className="text-xs text-gray-500">{b.subtitle} · Sort: {b.sort_order} · {b.active ? 'Active' : 'Inactive'}</p>
             </div>
             <button onClick={() => { setEditing(b); setForm(b) }} className="text-xs underline">Edit</button>
-            <button onClick={async () => { await supabase.from('hero_banners').update({ active: !b.active }).eq('id', b.id); load() }} className="text-xs text-red-500">{b.active ? 'Disable' : 'Enable'}</button>
+            <button onClick={async () => { await db.from('hero_banners').update({ active: !b.active }).eq('id', b.id); load() }} className="text-xs text-red-500">{b.active ? 'Disable' : 'Enable'}</button>
           </div>
         ))}
       </div>

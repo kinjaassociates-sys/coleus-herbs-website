@@ -1,7 +1,8 @@
 'use client'
 
 import { useState } from 'react'
-import type { Order } from '@/app/admin/orders/[id]/route'
+
+type Order = { id: number; order_number: string; customer_name: string; total: number; status: string; payment_status: string; payment_method: string; created_at: string; shipping_pincode: string }
 
 const statuses = ['pending','confirmed','processing','packed','shipped','delivered','cancelled','return_requested','refunded'] as const
 

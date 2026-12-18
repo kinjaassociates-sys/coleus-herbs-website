@@ -13,18 +13,19 @@ export default function AdminGuard({ children }: { children: React.ReactNode }) 
   useEffect(() => {
     let active = true
     ;(async () => {
-      const { data: { session } } = await supabase.auth.getSession()
-      if (!session?.user) { router.replace('/'); return }
-      const { data: profile } = await supabase
-        .from('profiles')
-        .select('role')
-        .eq('id', session.user.id)
-        .single()
-      if (!profile || profile.role !== 'admin') { router.replace('/'); return }
-      if (active) { setOk(true); setChecking(false) }
+      try {
+        const { data: { session } } = await supabase.auth.getSession()
+        if (!session?.user) { router.replace('/'); return }
+        const db = supabase as any
+        const { data: profile } = await db.from('profiles').select('role').eq('id', session.user.id).single()
+        if (!profile || profile.role !== 'admin') { router.replace('/'); return }
+        if (active) { setOk(true); setChecking(false) }
+      } catch {
+        router.replace('/')
+      }
     })()
     return () => { active = false }
-  }, [router])
+  }, [router, supabase])
 
   if (checking) return <div className="text-center py-20 text-gray-500">Checking access…</div>
   return ok ? <>{children}</> : null

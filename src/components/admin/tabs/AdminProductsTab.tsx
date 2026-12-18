@@ -5,13 +5,14 @@ import { useSupabase } from '@/components/SupabaseProvider'
 
 export default function AdminProductsTab() {
   const supabase = useSupabase()
+  const db = supabase as any
   const [products, setProducts] = useState<any[]>([])
   const [editing, setEditing] = useState<any | null>(null)
   const [form, setForm] = useState({ name: '', slug: '', category: '', description: '', price: '', mrp: '', image: '', size: '', active: true })
   const [loading, setLoading] = useState(true)
 
   async function load() {
-    const { data } = await supabase.from('products').select('*').order('id')
+    const { data } = await db.from('products').select('*').order('id')
     setProducts(data || [])
     setLoading(false)
   }
@@ -26,8 +27,8 @@ export default function AdminProductsTab() {
   async function save(e: React.FormEvent) {
     e.preventDefault()
     const payload = { ...form, price: parseFloat(form.price), mrp: parseFloat(form.mrp) }
-    if (editing) await supabase.from('products').update(payload).eq('id', editing.id)
-    else await supabase.from('products').insert(payload)
+    if (editing) await db.from('products').update(payload).eq('id', editing.id)
+    else await db.from('products').insert(payload)
     await load()
     setEditing(null)
     openNew()
@@ -62,7 +63,7 @@ export default function AdminProductsTab() {
             <td className="px-4 py-2">{p.active ? 'Yes' : 'No'}</td>
             <td className="px-4 py-2 flex gap-2">
               <button onClick={() => { setEditing(p); setForm({ name: p.name, slug: p.slug, category: p.category, description: p.description || '', price: String(p.price), mrp: String(p.mrp), image: p.image, size: p.size, active: p.active }) }} className="text-xs underline">Edit</button>
-              <button onClick={async () => { await supabase.from('products').update({ active: !p.active }).eq('id', p.id); load() }} className="text-xs text-red-500">{p.active ? 'Disable' : 'Enable'}</button>
+              <button onClick={async () => { await db.from('products').update({ active: !p.active }).eq('id', p.id); load() }} className="text-xs text-red-500">{p.active ? 'Disable' : 'Enable'}</button>
             </td>
           </tr>))}</tbody>
         </table>

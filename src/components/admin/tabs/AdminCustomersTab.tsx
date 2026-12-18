@@ -5,12 +5,13 @@ import { useSupabase } from '@/components/SupabaseProvider'
 
 export default function AdminCustomersTab() {
   const supabase = useSupabase()
+  const db = supabase as any
   const [customers, setCustomers] = useState<any[]>([])
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
     ;(async () => {
-      const { data } = await supabase.from('profiles').select('*').order('created_at', { ascending: false })
+      const { data } = await db.from('profiles').select('*').order('created_at', { ascending: false })
       setCustomers(data || [])
       setLoading(false)
     })()
