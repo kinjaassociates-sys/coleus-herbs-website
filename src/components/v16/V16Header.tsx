@@ -2,38 +2,36 @@
 
 import { useState, useEffect, useCallback } from 'react'
 import Link from 'next/link'
+import Image from 'next/image'
+import { COMPANY_INFO } from '@/lib/company'
+import {
+  FaWhatsapp,
+  FaBars,
+  FaTimes,
+  FaChevronDown,
+  FaArrowRight,
+  FaGlobe,
+  FaSearch,
+  FaUser,
+  FaShoppingBag,
+} from 'react-icons/fa'
+import { useCart } from '@/lib/cart/CartProvider'
+import CartDrawer from '@/components/luxury/CartDrawer'
 
-const HERO_SLIDES = [
-  { src: '/images/v16/hero-slide-1.webp', alt: 'COLEUS mixed product collection' },
-  { src: '/images/v16/hero-slide-2.webp', alt: 'Rose Water Mist' },
-  { src: '/images/v16/hero-slide-3.webp', alt: 'Natural Mehandi Cones' },
-  { src: '/images/v16/hero-slide-4.webp', alt: 'Honey and Almond Body Lotion' },
-  { src: '/images/v16/hero-slide-5.webp', alt: 'Botanical Hair Color' },
-  { src: '/images/v16/hero-slide-6.webp', alt: 'Charcoal and Aloe Face Wash' },
-  { src: '/images/v16/hero-slide-7.webp', alt: 'Kasturi Haldi Powder' },
-  { src: '/images/v16/hero-slide-8.webp', alt: 'Sandalwood Powder' },
+const NAV_LINKS = [
+  { label: 'Shop', href: '/products', isShop: true },
+  { label: 'About Us', href: '/about' },
+  { label: 'Quality', href: '/quality' },
+  { label: 'Wholesale & Export', href: '/b2b-enquiry' },
+  { label: 'Contact', href: '/contact' },
 ]
 
 const CATEGORIES = ['Home', 'Hair Care', 'Skin Care', 'Wellness & Immunity', 'Raw Herbs', 'Shop', 'Combos']
 
-export default function V16Header({ onFilter }: { onFilter: (cat: string) => void }) {
+export default function V16Header({ onFilter, onOpenAccount }: { onFilter: (cat: string) => void; onOpenAccount: () => void }) {
   const [search, setSearch] = useState('')
-  const [cartCount, setCartCount] = useState(0)
-
-  const updateCartCount = useCallback(() => {
-    try {
-      const cart = JSON.parse(localStorage.getItem('coleus-cart') || '{}') as Record<number, number>
-      setCartCount(Object.values(cart).reduce((a, b) => a + b, 0))
-    } catch {
-      setCartCount(0)
-    }
-  }, [])
-
-  useEffect(() => {
-    updateCartCount()
-    window.addEventListener('cart-updated', updateCartCount)
-    return () => window.removeEventListener('cart-updated', updateCartCount)
-  }, [updateCartCount])
+  const [mobileOpen, setMobileOpen] = useState(false)
+  const { count, openCart } = useCart()
 
   return (
     <header className="flex items-center justify-between px-[5%] py-[18px] border-b border-gray-200 gap-5 flex-wrap">
@@ -49,19 +47,47 @@ export default function V16Header({ onFilter }: { onFilter: (cat: string) => voi
           aria-label="Search products"
           className="px-3 py-2 border border-gray-400 rounded text-sm max-w-[180px]"
         />
-        <CartButton count={cartCount} onFilter={onFilter} />
+        <button
+          type="button"
+          onClick={onOpenAccount}
+          className="text-sm font-medium border border-gray-300 rounded-full w-8 h-8 inline-flex items-center justify-center"
+          aria-label="Account"
+          title="Account"
+        >
+          ?
+        </button>
+        <button
+          type="button"
+          onClick={openCart}
+          className="relative text-sm font-medium border border-gray-300 rounded-full px-2.5 py-1.5"
+          aria-label={`Open cart (${count} items)`}
+        >
+          Bag ({count})
+        </button>
+        <button
+          className="lg:hidden p-2 text-gray-900"
+          onClick={() => setMobileOpen((v) => !v)}
+          aria-label="Toggle menu"
+        >
+          {mobileOpen ? <FaTimes size={22} /> : <FaBars size={22} />}
+        </button>
       </div>
+      {mobileOpen && (
+        <div className="w-full border-t border-gray-100 py-3">
+          <nav className="flex flex-col gap-2">
+            {CATEGORIES.map((cat) => (
+              <button
+                key={cat}
+                onClick={() => { onFilter(cat); setMobileOpen(false) }}
+                className="text-left bg-transparent border-0 p-2 text-inherit cursor-pointer"
+              >
+                {cat}
+              </button>
+            ))}
+          </nav>
+        </div>
+      )}
+      <CartDrawer />
     </header>
-  )
-}
-
-function CartButton({ count, onFilter }: { count: number; onFilter: (cat: string) => void }) {
-  return (
-    <button
-      onClick={() => onFilter('Shop')}
-      className="px-3 py-2 text-sm font-medium hover:underline underline-offset-4"
-    >
-      Bag ({count})
-    </button>
   )
 }

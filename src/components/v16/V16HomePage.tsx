@@ -4,26 +4,28 @@ import { useState, useEffect } from 'react'
 import V16Header from '@/components/v16/V16Header'
 import V16Hero from '@/components/v16/V16Hero'
 import V16ProductGrid from '@/components/v16/V16ProductGrid'
-import V16CartModal from '@/components/v16/V16CartModal'
 import V16Footer from '@/components/v16/V16Footer'
+import { useCart } from '@/lib/cart/CartProvider'
+import CustomerModal from '@/components/CustomerModal'
+import CartDrawer from '@/components/luxury/CartDrawer'
 
 export default function V16HomePage() {
   const [category, setCategory] = useState('Home')
   const [searchQuery, setSearchQuery] = useState('')
   const [heroHidden, setHeroHidden] = useState(false)
-  const [cartOpen, setCartOpen] = useState(false)
-  const [infoModal, setInfoModal] = useState<string | null>(null)
+  const [accountOpen, setAccountOpen] = useState(false)
+  const { openCart } = useCart()
 
   useEffect(() => {
     const handler = (e: Event) => {
       const detail = (e as CustomEvent).detail
       if (detail && detail.action === 'open-cart') {
-        setCartOpen(true)
+        openCart()
       }
     }
     window.addEventListener('coleus-nav', handler as EventListener)
     return () => window.removeEventListener('coleus-nav', handler as EventListener)
-  }, [])
+  }, [openCart])
 
   const handleFilter = (cat: string) => {
     setCategory(cat)
@@ -59,7 +61,7 @@ export default function V16HomePage() {
         Discover the COLEUS herbal collection
       </div>
 
-      <V16Header onFilter={handleFilter} />
+      <V16Header onFilter={handleFilter} onOpenAccount={() => setAccountOpen(true)} />
 
       {/* Category nav */}
       <nav id="nav" className="flex justify-center gap-6 flex-wrap px-4 py-3 border-b border-gray-300">
@@ -109,7 +111,8 @@ export default function V16HomePage() {
         Enquire with us
       </a>
 
-      <V16CartModal open={cartOpen} onClose={() => setCartOpen(false)} />
+      <CartDrawer />
+      <CustomerModal open={accountOpen} onClose={() => setAccountOpen(false)} />
     </>
   )
 }

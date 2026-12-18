@@ -109,7 +109,7 @@ export default function CartDrawer() {
                   </div>
                   <div className="flex-1 min-w-0">
                     <Link
-                      href={`/products/${item.product.slug}`}
+                      href={`/products/${item.slug}`}
                       onClick={closeCart}
                       className="font-medium text-gray-900 hover:text-primary-700 transition-colors text-sm line-clamp-2"
                     >

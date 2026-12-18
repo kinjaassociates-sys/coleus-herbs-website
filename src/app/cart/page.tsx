@@ -43,22 +43,33 @@ export default function CartPage() {
     setStatus('loading')
     setMessage('')
     try {
-      const res = await fetch('/api/cart-enquiry', {
+      const res = await fetch('/api/orders', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          lines: resolved.map((i) => ({
-            slug: i.slug,
-            size: i.size,
+          customer: {
+            name: form.name,
+            email: form.email,
+            phone: form.phone,
+            address: form.note,
+            pincode: '',
+          },
+          items: resolved.map((i) => ({
+            id: i.slug,
+            name: i.product.name,
+            price: i.unitPrice,
             qty: i.qty,
+            image: i.product.image,
           })),
-          customer: form,
+          subtotal: total,
+          shipping: 0,
+          total,
         }),
       })
       const json = await res.json()
       if (json.ok) {
         setStatus('success')
-        setMessage(json.message || 'Your enquiry has been received.')
+        setMessage(json.message || 'Your order has been placed successfully.')
         clear()
       } else {
         setStatus('error')
@@ -155,7 +166,7 @@ export default function CartPage() {
                           </div>
                           <div className="flex-1 min-w-0">
                             <Link
-                              href={`/products/${item.product.slug}`}
+                              href={`/products/${item.slug}`}
                               className="font-medium text-gray-900 hover:text-primary-700 transition-colors line-clamp-2"
                             >
                               {item.product.name}

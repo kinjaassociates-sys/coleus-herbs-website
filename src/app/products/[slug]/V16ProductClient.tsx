@@ -1,12 +1,14 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import Link from 'next/link'
 import { v16Products } from '@/lib/v16-products'
+import { useCart } from '@/lib/cart/CartProvider'
 import V16ReviewsSection from '@/components/v16/V16ReviewsSection'
 import V16ReviewsBadge from '@/components/v16/V16ReviewsBadge'
 
 export default function V16ProductClient({ product, slug }: { product: any; slug: string }) {
+  const { addV16 } = useCart()
   const relatedProducts = v16Products.filter((p) => p.category === product.category && p.id !== product.id).slice(0, 5)
 
   return (
@@ -46,15 +48,9 @@ export default function V16ProductClient({ product, slug }: { product: any; slug
               </div>
               <button
                 onClick={() => {
-                  if (typeof window !== 'undefined') {
-                    const qtyInput = document.getElementById('qty') as HTMLInputElement | null
-                    const qty = Math.max(1, Math.min(99, qtyInput ? Number(qtyInput.value) : 1))
-                    const cart = JSON.parse(localStorage.getItem('coleus-cart') || '{}')
-                    cart[product.id] = (cart[product.id] || 0) + Math.floor(qty)
-                    localStorage.setItem('coleus-cart', JSON.stringify(cart))
-                    window.dispatchEvent(new Event('cart-updated'))
-                    window.dispatchEvent(new CustomEvent('coleus-cart-changed', { detail: cart }))
-                  }
+                  const qtyInput = document.getElementById('qty') as HTMLInputElement | null
+                  const qty = Math.max(1, Math.min(99, qtyInput ? Number(qtyInput.value) : 1))
+                  addV16(product.id, Math.floor(qty))
                 }}
                 className="outline-buy flex-1 border border-black bg-white rounded-[12px] py-3 px-4 cursor-pointer text-sm font-medium hover:bg-gray-50"
               >
@@ -63,16 +59,10 @@ export default function V16ProductClient({ product, slug }: { product: any; slug
             </div>
             <button
               onClick={() => {
-                if (typeof window !== 'undefined') {
-                  const qtyInput = document.getElementById('qty') as HTMLInputElement | null
-                  const qty = Math.max(1, Math.min(99, qtyInput ? Number(qtyInput.value) : 1))
-                  const cart = JSON.parse(localStorage.getItem('coleus-cart') || '{}')
-                  cart[product.id] = (cart[product.id] || 0) + Math.floor(qty)
-                  localStorage.setItem('coleus-cart', JSON.stringify(cart))
-                  window.dispatchEvent(new Event('cart-updated'))
-                  window.dispatchEvent(new CustomEvent('coleus-cart-changed', { detail: cart }))
-                  alert('Checkout preview\n\nLive ordering is disabled until merchant, shipping and payment settings are configured.')
-                }
+                const qtyInput = document.getElementById('qty') as HTMLInputElement | null
+                const qty = Math.max(1, Math.min(99, qtyInput ? Number(qtyInput.value) : 1))
+                addV16(product.id, Math.floor(qty))
+                alert('Checkout preview\n\nLive ordering is disabled until merchant, shipping and payment settings are configured.')
               }}
               className="primary buy-now w-full bg-black text-white border-0 rounded-[12px] py-3 mt-2.5 cursor-pointer font-medium text-sm hover:bg-black/80"
             >
@@ -182,6 +172,7 @@ function StepperButton() {
 }
 
 function V16ProductCardWrapper({ product }: { product: any }) {
+  const { addV16 } = useCart()
   const discount = product.mrp > 0 ? Math.round((1 - product.price / product.mrp) * 100) : 0
   return (
     <article className="product relative min-w-0 border border-black rounded-[20px] overflow-hidden text-center flex flex-col">
@@ -198,14 +189,10 @@ function V16ProductCardWrapper({ product }: { product: any }) {
       </p>
       <V16ReviewsBadge productId={product.id} />
       <button
-        onClick={() => {
-          if (typeof window !== 'undefined') {
-            const cart = JSON.parse(localStorage.getItem('coleus-cart') || '{}')
-            cart[product.id] = (cart[product.id] || 0) + 1
-            localStorage.setItem('coleus-cart', JSON.stringify(cart))
-            window.dispatchEvent(new Event('cart-updated'))
-            window.dispatchEvent(new CustomEvent('coleus-cart-changed', { detail: cart }))
-          }
+        onClick={(e) => {
+          e.preventDefault()
+          e.stopPropagation()
+          addV16(product.id, 1)
         }}
         className="add w-full bg-black text-white border-0 rounded-[40px] mx-5 mb-6 mt-auto py-[12px] text-[13px] font-bold cursor-pointer hover:bg-black/80"
       >
