@@ -46,16 +46,27 @@ export default function CartPage() {
             address: form.note,
             pincode: '',
           },
+          address: {
+            full_name: form.name,
+            phone: form.phone,
+            line1: form.note,
+            city: '',
+            state: '',
+            pincode: '',
+            country: 'India',
+          },
           items: resolved.map((i) => ({
-            id: i.slug,
+            product_id: i.isV16 ? i.slug : i.slug,
             name: i.product.name,
             price: i.unitPrice,
             qty: i.qty,
             image: i.product.image,
+            slug: i.slug,
           })),
           subtotal: total,
           shipping: 0,
           total,
+          payment_method: 'enquiry',
         }),
       })
       const json = await res.json()
@@ -274,17 +285,6 @@ export default function CartPage() {
                     </div>
                     <div>
                       <label className="block text-xs font-semibold text-gray-500 mb-1.5">
-                        Country
-                      </label>
-                      <input
-                        type="text"
-                        value={form.country}
-                        onChange={update('country')}
-                        className="w-full px-4 py-3 bg-ivory border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-gold-500/40"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-xs font-semibold text-gray-500 mb-1.5">
                         Notes (pack sizes, shipping address, etc.)
                       </label>
                       <textarea
@@ -313,7 +313,7 @@ export default function CartPage() {
                         </>
                       ) : (
                         <>
-                          Send enquiry <FaArrowRight size={13} />
+                          Proceed to Checkout <FaArrowRight size={13} />
                         </>
                       )}
                     </button>
