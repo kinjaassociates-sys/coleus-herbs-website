@@ -25,24 +25,7 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 
-# Local env files
-.env*.local
+# Do NOT commit secrets
 .env.local
-
-# TypeScript
-*.tsbuildinfo
-next-env.d.ts
-
-# IDE
-.vscode
-.idea
-
-# OS
-Thumbs.db
-.DS_Store
-
-# Image placeholders (add your actual images to public/images/)
-# Do NOT commit actual product photos
-
-.vercel
-.env*
+.env*.local
+!.env.example

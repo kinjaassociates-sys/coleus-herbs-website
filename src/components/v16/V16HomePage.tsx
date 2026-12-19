@@ -6,7 +6,7 @@ import V16Hero from '@/components/v16/V16Hero'
 import V16ProductGrid from '@/components/v16/V16ProductGrid'
 import V16Footer from '@/components/v16/V16Footer'
 import { useCart } from '@/lib/cart/CartProvider'
-import CustomerModal from '@/components/CustomerModal'
+import AuthModal from '@/components/AuthModal'
 import CartDrawer from '@/components/luxury/CartDrawer'
 
 export default function V16HomePage() {
@@ -111,8 +111,8 @@ export default function V16HomePage() {
         Enquire with us
       </a>
 
-      <CartDrawer />
-      <CustomerModal open={accountOpen} onClose={() => setAccountOpen(false)} />
+      {/* CartDrawer is rendered by V16Header to avoid duplicates */}
+      <AuthModal open={accountOpen} onClose={() => setAccountOpen(false)} />
     </>
   )
 }

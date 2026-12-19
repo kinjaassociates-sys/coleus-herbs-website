@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
+import Image from 'next/image'
 import { v16Products, slugMap } from '@/lib/v16-products'
 import { useCart } from '@/lib/cart/CartProvider'
 import V16ReviewsSection from '@/components/v16/V16ReviewsSection'
@@ -23,8 +24,17 @@ export default function V16ProductClient({ product, slug }: { product: any; slug
 
       <section className="detailpage max-w-[1350px] mx-auto px-[4%] py-8">
         <div className="detailtop grid grid-cols-1 md:grid-cols-2 gap-12">
-          <div>
-            <img id="main-product-image" src={product.image} alt={product.name} className="w-full max-h-[300px] object-contain rounded-[12px]" />
+          <div className="relative w-full max-h-[400px] bg-white rounded-[12px] flex items-center justify-center">
+            <Image
+              id="main-product-image"
+              src={product.image}
+              alt={product.name}
+              width={600}
+              height={400}
+              sizes="(max-width: 768px) 100vw, 50vw"
+              className="max-h-[400px] w-auto object-contain"
+              priority
+            />
             {product.gallery && product.gallery.length > 1 && <ProductThumbs product={product} />}
           </div>
           <div className="purchase">
