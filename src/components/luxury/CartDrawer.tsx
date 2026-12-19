@@ -5,6 +5,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { FaTimes, FaTrash, FaPlus, FaMinus, FaArrowRight, FaShoppingBag, FaWhatsapp } from 'react-icons/fa'
 import { useCart } from '@/lib/cart/CartProvider'
+import { slugMap } from '@/lib/v16-products'
 
 /**
  * Slide-in cart drawer. Lives under the site chrome (imported in
@@ -97,7 +98,7 @@ export default function CartDrawer() {
             <ul className="space-y-4">
               {resolved.map((item) => (
                 <li key={`${item.slug}::${item.size ?? ''}`} className="flex gap-4">
-                  <div className="w-20 h-20 rounded-xl bg-white border border-gray-100 overflow-hidden shrink-0">
+                  <div className="w-20 h-20 rounded-xl bg-white border border-gray-100 overflow-hidden shrink-0 relative">
                     <Image
                       src={item.product.image}
                       alt={item.product.name}
@@ -108,7 +109,7 @@ export default function CartDrawer() {
                   </div>
                   <div className="flex-1 min-w-0">
                     <Link
-                      href={`/products/${item.slug}`}
+                      href={`/products/${item.isV16 ? (slugMap[Number(item.slug)] || item.slug) : item.slug}`}
                       onClick={closeCart}
                       className="font-medium text-gray-900 hover:text-primary-700 transition-colors text-sm line-clamp-2"
                     >
@@ -189,7 +190,7 @@ export default function CartDrawer() {
                 <FaTrash size={13} /> Clear
               </button>
               <Link
-                href={hasPriced ? '/cart' : '/b2b-enquiry'}
+                href="/checkout"
                 onClick={closeCart}
                 className="inline-flex items-center justify-center gap-2 px-5 py-3.5 bg-primary-700 text-white font-semibold rounded-full hover:bg-primary-800 transition-colors shadow-sm"
               >

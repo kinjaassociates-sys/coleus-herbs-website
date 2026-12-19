@@ -111,7 +111,7 @@ export default function V16HomePage() {
         Enquire with us
       </a>
 
-      <CartDrawer />
+      {/* CartDrawer is rendered by V16Header to avoid duplicates */}
       <AuthModal open={accountOpen} onClose={() => setAccountOpen(false)} />
     </>
   )

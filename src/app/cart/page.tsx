@@ -7,16 +7,8 @@ import Navbar from '@/components/ui/Navbar'
 import Footer from '@/components/ui/Footer'
 import WhatsAppFloat from '@/components/ui/WhatsAppFloat'
 import { useCart } from '@/lib/cart/CartProvider'
-import {
-  FaArrowRight,
-  FaTrash,
-  FaPlus,
-  FaMinus,
-  FaCheck,
-  FaSpinner,
-  FaShieldAlt,
-  FaEnvelope,
-} from 'react-icons/fa'
+import { FaArrowRight, FaTrash, FaPlus, FaMinus, FaCheck, FaSpinner, FaShieldAlt, FaEnvelope } from 'react-icons/fa'
+import { slugMap } from '@/lib/v16-products'
 import { PageHeader } from '@/components/luxury/primitives'
 
 type Status = 'idle' | 'loading' | 'success' | 'error'
@@ -166,7 +158,7 @@ export default function CartPage() {
                           </div>
                           <div className="flex-1 min-w-0">
                             <Link
-                              href={`/products/${item.slug}`}
+                              href={`/products/${item.isV16 ? (slugMap[Number(item.slug)] || item.slug) : item.slug}`}
                               className="font-medium text-gray-900 hover:text-primary-700 transition-colors line-clamp-2"
                             >
                               {item.product.name}
