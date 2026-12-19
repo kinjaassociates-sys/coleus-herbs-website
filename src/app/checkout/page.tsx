@@ -14,7 +14,7 @@ export default function CheckoutPage() {
   const [user, setUser] = useState<any>(null)
   const [addresses, setAddresses] = useState<Address[]>([])
   const [selectedAddress, setSelectedAddress] = useState<string>('')
-  const [paymentMethod, setPaymentMethod] = useState<'enquiry' | 'cod' | 'online'>('enquiry')
+  const [paymentMethod, setPaymentMethod] = useState<'enquiry' | 'cod' | 'payu'>('enquiry')
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
   const [orderResult, setOrderResult] = useState<any>(null)
@@ -42,27 +42,67 @@ export default function CheckoutPage() {
       const address = useNewAddress ? newAddress : addresses.find(a => a.id === selectedAddress)
       if (!address) { setError('Please select or enter a shipping address.'); setLoading(false); return }
 
+      const apiEndpoint = paymentMethod === 'payu' ? '/api/payu/order' : '/api/orders'
       const payload = {
-        customer: { ...form, address: `${address.line1}${address.line2 ? ', ' + address.line2 : ''}, ${address.city}, ${address.state} ${address.pincode}`, pincode: address.pincode },
+        customer: { name: form.name, email: form.email, phone: form.phone, address: `${address.line1}${address.line2 ? ', ' + address.line2 : ''}, ${address.city}, ${address.state} ${address.pincode}`, pincode: address.pincode },
         items: resolved.map(i => ({
-          id: i.isV16 ? String(i.slug) : i.slug,
+          product_id: i.isV16 ? Number(i.slug) : Number(i.slug),
           name: i.product.name,
           price: i.unitPrice,
           qty: i.qty,
           image: i.product.image,
+          slug: i.slug,
         })),
         subtotal: total,
         shipping: 0,
         total,
-        address,
+        address: {
+          full_name: form.name,
+          email: form.email,
+          phone: form.phone,
+          line1: address.line1,
+          line2: address.line2 || '',
+          city: address.city,
+          state: address.state,
+          pincode: address.pincode,
+          country: address.country || 'India',
+        },
         payment_method: paymentMethod,
       }
 
-      const res = await fetch('/api/orders', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
+      const res = await fetch(apiEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
       const json = await res.json()
       if (json.ok) {
-        clear()
-        setOrderResult(json)
+        if (paymentMethod === 'payu' && json.payu) {
+          // Redirect to PayU payment page
+          const form = document.createElement('form')
+          form.method = 'POST'
+          form.action = json.payu.url
+
+          Object.entries({
+            key: json.payu.key,
+            txnid: json.payu.txnid,
+            amount: json.payu.amount,
+            productinfo: json.payu.productinfo,
+            firstname: json.payu.firstname,
+            email: json.payu.email,
+            hash: json.payu.hash,
+            surl: json.payu.surl,
+            furl: json.payu.furl,
+          }).forEach(([key, value]) => {
+            const input = document.createElement('input')
+            input.type = 'hidden'
+            input.name = key
+            input.value = value
+            form.appendChild(input)
+          })
+
+          document.body.appendChild(form)
+          form.submit()
+        } else {
+          clear()
+          setOrderResult(json)
+        }
       } else {
         setError(json.error || 'Failed to place order.')
       }
@@ -152,7 +192,7 @@ export default function CheckoutPage() {
               {[
                 { value: 'enquiry', label: 'Send enquiry', desc: 'We&rsquo;ll confirm stock and pricing.' },
                 { value: 'cod', label: 'Cash on Delivery', desc: 'Pay when you receive.' },
-                { value: 'online', label: 'Pay Online (Razorpay)', desc: 'UPI, card, netbanking.' },
+                { value: 'payu', label: 'Pay Online (PayU)', desc: 'UPI, card, netbanking. Test mode enabled.' },
               ].map(pm => (
                 <label key={pm.value} className={`flex items-start gap-3 p-4 border rounded-xl cursor-pointer ${paymentMethod === pm.value ? 'border-gray-900 bg-gray-50' : 'border-gray-200'}`}>
                   <input type="radio" name="payment" value={pm.value} checked={paymentMethod === pm.value} onChange={() => setPaymentMethod(pm.value as any)} className="mt-1" />
@@ -189,7 +229,7 @@ export default function CheckoutPage() {
               <div className="flex justify-between text-lg font-bold"><span>Total</span><span>₹{total.toLocaleString('en-IN')}</span></div>
             </div>
             <button type="submit" disabled={loading} className="w-full py-4 bg-gray-900 text-white rounded-full font-medium disabled:opacity-60">
-              {loading ? 'Processing…' : paymentMethod === 'online' ? 'Pay Now' : 'Place Order'}
+              {loading ? 'Processing…' : paymentMethod === 'payu' || paymentMethod === 'online' ? 'Pay Now' : 'Place Order'}
             </button>
           </div>
         </div>
