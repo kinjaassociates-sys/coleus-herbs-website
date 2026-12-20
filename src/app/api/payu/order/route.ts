@@ -86,6 +86,7 @@ export async function POST(request: Request) {
     const orderNumber = 'COH-' + Date.now().toString(36).toUpperCase() + '-' + Math.random().toString(36).slice(2, 6).toUpperCase()
     const { data: order, error: orderError } = await db.from('orders').insert({
       order_number: orderNumber,
+      user_id: null,
       customer_name: address?.full_name || 'Guest',
       customer_email: address?.email || '',
       customer_phone: address?.phone || '',
@@ -101,6 +102,9 @@ export async function POST(request: Request) {
       payment_method,
       payment_status: 'pending',
       status: 'pending',
+      payu_merchant_key: process.env.PAYU_MERCHANT_KEY || process.env.PAYU_KEY,
+      payu_amount: total,
+      payu_status: 'initiated',
       subtotal,
       shipping_charge: shippingCharge,
       discount_amount: 0,

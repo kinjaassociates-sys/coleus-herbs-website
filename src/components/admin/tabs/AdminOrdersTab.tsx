@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react'
 import AdminOrderEditor from './AdminOrderEditor'
 
-type Order = { id: number; order_number: string; customer_name: string; total: number; status: string; payment_status: string; payment_method: string; created_at: string; shipping_pincode: string }
+type Order = { id: number; order_number: string; customer_name: string; total: number; status: string; payment_status: string; payment_method: string; created_at: string; shipping_pincode: string; payu_transaction_id: string | null; refund_status: string; refund_amount: number; invoice_number: string | null; invoice_url: string | null }
 
 export default function AdminOrdersTab() {
   const [orders, setOrders] = useState<Order[]>([])
