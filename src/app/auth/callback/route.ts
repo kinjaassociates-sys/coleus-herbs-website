@@ -19,7 +19,10 @@ export async function GET(req: Request) {
   )
 
   const { error } = await supabase.auth.verifyOtp({ token_hash, type })
-  if (error) return NextResponse.redirect(new URL(next, req.url))
+  if (error) {
+    const errorMessage = encodeURIComponent(error.message || 'The link has expired or is invalid.')
+    return NextResponse.redirect(new URL(`/?auth_error=${errorMessage}`, req.url))
+  }
 
   const { data: { user } } = await supabase.auth.getUser()
   if (user) {
