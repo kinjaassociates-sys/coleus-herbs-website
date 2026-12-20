@@ -64,13 +64,36 @@ export default function CustomerModal({ open, onClose }: { open: boolean; onClos
 
   async function handleLogin(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
-    setError(''); setLoading(true)
+    setError(''); setSuccess(''); setLoading(true)
     const fd = new FormData(e.currentTarget)
     const email = fd.get('email') as string
     const password = fd.get('password') as string
-    const { error } = await db.auth.signInWithPassword({ email, password })
-    if (error) { setError(error.message); setLoading(false); return }
-    await loadSession()
+
+    if (!email || !password) {
+      setError('Please enter both email and password.')
+      setLoading(false)
+      return
+    }
+
+    const { data, error } = await db.auth.signInWithPassword({ email, password })
+
+    if (error) {
+      let errorMessage = error.message
+      if (error.message.includes('Invalid login credentials')) {
+        errorMessage = 'Invalid email or password. Please try again.'
+      } else if (error.message.includes('Email not confirmed')) {
+        errorMessage = 'Please verify your email before logging in. Check your inbox for the verification link.'
+      } else if (error.message.includes('rate limit')) {
+        errorMessage = 'Too many login attempts. Please wait a few minutes and try again.'
+      }
+      setError(errorMessage)
+      setLoading(false)
+      return
+    }
+
+    if (data.user) {
+      await loadSession()
+    }
     setLoading(false)
   }
 

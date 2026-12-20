@@ -50,11 +50,11 @@ export default function V16Header({ onFilter, onOpenAccount }: { onFilter: (cat:
         <button
           type="button"
           onClick={onOpenAccount}
-          className="text-sm font-medium border border-gray-300 rounded-full w-8 h-8 inline-flex items-center justify-center"
+          className="text-sm font-medium border border-gray-300 rounded-full w-8 h-8 inline-flex items-center justify-center hover:bg-gray-50"
           aria-label="Account"
           title="Account"
         >
-          ?
+          <FaUser size={14} />
         </button>
         <button
           type="button"
