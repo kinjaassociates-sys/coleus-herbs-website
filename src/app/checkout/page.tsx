@@ -229,7 +229,7 @@ export default function CheckoutPage() {
               <div className="flex justify-between text-lg font-bold"><span>Total</span><span>₹{total.toLocaleString('en-IN')}</span></div>
             </div>
             <button type="submit" disabled={loading} className="w-full py-4 bg-gray-900 text-white rounded-full font-medium disabled:opacity-60">
-              {loading ? 'Processing…' : paymentMethod === 'payu' || paymentMethod === 'online' ? 'Pay Now' : 'Place Order'}
+              {loading ? 'Processing…' : paymentMethod === 'enquiry' ? 'Place Order' : 'Pay Now'}
             </button>
           </div>
         </div>

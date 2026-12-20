@@ -1,17 +1,18 @@
 /**
  * PayU India Payment Gateway Integration
- * Sandbox mode: https://sandbox.payu.in/_payment
+ * Sandbox: https://sandbox.payu.in/_payment
  * Docs: https://developer.payu.in/docs/
  */
 
 import { NextResponse } from 'next/server'
 import { getSupabaseAdmin } from '@/supabase/server'
+import crypto from 'crypto'
 
-const db = getSupabaseAdmin()
+const db: any = getSupabaseAdmin()
 
 function generatePayUHash(key: string, txnid: string, amount: string, productinfo: string, firstname: string, email: string, salt: string): string {
   const hashString = `${key}|${txnid}|${amount}|${productinfo}|${firstname}|${email}|||||||||||${salt}`
-  return require('crypto').createHash('sha512').update(hashString).digest('hex')
+  return crypto.createHash('sha512').update(hashString).digest('hex')
 }
 
 export async function POST(request: Request) {
@@ -23,43 +24,45 @@ export async function POST(request: Request) {
       payment_method: 'payu' | 'cod' | 'enquiry'
     }
 
-    if (!items?.length) {
+    if (!items || items.length === 0) {
       return NextResponse.json({ error: 'Cart is empty.' }, { status: 400 })
     }
 
-    // Validate products and check inventory
-    const productIds = items.map((i) => i.product_id)
+    const productIds: number[] = items.map(i => i.product_id)
     const { data: products } = await db.from('products').select('id, name, slug, image, size, price, mrp, active').in('id', productIds)
     if (!products || products.length !== items.length) {
       return NextResponse.json({ error: 'Some products not found.' }, { status: 400 })
     }
 
-    const productMap = new Map(products.map((p) => [p.id, p]))
+    const productMap = new Map<number, any>()
+    for (const p of products as any[]) productMap.set(p.id, p)
+
     for (const item of items) {
-      const p = productMap.get(item.product_id)
+      const p: any = productMap.get(item.product_id)
       if (!p || !p.active) {
         return NextResponse.json({ error: `${p?.name || 'Product'} is unavailable.` }, { status: 400 })
       }
     }
 
-    // Check inventory
     const { data: inventory } = await db.from('inventory').select('product_id, stock').in('product_id', productIds)
-    const stockMap = new Map((inventory || []).map((i) => [i.product_id, i.stock]))
+    const stockMap = new Map<number, number>()
+    for (const i of (inventory || []) as any[]) stockMap.set(i.product_id, i.stock)
+
     for (const item of items) {
       const stock = stockMap.get(item.product_id) ?? 0
       if (stock < item.qty) {
-        const p = productMap.get(item.product_id)!
-        return NextResponse.json({ error: `Only ${stock} left of ${p.name}.` }, { status: 400 })
+        const p: any = productMap.get(item.product_id)
+        return NextResponse.json({ error: `Only ${stock} left of ${p?.name || 'Product'}.` }, { status: 400 })
       }
     }
 
-    // Calculate totals
     let subtotal = 0
-    const orderItems = items.map((item) => {
-      const p = productMap.get(item.product_id)!
+    const orderItems: any[] = []
+    for (const item of items) {
+      const p: any = productMap.get(item.product_id)
       const lineTotal = p.price * item.qty
       subtotal += lineTotal
-      return {
+      orderItems.push({
         product_id: p.id,
         product_name: p.name,
         product_slug: p.slug,
@@ -69,16 +72,17 @@ export async function POST(request: Request) {
         mrp: p.mrp,
         qty: item.qty,
         line_total: lineTotal,
-      }
-    })
+      })
+    }
 
-    // Shipping
     const { data: settings } = await db.from('site_settings').select('key, value').in('key', ['shipping_charge', 'free_shipping_threshold'])
-    const settingsMap = new Map((settings || []).map((s: any) => [s.key, typeof s.value === 'string' ? parseFloat(s.value) : s.value]))
+    const settingsMap = new Map<string, number>()
+    for (const s of (settings || []) as any[]) {
+      settingsMap.set(s.key, typeof s.value === 'string' ? parseFloat(s.value) : s.value)
+    }
     const shippingCharge = subtotal >= (settingsMap.get('free_shipping_threshold') || 999) ? 0 : (settingsMap.get('shipping_charge') || 0)
     const total = subtotal + shippingCharge
 
-    // Create order
     const orderNumber = 'COH-' + Date.now().toString(36).toUpperCase() + '-' + Math.random().toString(36).slice(2, 6).toUpperCase()
     const { data: order, error: orderError } = await db.from('orders').insert({
       order_number: orderNumber,
@@ -94,7 +98,7 @@ export async function POST(request: Request) {
       shipping_state: address?.state || '',
       shipping_pincode: address?.pincode || '',
       shipping_country: address?.country || 'India',
-      payment_method: payment_method,
+      payment_method,
       payment_status: 'pending',
       status: 'pending',
       subtotal,
@@ -107,11 +111,9 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'Failed to create order.' }, { status: 500 })
     }
 
-    // Insert order items
-    const oiPayload = orderItems.map((oi) => ({ ...oi, order_id: order.id }))
+    const oiPayload = orderItems.map((oi: any) => ({ ...oi, order_id: order.id }))
     await db.from('order_items').insert(oiPayload)
 
-    // Update inventory
     for (const item of items) {
       const pid = item.product_id
       const stockRow = stockMap.get(pid)
@@ -121,11 +123,10 @@ export async function POST(request: Request) {
       }
     }
 
-    // If PayU, generate payment URL
     if (payment_method === 'payu') {
-      const payuKey = process.env.PAYU_KEY
-      const payuSalt = process.env.PAYU_SALT
-      const payuBaseUrl = process.env.PAYU_BASE_URL || 'https://sandbox.payu.in/_payment'
+      const payuKey = process.env.PAYU_MERCHANT_KEY || process.env.PAYU_KEY
+      const payuSalt = process.env.PAYU_MERCHANT_SALT || process.env.PAYU_SALT
+      const payuBaseUrl = process.env.PAYU_MODE === 'production' ? 'https://secure.payu.in/_payment' : 'https://sandbox.payu.in/_payment'
 
       if (!payuKey || !payuSalt) {
         return NextResponse.json({ error: 'PayU is not configured.' }, { status: 500 })
